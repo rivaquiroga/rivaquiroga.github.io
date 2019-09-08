@@ -3,7 +3,7 @@ date: "2019-09-07"
 ---
 # proyectos
 
-Algunos de los proyectos en los que estoy involucrada actualmente:
+Algunos de los proyectos en los que estoy actualmente involucrada:
 
 * [RLadies Santiago](https://meetup.com/rladies-scl) [& Valparaíso](https://meetup.com/rladies-scl) (co-fundadora/organizadora)
 * [Programming Historian](https://programminghistorian.org/) (editora)
@@ -11,12 +11,14 @@ Algunos de los proyectos en los que estoy involucrada actualmente:
 * [R para Ciencia de Datos](https://es.r4ds.hadley.nz/) (editora/traductora)
 * [paquete de R {datos}](https://cienciadedatos.github.io/datos/):package: (desarrolladora)
 * [#datosdemiéRcoles](https://github.com/cienciadedatos/datos-de-miercoles) (organizadora)
+* [Nasa Datanauts](open.nasa.gov/explore/datanauts) (miembro cohorte primavera 2018)
+* Un Doctorado en Lingüística (estudiante :blue_book:)
 
 ___________________________________________
 
 # projects
 
-Some of the projects in which I'm currently involved:
+Some of the projects in which I am currently involved:
 
 * [RLadies Santiago](https://meetup.com/rladies-scl) [& Valparaíso](https://meetup.com/rladies-scl) (co-founder/organizer)
 * [Programming Historian](https://programminghistorian.org/) (editor)
@@ -24,3 +26,4 @@ Some of the projects in which I'm currently involved:
 * [R para Ciencia de Datos](https://es.r4ds.hadley.nz/) (editor/translator)
 * [{datos} R package](https://cienciadedatos.github.io/datos/):package: (developer)
 * [#datosdemiéRcoles](https://github.com/cienciadedatos/datos-de-miercoles) (organizer)
+* A PhD in Linguistics (student :blue_book:)
