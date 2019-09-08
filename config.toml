@@ -1,4 +1,4 @@
-baseURL = ""
+baseURL = "/"
 title   = "riva quiroga"
 
 DefaultContentLanguage = "es"
@@ -82,7 +82,7 @@ disableHugoGeneratorInject = false
     logoHomeLink = "/"
 
   # Social icons
-  
+
   [[params.social]]
     name = "github"
     url  = "https://github.com/rivaquiroga"
@@ -123,5 +123,3 @@ disableHugoGeneratorInject = false
     name       = "presentaciones/talks"
     url        = "charlas/"
     weight     = 2
-
-
