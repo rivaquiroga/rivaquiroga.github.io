@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>riva quiroga</title>
+    <link>/</link>
+    <description>Recent content on riva quiroga</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <copyright>&lt;a href=&#34;https://creativecommons.org/licenses/by-nc/4.0/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;CC BY-NC 4.0&lt;/a&gt;</copyright>
+    <lastBuildDate>Sat, 07 Sep 2019 00:00:00 +0000</lastBuildDate>
+    
+	<atom:link href="/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    <item>
+      <title></title>
+      <link>/proyectos/</link>
+      <pubDate>Sat, 07 Sep 2019 00:00:00 +0000</pubDate>
+      
+      <guid>/proyectos/</guid>
+      <description> proyectos Algunos de los proyectos en los que estoy involucrada actualmente:
+ RLadies Santiago &amp;amp; Valparaíso (co-fundadora/organizadora) Programming Historian (editora) LatinR (co-fundadora/chair) R para Ciencia de Datos (editora/traductora) paquete de R {datos}📦 (desarrolladora) #datosdemiéRcoles (organizadora)  projects Some of the projects in which I&amp;rsquo;m currently involved:
+ RLadies Santiago &amp;amp; Valparaíso (co-founder/organizer) Programming Historian (editor) LatinR (co-founder/chair) R para Ciencia de Datos (editor/translator) {datos} R package📦 (developer) #datosdemiéRcoles (organizer)  </description>
+    </item>
+    
+    <item>
+      <title>docencia / teaching</title>
+      <link>/clases/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>/clases/</guid>
+      <description> 2019 cursos | módulos  Text Mining (Diplomado en Data Science UC) Visualización de Datos Textuales (Diplomado en Visualización de Datos UC) Habilidades Comunicativas para Estadísticos (Carrera de Estadística UC) Programación en R para Periodistas (Carrera de Periodismo UDP)  talleres | workshops  &amp;ldquo;Visualización de Datos con {ggplot2} y {gganimate}&amp;rdquo; | RLadies Valparaíso | agosto &amp;ldquo;Extracción de tablas desde pdfs&amp;rdquo; | RLadies Santiago | junio &amp;ldquo;Análisis de textos usando R&amp;rdquo; | RLadies Santiago | mayo &amp;ldquo;Webscraping using {rvest}&amp;rdquo; | RLadies Berlín | febrero &amp;ldquo;Text Mining&amp;rdquo; | ConectaR: Encuentro de Usuarios R en Latinoamérica 2019 | enero &amp;ldquo;Introducción a la programación con R&amp;rdquo; | RLadies Valparaíso | enero &amp;ldquo;Introducción a la programación con R&amp;rdquo; | RLadies Santiago | enero  </description>
+    </item>
+    
+    <item>
+      <title>presentaciones / talks</title>
+      <link>/charlas/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>/charlas/</guid>
+      <description> 2019  &amp;ldquo;Reseña sobre la conferencia UseR! 2019&amp;rdquo; | RLadies Santiago | julio &amp;ldquo;Translating datasets using {datalang}: the development of the {datos} package&amp;rdquo; | UserR!2019 | Toulouse, France | july &amp;ldquo;Como hacer R más accesible para la comunidad hispanoparlante: el desarrollo del paquete {datos}&amp;rdquo; | Grupo de Usuarios de R de Santiago | junio  2018  &amp;ldquo;Cómo hacer cosas con palabras: aprender a programar con un enfoque comunicativo&amp;rdquo; | StarsConf] | Santiago, Chile | noviembre &amp;ldquo;Visualización de patrones lingüísticos en discursos políticos&amp;rdquo; | VisDatos | Santiago, Chile | enero [video]  </description>
+    </item>
+    
+  </channel>
+</rss>
