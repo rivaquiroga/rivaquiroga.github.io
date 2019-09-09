@@ -11,8 +11,7 @@ Algunos de los proyectos en los que estoy actualmente involucrada:
 * [R para Ciencia de Datos](https://es.r4ds.hadley.nz/) (editora/traductora)
 * [paquete de R {datos}](https://cienciadedatos.github.io/datos/):package: (desarrolladora)
 * [#datosdemiéRcoles](https://github.com/cienciadedatos/datos-de-miercoles) (organizadora)
-* [Nasa Datanauts](open.nasa.gov/explore/datanauts) (miembro cohorte primavera 2018)
-* Un Doctorado en Lingüística (estudiante :blue_book:)
+* Un doctorado en Lingüística (estudiante :blue_book:)
 
 ___________________________________________
 
