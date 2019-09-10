@@ -8,7 +8,7 @@ title: docencia / teaching
 * _Text Mining_ (Diplomado en Data Science UC)
 * _Visualización de Datos Textuales_ (Diplomado en Visualización de Datos UC)
 * _Habilidades Comunicativas para Estadísticos_ (Carrera de Estadística UC)
-* [_Programación en R para Periodistas_](https://r-periodismo2019.netlify.com/post/) (Carrera de Periodismo UDP)
+* [_Programación en R para Periodistas_](https://r-periodismo2019.netlify.com/) (Carrera de Periodismo UDP)
 * [_Introducción al análisis y visualización de datos con R para Ciencias Sociales y Humanidades_](https://github.com/rivaquiroga/curso-r-udec) (Magíster en Investigación Social y Desarrollo, UdeC, temporada de verano)
 
 
