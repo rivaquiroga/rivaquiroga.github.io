@@ -11,5 +11,5 @@ title: presentaciones / talks
 
 ## 2018
 
-* "Cómo hacer cosas con palabras: aprender a programar con un enfoque comunicativo" | [**StarsConf**](https://www.starsconf.com/)] | Santiago, Chile | noviembre
+* "Cómo hacer cosas con palabras: aprender a programar con un enfoque comunicativo" | [**StarsConf**](https://www.starsconf.com/)] | Santiago, Chile | noviembre | [[video]](https://www.youtube.com/watch?v=FI_8bKiW8wg)
 * "Visualización de patrones lingüísticos en discursos políticos" | [**VisDatos**](http://seminario.visdatos.cl/) | Santiago, Chile | enero | [[video]](https://archive.org/details/VISDatosSCL2018VisualizacionDePatronesLinguisticos) | [[publicación]](https://archive.org/details/VISDatos2018Publicacion/page/n67)
