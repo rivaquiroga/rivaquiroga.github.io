@@ -2,6 +2,10 @@
 title: presentaciones / talks
 ---
 
+## 2020
+* "The development of {datos} package for the R4DS Spanish translation" | [**rstudio::conf 2020**](https://resources.rstudio.com/rstudio-conf-2020) | january
+
+
 ## 2019
 
 * ["Reseña sobre la conferencia UseR! 2019"](https://www.meetup.com/es/rladies-scl/events/263464752/) | RLadies Santiago | julio

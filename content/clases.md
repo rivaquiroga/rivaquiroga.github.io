@@ -2,6 +2,15 @@
 title: docencia / teaching
 ---
 
+## 2020
+
+## cursos y módulos
+* _Introducción al análisis y visualización de datos con R para Ciencias Sociales y Humanidades_ (Magíster en Investigación Social y Desarrollo, UdeC, temporada de verano) | marzo
+
+## talleres / workshops
+* _Análisis de Textos usando R_. Taller en línea de tres sesiones desarrollado en el marco de la "Maratón de Data Science" organizada por [DataUC](http://datascience.uc.cl/) | abril
+
+
 ## 2019
 
 ## cursos y módulos

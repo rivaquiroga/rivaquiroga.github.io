@@ -1,4 +1,4 @@
-baseURL = "/"
+baseURL = "https://rivaquiroga.cl/"
 title   = "riva quiroga"
 
 DefaultContentLanguage = "es"
@@ -37,7 +37,7 @@ disable404     = false
 disableHugoGeneratorInject = false
 
 [permalinks]
-  posts = "/post/:year/:month/:title/"
+  posts = "/post/:year/:month/:slug/"
 
 [author]
   name = "Riva Quiroga"
@@ -105,16 +105,16 @@ disableHugoGeneratorInject = false
     copyright = '<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>'
 
 [menu]
-#  [[menu.main]]
- #   identifier = "posts"
-  #  name       = "blog"
-   # url        = "posts/"
-    #weight     = 4
+  [[menu.main]]
+    identifier = "posts"
+    name       = "blog"
+    url        = "posts/"
+    weight     = 1
   [[menu.main]]
     identifier = "proyects"
     name       = "proyectos/projects"
     url        = "proyectos/"
-    weight     = 1
+    weight     = 2
   [[menu.main]]
     identifier = "clases"
     name       = "clases/teaching"
@@ -124,4 +124,4 @@ disableHugoGeneratorInject = false
     identifier = "charlas"
     name       = "presentaciones/talks"
     url        = "charlas/"
-    weight     = 2
+    weight     = 4

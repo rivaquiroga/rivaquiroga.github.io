@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="author"
+    content="Riva Quiroga">
+<meta name="description"
+    content="En este post vamos a utilizar la tećnica conocida como web scraping para extraer información de la página de lobby del Senado de Chile. Específicamente, veremos cómo extraer la tabla en que aparece el registro de las reuniones que sostiene cada senador/a y cómo transformarla para que quede en un formato analizable.
+Actualmente, cuando accedemos a la página de audiencias nos encontramos con una sola tabla que contiene todos los registros de reuniones desde 2014 a la fecha." />
+<meta name="keywords" content="" />
+<meta name="robots" content="noodp" />
+<link rel="canonical" href="/post/2020/05/escrapear-las-audiencias-del-senado/" />
+
+
+<title>
+    
+    Escrapear las audiencias del Senado :: riva quiroga  — datos &amp; humanidades
+    
+</title>
+
+
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.2.1/css/flag-icon.min.css" rel="stylesheet"
+    type="text/css">
+
+
+
+<link rel="stylesheet" href="/main.min.9332f157fb6d9aad6647a409da5f8b25d7796d7190afb0450b0dce4021e4694d.css">
+
+
+
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#252627">
+<link rel="shortcut icon" href="/favicon.ico">
+<meta name="theme-color" content="#252627"><meta itemprop="name" content="Escrapear las audiencias del Senado">
+<meta itemprop="description" content="En este post vamos a utilizar la tećnica conocida como web scraping para extraer información de la página de lobby del Senado de Chile. Específicamente, veremos cómo extraer la tabla en que aparece el registro de las reuniones que sostiene cada senador/a y cómo transformarla para que quede en un formato analizable.
+Actualmente, cuando accedemos a la página de audiencias nos encontramos con una sola tabla que contiene todos los registros de reuniones desde 2014 a la fecha.">
+<meta itemprop="datePublished" content="2020-05-02T00:00:00&#43;00:00" />
+<meta itemprop="dateModified" content="2020-05-02T00:00:00&#43;00:00" />
+<meta itemprop="wordCount" content="7308">
+<meta itemprop="image" content="/"/>
+
+
+
+<meta itemprop="keywords" content="" /><meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="/"/>
+
+<meta name="twitter:title" content="Escrapear las audiencias del Senado"/>
+<meta name="twitter:description" content="En este post vamos a utilizar la tećnica conocida como web scraping para extraer información de la página de lobby del Senado de Chile. Específicamente, veremos cómo extraer la tabla en que aparece el registro de las reuniones que sostiene cada senador/a y cómo transformarla para que quede en un formato analizable.
+Actualmente, cuando accedemos a la página de audiencias nos encontramos con una sola tabla que contiene todos los registros de reuniones desde 2014 a la fecha."/>
+
+
+
+
+<meta property="article:published_time" content="2020-05-02 00:00:00 &#43;0000 UTC" />
+
+
+
+
+
+
+
+    </head>
+
+    <body class="dark-theme">
+        <div class="container">
+            <header class="header">
+    <span class="header__inner">
+        <a href="/" style="text-decoration: none;">
+    <div class="logo">
+        
+            <span class="logo__mark">></span>
+            <span class="logo__text">hola</span>
+            <span class="logo__cursor"></span>
+        
+    </div>
+</a>
+
+
+        <span class="header__right">
+            
+                <nav class="menu">
+    <ul class="menu__inner"><li><a href="/posts/">blog</a></li><li><a href="/proyectos/">proyectos/projects</a></li><li><a href="/clases/">clases/teaching</a></li><li><a href="/charlas/">presentaciones/talks</a></li>
+    </ul>
+</nav>
+
+                <span class="menu-trigger">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                    </svg>
+                </span>
+            
+
+            <span class="theme-toggle"><svg class="theme-toggler" width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M22 41C32.4934 41 41 32.4934 41 22C41 11.5066 32.4934 3 22
+  3C11.5066 3 3 11.5066 3 22C3 32.4934 11.5066 41 22 41ZM7 22C7
+  13.7157 13.7157 7 22 7V37C13.7157 37 7 30.2843 7 22Z"/>
+</svg>
+</span>
+        </span>
+    </span>
+</header>
+
+
+            <div class="content">
+                
+    <main class="post">
+
+        <div class="post-info">
+            <p><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-clock"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>35 minutos
+
+            
+
+            </p>
+        </div>
+
+        <article>
+            <h1 class="post-title"><a href="/post/2020/05/escrapear-las-audiencias-del-senado/">Escrapear las audiencias del Senado</a></h1>
+
+            
+
+            <div class="post-content">
+                
+<script src="/rmarkdown-libs/kePrint/kePrint.js"></script>
+
+
+<p>En este post vamos a utilizar la tećnica conocida como <em>web scraping</em> para extraer información de la página de lobby del Senado de Chile. Específicamente, veremos cómo extraer la tabla en que aparece el registro de las reuniones que sostiene cada senador/a y cómo transformarla para que quede en un formato analizable.</p>
+<p>Actualmente, cuando accedemos a <a href="https://www.senado.cl/appsenado/index.php?mo=lobby&amp;ac=GetReuniones">la página de audiencias</a> nos encontramos con una sola tabla que contiene todos los registros de reuniones desde 2014 a la fecha. Si queremos encontrar algo, solo podemos hacerlo con la opción de buscar de nuestro navegador. No es posible filtrar por senador/a para ver todas sus reuniones. Tampoco es posible buscar patrones complejos (por ejemplo, varias palabras al mismo tiempo) y menos explorar quiénes han solicitado más reuniones.</p>
+<p><img src="/posts/scraping-audiencias-senado.es_files/pagina-audiencias-senado.png" /></p>
+<p>El objetivo de este post es mostrar el paso a paso para convetir esa tabla que se encuentra en la página web del Senado en una tabla de datos en R que nos permita analizarla. Es un ejemplo sencillo de <em>web scraping</em> porque solo trabajaremos con un elemento del sitio web.</p>
+<p>Para lograr todo eso, en este tutorial aprenderemos a:</p>
+<ul>
+<li>escrapear datos que se encuentran en una tabla usando el paquete {rvest}</li>
+<li>separar variables que se encuentran mezcladas dentro de una misma columna y separar observaciones que se encuentran en una misma celda usando el paquete {tidyr}</li>
+<li>trabajar con fechas usando el paquete {lubridate}</li>
+<li>hacer búsquedas en nuestros datos con el paquete {stringr}</li>
+<li>crear nombres de archivos que incluyan la fecha en que se crearon usando los paquetes {lubridate} y {glue}.</li>
+</ul>
+<div id="los-paquetes-que-utilizaremos-package" class="section level3">
+<h3>Los paquetes que utilizaremos 📦</h3>
+<pre class="r"><code>install.packages(&quot;tidyverse&quot;)
+install.packages(&quot;janitor&quot;)
+install.packages(&quot;kableExtra&quot;)</code></pre>
+<pre class="r"><code>library(rvest) 
+library(dplyr) 
+library(tidyr) 
+library(stringr)  
+library(lubridate) 
+library(ggplot2)
+library(glue)
+library(janitor) 
+library(kableExtra)</code></pre>
+</div>
+<div id="importar-los-datos-arrow_down1" class="section level3">
+<h3>Importar los datos ⬇<a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a></h3>
+<p>Lo primero que tenemos que hacer es leer los datos desde el sitio web del Senado. Con la función <code>read_html()</code> importaremos todo el código html de la página de audiencias y lo guardaremos en un objeto de R al que llamaremos <code>reuniones_html</code>.</p>
+<pre class="r"><code>reuniones_html &lt;- read_html(&quot;https://www.senado.cl/appsenado/index.php?mo=lobby&amp;ac=GetReuniones&quot;)</code></pre>
+<p>Para poder extraer la información de la tabla necesitamos saber cuál es su etiqueta html. Usualmente las tablas tienen la etiqueta <code>table</code>, pero lo vamos a corroborar utilizando <a href="https://chrome.google.com/webstore/detail/selectorgadget/mhjhnkcfbdhnjickkkdbjoemdmbfginb">Selector Gadget</a>:</p>
+<p><img src="/posts/scraping-audiencias-senado.es_files/selector-gadget.JPG" /></p>
+<p>Ahora, seleccionaremos la información de la etiqueta html que nos interesa (<code>table</code>) y la guardaremos en un objeto al que llamaremos <code>reuniones</code>. Para seleccionar la etiqueta, usamos la función <code>html_nodes()</code>, y luego con <code>html_table()</code> indicamos que queremos leer la tabla como tal (es decir, que queremos mantener ese formato):</p>
+<pre class="r"><code>reuniones &lt;- reuniones_html %&gt;% 
+  html_nodes(&quot;table&quot;) %&gt;% 
+  html_table()</code></pre>
+<p>En nuestro ambiente global (<em>Global Environment</em>) tenemos ahora el objeto <code>reuniones</code>, que corresponde a una lista de 2 elementos. Si lo revisamos usando <code>View(reuniones)</code>, veremos que el primero corresponde a la tabla pequeña que está encima de la tabla con las audiencias. La tabla que realmente nos interesa es la segunda (<code>[[2]]</code>)<a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a>.</p>
+<p><img src="/posts/scraping-audiencias-senado.es_files/view-reuniones.JPG" /></p>
+<p>Lo que haremos a continuación será quedarnos solo con el segundo elemento de la lista (es decir, <code>reuniones[[2]]</code>) y convertir esta tabla en <em>un tibble</em>, un tipo especial de <em>data frame</em>. Convertirlo a un tibble no es un paso obligatorio, pero tiene ventajas como, por ejemplo, la forma en que se imprime en la consola. Si quieres ver más detalles sobre los tibbles, puedes revisar el capítulo correspondiente de <a href="https://es.r4ds.hadley.nz/tibbles.html">“R para Ciencia de Datos”</a></p>
+<p>Reescibiremos, entonces, nuestro objeto para guardar esos cambios:</p>
+<pre class="r"><code>reuniones &lt;- tibble(reuniones[[2]])
+
+head(reuniones)</code></pre>
+<pre><code>## # A tibble: 6 x 5
+##   `Sujeto pasivo`   `Fecha - Duración… materia     Asistentes    Representado   
+##   &lt;chr&gt;             &lt;chr&gt;              &lt;chr&gt;       &lt;chr&gt;         &lt;chr&gt;          
+## 1 Pugh Olavarría, … 2020-11-19  30 Mi… Ley de fin… Clement, Art… Asocacion de l…
+## 2 Huenchumilla Jar… 2020-03-26  30 Mi… Suspende r… Gallo Delgad… Centro de Estu…
+## 3 Huenchumilla Jar… 2020-03-26  30 Mi… Se suspend… Rimbaud, Axel MEL - Movimien…
+## 4 Huenchumilla Jar… 2020-03-23  30 Mi… Suspende r… Reinoso Cifu… Sindicato Núme…
+## 5 Huenchumilla Jar… 2020-03-23  30 Mi… Audiencia … Munoz, Victo… VisibLES       
+## 6 Huenchumilla Jar… 2020-03-23  30 Mi… Por contin… Espinosa Ába… Federación Nac…</code></pre>
+<p>¡Listo! Tenemos toda la tabla en nuestro computador :)
+Antes de analizarla, tenemos que hacer un par de arreglos.</p>
+<div id="unificar-el-nombre-de-las-variables-pencil2" class="section level4">
+<h4>Unificar el nombre de las variables ✏</h4>
+<p>Algo que sería oportuno resolver en este punto es el formato de los nombres de las variables. Si miramos la tabla anterior, veremos que no hay consistencia en el uso de mayúsculas y minúsculas, y que algunas variables tienen espacios en el nombre, lo que nos forzaría a rodearlas de tildes graves cuando queramos referirnos a ellas en nuestro código (así: <code>`Sujeto pasivo`</code>).</p>
+<p>Para resolver esto, usaremos la función <code>clean_names()</code> del paquete {janitor} que, como su nombre lo indica, sirve para limpiar nombres. La opción por defecto es <em>snake case</em>, es decir, todo en minúsculas y las palabras separadas por un guión bajo (así: <code>sujeto_pasivo</code>). Rescribiremos nuestro objeto con los nombres “limpios” y chequearemos que quedó todo bien con la función <code>names()</code>, que imprime los nombres de variables de un set de datos.</p>
+<pre class="r"><code>reuniones &lt;- clean_names(reuniones)
+names(reuniones)</code></pre>
+<pre><code>## [1] &quot;sujeto_pasivo&quot;        &quot;fecha_duracion_lugar&quot; &quot;materia&quot;             
+## [4] &quot;asistentes&quot;           &quot;representado&quot;</code></pre>
+<p>¡Listo!</p>
+</div>
+<div id="separar-las-variables-de-la-segunda-columna-scissors" class="section level4">
+<h4>Separar las variables de la segunda columna ✂</h4>
+<p>La segunda columna de nuestro <em>data frame</em> tiene tres variables juntas: la fecha de la reunión, su duración en minutos y el lugar en que se llevó a cabo. Tal como está no nos sirve de mucho. Por ejemplo, no podemos filtrar con facilidad por fecha, ni tampoco podemos explorar la duración de las reuniones.</p>
+<p>Para resolver todo esto, lo primero que tendríamos que hacer es separar las variables, para que cada una tenga su propia columna. Podemos hacerlo con la función <code>separate()</code> del paquete {tidyr}. Al utilizarla tenemos que indicar la columna que queremos separar, cómo queremos que se llamen las columnas nuevas y cuál es el patrón que separa los datos correspondientes a cada variable. Afortunadamente, hay un patrón. En principio podría parecernos que hay solo un espacio entre cada uno de estos datos. Sin embargo, si miramos con atención, veremos que son dos:</p>
+<p><img src="/posts/scraping-audiencias-senado.es_files/dos-espacios.JPG" /></p>
+<p>Probemos, entonces, separar las columnas con ese patrón:</p>
+<pre class="r"><code>reuniones %&gt;% 
+  separate(fecha_duracion_lugar, c(&quot;fecha&quot;, &quot;duracion&quot;, &quot;lugar&quot;), &quot;  &quot;)</code></pre>
+<pre><code>## # A tibble: 3,381 x 7
+##    sujeto_pasivo  fecha  duracion lugar   materia    asistentes   representado  
+##    &lt;chr&gt;          &lt;chr&gt;  &lt;chr&gt;    &lt;chr&gt;   &lt;chr&gt;      &lt;chr&gt;        &lt;chr&gt;         
+##  1 Pugh Olavarrí… 2020-… 30 Min.  oficin… &quot;Ley de f… Clement, Ar… Asocacion de …
+##  2 Huenchumilla … 2020-… 30 Min.  Congre… &quot;Suspende… Gallo Delga… Centro de Est…
+##  3 Huenchumilla … 2020-… 30 Min.  Congre… &quot;Se suspe… Rimbaud, Ax… MEL - Movimie…
+##  4 Huenchumilla … 2020-… 30 Min.  Congre… &quot;Suspende… Reinoso Cif… Sindicato Núm…
+##  5 Huenchumilla … 2020-… 30 Min.  Congre… &quot;Audienci… Munoz, Vict… VisibLES      
+##  6 Huenchumilla … 2020-… 30 Min.  Congre… &quot;Por cont… Espinosa Áb… Federación Na…
+##  7 Pugh Olavarrí… 2020-… 30 Min.  Argent… &quot;Reunión … Sallorenzo … Facebook      
+##  8 Galilea Vial,… 2020-… 20 Min.  Oficin… &quot;Alcances… Bssaber, Go… DIDI MOBILITY…
+##  9 Coloma Correa… 2020-… 15 Min.  Oficin… &quot;El Centr… SILVA ARANE… Centro de Est…
+## 10 Bianchi Chele… 2020-… 30 Min.  piso 9… &quot;artículo… Guzmán ponc… Asociacion de…
+## # … with 3,371 more rows</code></pre>
+<p>¡Funciona! Sin embargo, obtuvimos una ⚠advertencia⚠:</p>
+<pre><code>## Warning: Expected 3 pieces. Additional pieces discarded in 48 rows [56, 63, 74,
+## 87, 224, 234, 242, 464, 474, 502, 529, 553, 580, 642, 651, 721, 765, 775, 875,
+## 893, ...].</code></pre>
+<p><code>Expected 3 pieces. Additional pieces discarded in 48 rows</code>. R esperaba poder dividir nuestra columna en tres, es decir, encontrar dos veces en cada celda nuestro patrón de dos espacios; sin embargo, en 48 ocasiones volvió a encontrar otros dos espacios. En esos casos, separó una cuarta columna y la descartó. ¿De dónde salieron esos espacios extra? Probablemente errores de tipeo al ingresar los datos. ¿Cómo podemos resolverlo? La función <code>separate()</code> tiene un argumento adicional: <code>extra</code>. Con extra le indicamos qué queremos que haga en caso de que al dividir según nuestro patrón encuentre más piezas de las esperadas. La opción que usaremos será <code>"merge"</code>: queremos que fucione todo en la última columna. Es decir, que luego de separar <code>fecha</code> y <code>duración</code>, todo lo que venga después lo deje como parte de la columna <code>lugar</code>:</p>
+<pre class="r"><code>reuniones %&gt;% 
+  separate(fecha_duracion_lugar, c(&quot;fecha&quot;, &quot;duracion&quot;, &quot;lugar&quot;), &quot;  &quot;, extra = &quot;merge&quot;)</code></pre>
+<pre><code>## # A tibble: 3,381 x 7
+##    sujeto_pasivo  fecha  duracion lugar   materia    asistentes   representado  
+##    &lt;chr&gt;          &lt;chr&gt;  &lt;chr&gt;    &lt;chr&gt;   &lt;chr&gt;      &lt;chr&gt;        &lt;chr&gt;         
+##  1 Pugh Olavarrí… 2020-… 30 Min.  oficin… &quot;Ley de f… Clement, Ar… Asocacion de …
+##  2 Huenchumilla … 2020-… 30 Min.  Congre… &quot;Suspende… Gallo Delga… Centro de Est…
+##  3 Huenchumilla … 2020-… 30 Min.  Congre… &quot;Se suspe… Rimbaud, Ax… MEL - Movimie…
+##  4 Huenchumilla … 2020-… 30 Min.  Congre… &quot;Suspende… Reinoso Cif… Sindicato Núm…
+##  5 Huenchumilla … 2020-… 30 Min.  Congre… &quot;Audienci… Munoz, Vict… VisibLES      
+##  6 Huenchumilla … 2020-… 30 Min.  Congre… &quot;Por cont… Espinosa Áb… Federación Na…
+##  7 Pugh Olavarrí… 2020-… 30 Min.  Argent… &quot;Reunión … Sallorenzo … Facebook      
+##  8 Galilea Vial,… 2020-… 20 Min.  Oficin… &quot;Alcances… Bssaber, Go… DIDI MOBILITY…
+##  9 Coloma Correa… 2020-… 15 Min.  Oficin… &quot;El Centr… SILVA ARANE… Centro de Est…
+## 10 Bianchi Chele… 2020-… 30 Min.  piso 9… &quot;artículo… Guzmán ponc… Asociacion de…
+## # … with 3,371 more rows</code></pre>
+<p>Ahora sí funciona tal como esperábamos :)</p>
+<p>Reescribiremos nuestro objeto para guardar los cambios:</p>
+<pre class="r"><code>reuniones &lt;- reuniones %&gt;% 
+  separate(fecha_duracion_lugar, c(&quot;fecha&quot;, &quot;duracion&quot;, &quot;lugar&quot;), &quot;  &quot;, extra = &quot;merge&quot;)</code></pre>
+<div id="la-fecha-como-fecha-date" class="section level5">
+<h5>La fecha como fecha 📅</h5>
+<p>Por fin tenemos la variable <code>fecha</code> como una columna independiente. Sin embargo, actualmente es de tipo caracter.</p>
+<pre class="r"><code>head(reuniones)</code></pre>
+<pre><code>## # A tibble: 6 x 7
+##   sujeto_pasivo  fecha  duracion lugar   materia    asistentes    representado  
+##   &lt;chr&gt;          &lt;chr&gt;  &lt;chr&gt;    &lt;chr&gt;   &lt;chr&gt;      &lt;chr&gt;         &lt;chr&gt;         
+## 1 Pugh Olavarrí… 2020-… 30 Min.  oficin… Ley de fi… Clement, Art… Asocacion de …
+## 2 Huenchumilla … 2020-… 30 Min.  Congre… Suspende … Gallo Delgad… Centro de Est…
+## 3 Huenchumilla … 2020-… 30 Min.  Congre… Se suspen… Rimbaud, Axel MEL - Movimie…
+## 4 Huenchumilla … 2020-… 30 Min.  Congre… Suspende … Reinoso Cifu… Sindicato Núm…
+## 5 Huenchumilla … 2020-… 30 Min.  Congre… Audiencia… Munoz, Victo… VisibLES      
+## 6 Huenchumilla … 2020-… 30 Min.  Congre… Por conti… Espinosa Ába… Federación Na…</code></pre>
+<p>La transformaremos en una variables de tipo fecha (<em><date></em>) usando la función <code>as_date()</code> del paquete {lubridate}.</p>
+<pre class="r"><code>reuniones &lt;- reuniones %&gt;% 
+  mutate(fecha = as_date(fecha))
+
+head(reuniones)</code></pre>
+<pre><code>## # A tibble: 6 x 7
+##   sujeto_pasivo  fecha      duracion lugar  materia    asistentes  representado 
+##   &lt;chr&gt;          &lt;date&gt;     &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt;      &lt;chr&gt;       &lt;chr&gt;        
+## 1 Pugh Olavarrí… 2020-11-19 30 Min.  ofici… Ley de fi… Clement, A… Asocacion de…
+## 2 Huenchumilla … 2020-03-26 30 Min.  Congr… Suspende … Gallo Delg… Centro de Es…
+## 3 Huenchumilla … 2020-03-26 30 Min.  Congr… Se suspen… Rimbaud, A… MEL - Movimi…
+## 4 Huenchumilla … 2020-03-23 30 Min.  Congr… Suspende … Reinoso Ci… Sindicato Nú…
+## 5 Huenchumilla … 2020-03-23 30 Min.  Congr… Audiencia… Munoz, Vic… VisibLES     
+## 6 Huenchumilla … 2020-03-23 30 Min.  Congr… Por conti… Espinosa Á… Federación N…</code></pre>
+</div>
+<div id="la-duración-como-variable-numérica-1234" class="section level5">
+<h5>La duración como variable numérica 🔢</h5>
+<p>La variable duración también es de tipo caracter. No podemos convertirla aún en numérica con <code>as.numeric()</code>, ya que tal como está, no la reconocerá como tal. El hecho de que además del número de minutos diga <code>Min.</code> hará que todos los valores queden como <code>NA</code>. Por lo tanto, primero tenemos que eliminar todo lo que no sea la cantidad de minutos. Para eso, vamos a utilizar la función <code>str_remove()</code> del paquete {stringr} para remover <code>" Min."</code>.</p>
+<pre class="r"><code>reuniones %&gt;% 
+  mutate(duracion = str_remove(duracion, &quot; Min.&quot;), 
+         duracion = as.numeric(duracion))</code></pre>
+<pre><code>## # A tibble: 3,381 x 7
+##    sujeto_pasivo  fecha      duracion lugar  materia   asistentes  representado 
+##    &lt;chr&gt;          &lt;date&gt;        &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;     &lt;chr&gt;       &lt;chr&gt;        
+##  1 Pugh Olavarrí… 2020-11-19       30 ofici… &quot;Ley de … Clement, A… Asocacion de…
+##  2 Huenchumilla … 2020-03-26       30 Congr… &quot;Suspend… Gallo Delg… Centro de Es…
+##  3 Huenchumilla … 2020-03-26       30 Congr… &quot;Se susp… Rimbaud, A… MEL - Movimi…
+##  4 Huenchumilla … 2020-03-23       30 Congr… &quot;Suspend… Reinoso Ci… Sindicato Nú…
+##  5 Huenchumilla … 2020-03-23       30 Congr… &quot;Audienc… Munoz, Vic… VisibLES     
+##  6 Huenchumilla … 2020-03-23       30 Congr… &quot;Por con… Espinosa Á… Federación N…
+##  7 Pugh Olavarrí… 2020-03-13       30 Argen… &quot;Reunión… Sallorenzo… Facebook     
+##  8 Galilea Vial,… 2020-03-11       20 Ofici… &quot;Alcance… Bssaber, G… DIDI MOBILIT…
+##  9 Coloma Correa… 2020-03-11       15 Ofici… &quot;El Cent… SILVA ARAN… Centro de Es…
+## 10 Bianchi Chele… 2020-03-11       30 piso … &quot;artícul… Guzmán pon… Asociacion d…
+## # … with 3,371 more rows</code></pre>
+<p>Como el resultado es el esperado, reescribiremos el objeto para guardar los cambios.</p>
+<pre class="r"><code>reuniones &lt;- reuniones %&gt;% 
+  mutate(duracion = str_remove(duracion, &quot; Min.&quot;), 
+         duracion = as.numeric(duracion))</code></pre>
+<p>¡Listo! Nuestros datos ya están lo suficientemente limpios y ordenados como para poder analizarlos.</p>
+</div>
+</div>
+<div id="guardar-los-datos-floppy_disk" class="section level4">
+<h4>Guardar los datos 💾</h4>
+<p>Ahora que tenemos la tabla de audiencias en un solo <em>data frame</em> ordenado, podríamos querer guardar nuestro objeto como archivo <code>.csv</code>. Hay dos cosas que tenemos que considerar:</p>
+<ul>
+<li>No podemos guardar el archivo usando como delimitador comas o puntos y comas, ya que algunas columnas contienen esos signos de puntuación.</li>
+<li>Estos datos cambian con el tiempo, así que sería importante que el nombre del archivo tuviera la fecha en que los recuperamos.</li>
+</ul>
+<p>Para resolver el primer punto, usaremos como delimitador una barra <code>|</code>. Es un signo que no aparece en ninguna columna. Para resolver el segundo punto, crearemos un objeto que contenga la fecha de hoy con la función <code>today()</code> del paquete {lubridate}. Luego, usaremos el paquete {glue} para componer nuestro nombre de archivo:</p>
+<pre class="r"><code>hoy &lt;- today()
+write_delim(reuniones, glue(&quot;reuniones_senadores_{hoy}&quot;), delim = &quot;|&quot;)</code></pre>
+</div>
+</div>
+<div id="explorando-las-reuniones-de-lobby-en-el-senado-mag" class="section level2">
+<h2>Explorando las reuniones de lobby en el senado 🔍</h2>
+<div id="buscar-materias-de-interés-mag_right" class="section level4">
+<h4>Buscar materias de interés 🔎</h4>
+<p>La variable <code>materia</code> es la que indica el tema de la reunión. Una manera de filtrar las filas a partir de la búsqueda de términos clave es usando la función <code>str_detect()</code> del paqute {stringr}. Veamos un ejemplo con las aplicaciones de transporte privado. Usaremos el paquete {kableExtra} para visualizar mejor la tabla acá y descartaremos un par de columnas</p>
+<pre class="r"><code>reuniones %&gt;% 
+  filter(str_detect(materia, &quot;uber&quot;)) %&gt;% 
+  select(sujeto_pasivo, fecha, materia, representado) %&gt;% 
+  kable() %&gt;%
+  scroll_box(width = &quot;100%&quot;, height = &quot;500px&quot;)</code></pre>
+<div style="border: 1px solid #ddd; padding: 0px; overflow-y: scroll; height:500px; overflow-x: scroll; width:100%; ">
+<table>
+<thead>
+<tr>
+<th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;">
+sujeto_pasivo
+</th>
+<th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;">
+fecha
+</th>
+<th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;">
+materia
+</th>
+<th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;">
+representado
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Coloma Correa, Juan Antonio
+</td>
+<td style="text-align:left;">
+2019-08-21
+</td>
+<td style="text-align:left;">
+indicaciones ley uber
+</td>
+<td style="text-align:left;">
+ACUA CHILE
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+García Huidobro Sanfuentes, Alejandro
+</td>
+<td style="text-align:left;">
+2019-06-06
+</td>
+<td style="text-align:left;">
+conversar sobre nueva ley uber.
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Aravena Acuña, Carmen Gloria
+</td>
+<td style="text-align:left;">
+2019-04-15
+</td>
+<td style="text-align:left;">
+Dar a conocer su preocupación como representante del Movimiento Ciudadano Defendamos el Taxi, con respecto a la regulación de Huber
+</td>
+<td style="text-align:left;">
+Movimiento Ciudadano Defendamos el taxi
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Quinteros Lara, Rabindranath
+</td>
+<td style="text-align:left;">
+2019-03-21
+</td>
+<td style="text-align:left;">
+Presentación de Director para asuntos gubernamentales y entrega de opinión sobre proyecto de ley de fármacos II..
+</td>
+<td style="text-align:left;">
+Abbott Laboratories de Chile Ltda.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Allamand Zavala, Andrés
+</td>
+<td style="text-align:left;">
+2018-05-24
+</td>
+<td style="text-align:left;">
+Eleonora Rabinovich, encargada de Políticas Públicas y asuntos de Gobierno y Tamar Colodenco, encargada de Políticas Públicas y relaciones gubernamentales, ambas representantes de Google en Chile y Nicolás Yuraseck, lobbista.
+El motivo de la solicitud de reunión, es para exponer al Senador Andrés Allamand, quien integra la Comisión de Constitución, respecto al proyecto de ley de datos personales que iniciará su discusión en particular en la Comisión de Constitución del Senado.
+En la reunión los asistentes indican que se han reunido con el Senador Felipe Harboe,quien lleva 10 años viendo este proyecto de ley. Comentan que es un gran proyecto y que Chile esta dando un gran paso en cuanto a ley de datos personales.
+El Senador Andrés Allamand les indica que este año comenzó a integrar la Comisión de Constitución, y que las indicaciones del proyecto serán hasta el día 07 de junio, por lo que espera que pueda llegar a buen término este gran proyecto.Les aconseja que cualquier observación que tengan las hagan llegas vía correo electrónico a todos los integrantes de esta comisión.
+OBS.
+Si bien la reunión fue solicitada en representación de la Cámara de Comercio, quienes asistieron a esta son representantes de Google en Chile, el error se produce según señala Nicolas Yuraseck,( Lobbista quien solicita la reunión), por encontrarse registrado de forma automática en el sistema.
+</td>
+<td style="text-align:left;">
+Camara Nacional de Comercio
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Rossi Ciocca, Fulvio
+</td>
+<td style="text-align:left;">
+2016-05-18
+</td>
+<td style="text-align:left;">
+informacion subre uber
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Mmm… Tenemos tres problemas:</p>
+<ol style="list-style-type: decimal">
+<li>Nuestra búsqueda es sensible a mayúsculas y minúculas. Queremos que encuentre “uber”, pero también “Uber”.</li>
+<li>A veces la gente escribe “Huber”</li>
+<li>Nuestro patrón de búsqueda no distingue cuando “uber” aparece dentro de otra palabra, como en la línea 5: “g<strong>uber</strong>namentales”.</li>
+</ol>
+<p>Para resolver esto haremos tres cambios:</p>
+<ul>
+<li>agregaremos la opción <code>ignore_case = TRUE</code> dentro de <code>regex()</code></li>
+<li>indicaremos que a veces puede aparecer una “h” al principio: <code>"h*uber"</code></li>
+<li>delimitaremos nuestro patrón para que no lo busque dentro de otra palabra: <code>"\\bh*uber\\b"</code></li>
+</ul>
+<pre class="r"><code>reuniones %&gt;% 
+  filter(str_detect(materia, regex(&quot;\\bh*uber\\b&quot;, ignore_case = TRUE))) %&gt;% 
+  select(sujeto_pasivo, fecha, materia, representado) %&gt;% 
+  kable() %&gt;% 
+  scroll_box(width = &quot;100%&quot;, height = &quot;500px&quot;)</code></pre>
+<div style="border: 1px solid #ddd; padding: 0px; overflow-y: scroll; height:500px; overflow-x: scroll; width:100%; ">
+<table>
+<thead>
+<tr>
+<th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;">
+sujeto_pasivo
+</th>
+<th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;">
+fecha
+</th>
+<th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;">
+materia
+</th>
+<th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;">
+representado
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2019-10-11
+</td>
+<td style="text-align:left;">
+Se presentó posición y algunos tenores que se tienen sobre cómo estaría quedando Ley Uber.
+</td>
+<td style="text-align:left;">
+ACUA CHILE
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Aravena Acuña, Carmen Gloria
+</td>
+<td style="text-align:left;">
+2019-08-29
+</td>
+<td style="text-align:left;">
+Manifiestan preocupaciones del sector por Proyecto de Ley Uber
+</td>
+<td style="text-align:left;">
+AGECOPVR AG.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Quinteros Lara, Rabindranath
+</td>
+<td style="text-align:left;">
+2019-08-22
+</td>
+<td style="text-align:left;">
+Ley Uber
+</td>
+<td style="text-align:left;">
+Uber VB
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Guillier Álvarez, Alejandro
+</td>
+<td style="text-align:left;">
+2019-08-22
+</td>
+<td style="text-align:left;">
+Indicaciones Ley Uber
+</td>
+<td style="text-align:left;">
+ACUA CHILE
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Aravena Acuña, Carmen Gloria
+</td>
+<td style="text-align:left;">
+2019-08-21
+</td>
+<td style="text-align:left;">
+Ley Uber solicitan se legisle para que haya una tarifa mínima de uso.
+</td>
+<td style="text-align:left;">
+ACUA CHILE
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Coloma Correa, Juan Antonio
+</td>
+<td style="text-align:left;">
+2019-08-21
+</td>
+<td style="text-align:left;">
+indicaciones ley uber
+</td>
+<td style="text-align:left;">
+ACUA CHILE
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ferrada Henríquez, Rafael Alejandro
+</td>
+<td style="text-align:left;">
+2019-07-04
+</td>
+<td style="text-align:left;">
+Informar sobre los detalles de la operación de Uber en Chile
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Galilea Vial, Rodrigo
+</td>
+<td style="text-align:left;">
+2019-06-10
+</td>
+<td style="text-align:left;">
+Informar sobre los detalles de la operación de Uber en Chile.
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+García Huidobro Sanfuentes, Alejandro
+</td>
+<td style="text-align:left;">
+2019-06-06
+</td>
+<td style="text-align:left;">
+conversar sobre nueva ley uber.
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pugh Olavarría, Kenneth
+</td>
+<td style="text-align:left;">
+2019-05-16
+</td>
+<td style="text-align:left;">
+Alcances de la Ley UBER
+</td>
+<td style="text-align:left;">
+Movimiento Ciudadano Defendamos el taxi
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2019-05-06
+</td>
+<td style="text-align:left;">
+Se presenta preocupación por ley en trámite sobre plataformas (Ley Uber) en lo perjudicial que resulta para los taxis
+</td>
+<td style="text-align:left;">
+Movimiento Ciudadano Defendamos el taxi
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2019-05-06
+</td>
+<td style="text-align:left;">
+Se presenta antecedentes con que cuentan en materia de lo perjudicial de la aplicación de Ley de plataformas (UBER) de la forma en que se está construyendo
+</td>
+<td style="text-align:left;">
+CAMARA DEL TRASPORTE MENOR TAXI Y TURISMO
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2019-04-29
+</td>
+<td style="text-align:left;">
+Se presenta representante de UBER en Chile y expone sobre los beneficios de la aplicación en Chile y en otros países
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2019-04-29
+</td>
+<td style="text-align:left;">
+Hacen presente lo que significa la llamada Ley Uber de la forma en que está quedando y cómo sería aplicada
+</td>
+<td style="text-align:left;">
+Marcelo Gutierrez Feliu
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Aravena Acuña, Carmen Gloria
+</td>
+<td style="text-align:left;">
+2019-04-15
+</td>
+<td style="text-align:left;">
+Dar a conocer su preocupación como representante del Movimiento Ciudadano Defendamos el Taxi, con respecto a la regulación de Huber
+</td>
+<td style="text-align:left;">
+Movimiento Ciudadano Defendamos el taxi
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Galilea Vial, Rodrigo
+</td>
+<td style="text-align:left;">
+2019-04-15
+</td>
+<td style="text-align:left;">
+Fueron recibidos por la Srta. Camila Madariaga, Asesora Legislativa. Ley Uber
+</td>
+<td style="text-align:left;">
+Movimiento Ciudadano Defendamos el taxi
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2019-04-15
+</td>
+<td style="text-align:left;">
+Presenta aplicación china que se implementará en Chile sobre plataforma de autos, similar a Uber.
+Se instalan en Chile por que consideran que es la puerta de entrada para países del Conosur.
+Se plantean opiniones en relación a ley que se está discutiendo en el Congreso
+</td>
+<td style="text-align:left;">
+Guangyu Qiu
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ossandón Irarrázabal, Manuel José
+</td>
+<td style="text-align:left;">
+2018-11-12
+</td>
+<td style="text-align:left;">
+UBER
+</td>
+<td style="text-align:left;">
+Joaquín Godoy Ibañez
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Durana Semir, Jose Miguel
+</td>
+<td style="text-align:left;">
+2018-05-10
+</td>
+<td style="text-align:left;">
+Apoyo al transporte público por el tema Uber
+</td>
+<td style="text-align:left;">
+Eduardo Arellano
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Araya Guerrero, Pedro
+</td>
+<td style="text-align:left;">
+2017-04-10
+</td>
+<td style="text-align:left;">
+Presentación de la plataforma tecnológica de UBER en la Región de Antofagasta
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ossandón Irarrázabal, Manuel José
+</td>
+<td style="text-align:left;">
+2016-12-12
+</td>
+<td style="text-align:left;">
+Manifestar su opinión y consideraciones relacionadas con el PL de Plataformas tecnológicas (Uber / taxis)
+</td>
+<td style="text-align:left;">
+CORPORACION DE TRANSPORTE Y TAXIS INDEPENDIENTES
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Harboe Bascuñán, Felipe
+</td>
+<td style="text-align:left;">
+2016-11-10
+</td>
+<td style="text-align:left;">
+Dar a Conocer los problemas generados por la empresa UBER en la capital Provincial. Jueves 10 de noviembre a las 16:00 horas. Oficina Parlamentaria de Chillán
+</td>
+<td style="text-align:left;">
+HECTOR AEDO
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ossandón Irarrázabal, Manuel José
+</td>
+<td style="text-align:left;">
+2016-09-30
+</td>
+<td style="text-align:left;">
+Manifestar su preocupación por los conflictos con las aplicaciones como Uber y Cabify
+</td>
+<td style="text-align:left;">
+chiletaxi
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Muñoz D`Albora, Adriana
+</td>
+<td style="text-align:left;">
+2016-09-06
+</td>
+<td style="text-align:left;">
+Dar a conocer los servicios que entrega Uber a nivel internacional y nacional, destacando su experiencia en modelos de carsharing y carpooling dado que podrían ser una buena alternativa para mejorar las condiciones de movilidad en diferentes ciudades del país
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Harboe Bascuñán, Felipe
+</td>
+<td style="text-align:left;">
+2016-09-06
+</td>
+<td style="text-align:left;">
+Dar a conocer los servicios que entrega UBER, destacando su experiencia en modelos de carsharing y carpooling dado que podrían ser una buena alternativa para la movilidad en diferentes ciudades del país. Se agendó para el día Martes 6 de septiembre a las 12:30 horas.
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pérez Varela, Víctor
+</td>
+<td style="text-align:left;">
+2016-09-06
+</td>
+<td style="text-align:left;">
+Información sobre sistema de transporte UBER y cómo funciona
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Coloma Correa, Juan Antonio
+</td>
+<td style="text-align:left;">
+2016-08-30
+</td>
+<td style="text-align:left;">
+Dar a conocer los servicios que entrega Uber a nivel internacional y nacional, destacando su experiencia en modelos de carsharing y carpooling dado que podrían ser una buena alternativa para mejorar las condiciones de movilidad en diferentes ciudades del país.
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Prokurica Prokurica, Baldo
+</td>
+<td style="text-align:left;">
+2016-05-24
+</td>
+<td style="text-align:left;">
+Problemática UBER.
+</td>
+<td style="text-align:left;">
+sindicato
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Rossi Ciocca, Fulvio
+</td>
+<td style="text-align:left;">
+2016-05-18
+</td>
+<td style="text-align:left;">
+informacion subre uber
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Horvath Kiss, Antonio
+</td>
+<td style="text-align:left;">
+2016-05-09
+</td>
+<td style="text-align:left;">
+Dar a conocer los servicios que entrega Uber a nivel nacional e internacional.
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Harboe Bascuñán, Felipe
+</td>
+<td style="text-align:left;">
+2016-05-02
+</td>
+<td style="text-align:left;">
+Dar a conocer los servicios que entrega Uber a nivel internacional y nacional. Martes 6 de septiembre a las 12:00 horas en dependencias del Senado en Valparaíso
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Huerta Estrada, José Alejandro
+</td>
+<td style="text-align:left;">
+2016-04-14
+</td>
+<td style="text-align:left;">
+Manifestar su parecer sobre empresdas UBER Y Taxistas
+</td>
+<td style="text-align:left;">
+TRANSPORTES CASTRO Y CORREA LTDA
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ossandón Irarrázabal, Manuel José
+</td>
+<td style="text-align:left;">
+2016-04-11
+</td>
+<td style="text-align:left;">
+Graves daños economicos que esta ocasionando al gremio de taxistas y radiotaxis ejecutivos, empresas extranjeras que estan operando en Santiago ilegalmente como son las empresas Uber y Cabify, las que no estan reguladas ni por el decreto 212 ni por el decreto 80. Que son los unicos decretos que regulan el transporte publico y privado en Chile
+</td>
+<td style="text-align:left;">
+ASOCIACION GREMIAL DE RADIOTAXIS EJECUTIVOS DE LA REGION METROPOLITANA
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Girardi Lavín, Guido
+</td>
+<td style="text-align:left;">
+2015-07-02
+</td>
+<td style="text-align:left;">
+Se expuso las estrategias viales que presenta Uber para Santiago, así como de las alternativas de transporte con Uber x y otras iniciativas que han llevado adelante en Latinoamerica y Estados Unidos
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Si quisiéramos encontrar todas las audiencias que abordaron este tema, deberíamos ampliar nuestra búsqueda y agregar las otras compañías que ofrecen en Chile este tipo de servicios. También debiésemos agregar el término <em>taxi</em>.</p>
+<pre class="r"><code>reuniones %&gt;% 
+  filter(str_detect(materia, regex(&quot;\\bh*uber\\b|didi|cabify|beat|taxi&quot;, ignore_case = TRUE))) %&gt;% 
+  select(sujeto_pasivo, fecha, materia, representado) %&gt;% 
+  kable() %&gt;% 
+  scroll_box(width = &quot;100%&quot;, height = &quot;500px&quot;)</code></pre>
+<div style="border: 1px solid #ddd; padding: 0px; overflow-y: scroll; height:500px; overflow-x: scroll; width:100%; ">
+<table>
+<thead>
+<tr>
+<th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;">
+sujeto_pasivo
+</th>
+<th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;">
+fecha
+</th>
+<th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;">
+materia
+</th>
+<th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;">
+representado
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2019-11-18
+</td>
+<td style="text-align:left;">
+Presenta propuesta para aplicaciones de transnportes de pasajeros a fin de unificar los taxis y los particulares. No lo ha hablado con Ministerio de Transportes, por lo cual se le sugiere hablar con asesores de la Ministra.
+</td>
+<td style="text-align:left;">
+Jorge Arancibia Fuentes
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2019-10-14
+</td>
+<td style="text-align:left;">
+Presenta funcionamiento de Cabify y solicita considerar lo que les estaría afectando en la nueva ley
+</td>
+<td style="text-align:left;">
+Ignacio Gutierrez
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2019-10-14
+</td>
+<td style="text-align:left;">
+Presenta que es Cabify y lo que han hecho todo este tiempo que han funcionado, es una empresa española que se encuentra funcionando en 14 países.
+Han impulsado a condutores que hagan curso de licencia especialo con automoviclub, pero hay pocos cupos. Muestra la diferencia que tienen con otras aplicaciones como el pago de impuesto por parte de los conductores, están constiuidos en Chiole poro lo que pagan impuestos en el país.
+</td>
+<td style="text-align:left;">
+Ignacio Gutierrez
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2019-10-11
+</td>
+<td style="text-align:left;">
+Se presentó posición y algunos tenores que se tienen sobre cómo estaría quedando Ley Uber.
+</td>
+<td style="text-align:left;">
+ACUA CHILE
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Aravena Acuña, Carmen Gloria
+</td>
+<td style="text-align:left;">
+2019-08-29
+</td>
+<td style="text-align:left;">
+Manifiestan preocupaciones del sector por Proyecto de Ley Uber
+</td>
+<td style="text-align:left;">
+AGECOPVR AG.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Quinteros Lara, Rabindranath
+</td>
+<td style="text-align:left;">
+2019-08-22
+</td>
+<td style="text-align:left;">
+Ley Uber
+</td>
+<td style="text-align:left;">
+Uber VB
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Guillier Álvarez, Alejandro
+</td>
+<td style="text-align:left;">
+2019-08-22
+</td>
+<td style="text-align:left;">
+Indicaciones Ley Uber
+</td>
+<td style="text-align:left;">
+ACUA CHILE
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Aravena Acuña, Carmen Gloria
+</td>
+<td style="text-align:left;">
+2019-08-21
+</td>
+<td style="text-align:left;">
+Ley Uber solicitan se legisle para que haya una tarifa mínima de uso.
+</td>
+<td style="text-align:left;">
+ACUA CHILE
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Coloma Correa, Juan Antonio
+</td>
+<td style="text-align:left;">
+2019-08-21
+</td>
+<td style="text-align:left;">
+indicaciones ley uber
+</td>
+<td style="text-align:left;">
+ACUA CHILE
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Quintana Leal, Jaime
+</td>
+<td style="text-align:left;">
+2019-08-08
+</td>
+<td style="text-align:left;">
+Presentación de la compañía, sus planes y proyectos en la región. Presentación de la posición de Didi sobre el Proyecto de Ley de Plataforma de Movilidad.
+</td>
+<td style="text-align:left;">
+DIDI MOBILITY CHILE SPA
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ferrada Henríquez, Rafael Alejandro
+</td>
+<td style="text-align:left;">
+2019-08-08
+</td>
+<td style="text-align:left;">
+Presentación de DiDi y visión sobre futura regulación
+</td>
+<td style="text-align:left;">
+DIDI MOBILITY CHILE SPA
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ferrada Henríquez, Rafael Alejandro
+</td>
+<td style="text-align:left;">
+2019-07-04
+</td>
+<td style="text-align:left;">
+Informar sobre los detalles de la operación de Uber en Chile
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Galilea Vial, Rodrigo
+</td>
+<td style="text-align:left;">
+2019-06-10
+</td>
+<td style="text-align:left;">
+Informar sobre los detalles de la operación de Uber en Chile.
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+García Huidobro Sanfuentes, Alejandro
+</td>
+<td style="text-align:left;">
+2019-06-06
+</td>
+<td style="text-align:left;">
+conversar sobre nueva ley uber.
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Durana Semir, Jose Miguel
+</td>
+<td style="text-align:left;">
+2019-05-16
+</td>
+<td style="text-align:left;">
+Transporte público menor (Línea de Taxi colectivos)
+</td>
+<td style="text-align:left;">
+Asociación Regional Taxi Colectivo Arica y Parinacota
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pugh Olavarría, Kenneth
+</td>
+<td style="text-align:left;">
+2019-05-16
+</td>
+<td style="text-align:left;">
+Alcances de la Ley UBER
+</td>
+<td style="text-align:left;">
+Movimiento Ciudadano Defendamos el taxi
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2019-05-06
+</td>
+<td style="text-align:left;">
+Se presenta preocupación por ley en trámite sobre plataformas (Ley Uber) en lo perjudicial que resulta para los taxis
+</td>
+<td style="text-align:left;">
+Movimiento Ciudadano Defendamos el taxi
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2019-05-06
+</td>
+<td style="text-align:left;">
+Se presenta antecedentes con que cuentan en materia de lo perjudicial de la aplicación de Ley de plataformas (UBER) de la forma en que se está construyendo
+</td>
+<td style="text-align:left;">
+CAMARA DEL TRASPORTE MENOR TAXI Y TURISMO
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2019-04-29
+</td>
+<td style="text-align:left;">
+Se presenta representante de UBER en Chile y expone sobre los beneficios de la aplicación en Chile y en otros países
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2019-04-29
+</td>
+<td style="text-align:left;">
+Hacen presente lo que significa la llamada Ley Uber de la forma en que está quedando y cómo sería aplicada
+</td>
+<td style="text-align:left;">
+Marcelo Gutierrez Feliu
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Aravena Acuña, Carmen Gloria
+</td>
+<td style="text-align:left;">
+2019-04-15
+</td>
+<td style="text-align:left;">
+Dar a conocer su preocupación como representante del Movimiento Ciudadano Defendamos el Taxi, con respecto a la regulación de Huber
+</td>
+<td style="text-align:left;">
+Movimiento Ciudadano Defendamos el taxi
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Galilea Vial, Rodrigo
+</td>
+<td style="text-align:left;">
+2019-04-15
+</td>
+<td style="text-align:left;">
+Fueron recibidos por la Srta. Camila Madariaga, Asesora Legislativa. Ley Uber
+</td>
+<td style="text-align:left;">
+Movimiento Ciudadano Defendamos el taxi
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2019-04-15
+</td>
+<td style="text-align:left;">
+Presenta aplicación china que se implementará en Chile sobre plataforma de autos, similar a Uber.
+Se instalan en Chile por que consideran que es la puerta de entrada para países del Conosur.
+Se plantean opiniones en relación a ley que se está discutiendo en el Congreso
+</td>
+<td style="text-align:left;">
+Guangyu Qiu
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ossandón Irarrázabal, Manuel José
+</td>
+<td style="text-align:left;">
+2018-12-18
+</td>
+<td style="text-align:left;">
+SITUACIÓN DE TAXISTAS
+</td>
+<td style="text-align:left;">
+Luis Contreras Peñaloza
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ossandón Irarrázabal, Manuel José
+</td>
+<td style="text-align:left;">
+2018-11-12
+</td>
+<td style="text-align:left;">
+UBER
+</td>
+<td style="text-align:left;">
+Joaquín Godoy Ibañez
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Durana Semir, Jose Miguel
+</td>
+<td style="text-align:left;">
+2018-05-26
+</td>
+<td style="text-align:left;">
+Sobre paro de taxistas y polución de vehículos en Arica
+</td>
+<td style="text-align:left;">
+Ricardo Elgueta
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Durana Semir, Jose Miguel
+</td>
+<td style="text-align:left;">
+2018-05-10
+</td>
+<td style="text-align:left;">
+Apoyo al transporte público por el tema Uber
+</td>
+<td style="text-align:left;">
+Eduardo Arellano
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Araya Guerrero, Pedro
+</td>
+<td style="text-align:left;">
+2017-04-10
+</td>
+<td style="text-align:left;">
+Presentación de la plataforma tecnológica de UBER en la Región de Antofagasta
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ossandón Irarrázabal, Manuel José
+</td>
+<td style="text-align:left;">
+2016-12-12
+</td>
+<td style="text-align:left;">
+Manifestar su opinión y consideraciones relacionadas con el PL de Plataformas tecnológicas (Uber / taxis)
+</td>
+<td style="text-align:left;">
+CORPORACION DE TRANSPORTE Y TAXIS INDEPENDIENTES
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Huerta Estrada, José Alejandro
+</td>
+<td style="text-align:left;">
+2016-12-07
+</td>
+<td style="text-align:left;">
+Manifestar su opinión y planatear ideas a los proyectyos que regulan las aplicaciones de transporte y taxis.
+</td>
+<td style="text-align:left;">
+Juan Font
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Harboe Bascuñán, Felipe
+</td>
+<td style="text-align:left;">
+2016-11-10
+</td>
+<td style="text-align:left;">
+Dar a Conocer los problemas generados por la empresa UBER en la capital Provincial. Jueves 10 de noviembre a las 16:00 horas. Oficina Parlamentaria de Chillán
+</td>
+<td style="text-align:left;">
+HECTOR AEDO
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ossandón Irarrázabal, Manuel José
+</td>
+<td style="text-align:left;">
+2016-09-30
+</td>
+<td style="text-align:left;">
+Manifestar su preocupación por los conflictos con las aplicaciones como Uber y Cabify
+</td>
+<td style="text-align:left;">
+chiletaxi
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Muñoz D`Albora, Adriana
+</td>
+<td style="text-align:left;">
+2016-09-06
+</td>
+<td style="text-align:left;">
+Dar a conocer los servicios que entrega Uber a nivel internacional y nacional, destacando su experiencia en modelos de carsharing y carpooling dado que podrían ser una buena alternativa para mejorar las condiciones de movilidad en diferentes ciudades del país
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Harboe Bascuñán, Felipe
+</td>
+<td style="text-align:left;">
+2016-09-06
+</td>
+<td style="text-align:left;">
+Dar a conocer los servicios que entrega UBER, destacando su experiencia en modelos de carsharing y carpooling dado que podrían ser una buena alternativa para la movilidad en diferentes ciudades del país. Se agendó para el día Martes 6 de septiembre a las 12:30 horas.
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pérez Varela, Víctor
+</td>
+<td style="text-align:left;">
+2016-09-06
+</td>
+<td style="text-align:left;">
+Información sobre sistema de transporte UBER y cómo funciona
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Coloma Correa, Juan Antonio
+</td>
+<td style="text-align:left;">
+2016-08-30
+</td>
+<td style="text-align:left;">
+Dar a conocer los servicios que entrega Uber a nivel internacional y nacional, destacando su experiencia en modelos de carsharing y carpooling dado que podrían ser una buena alternativa para mejorar las condiciones de movilidad en diferentes ciudades del país.
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Prokurica Prokurica, Baldo
+</td>
+<td style="text-align:left;">
+2016-05-24
+</td>
+<td style="text-align:left;">
+Problemática UBER.
+</td>
+<td style="text-align:left;">
+sindicato
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Rossi Ciocca, Fulvio
+</td>
+<td style="text-align:left;">
+2016-05-18
+</td>
+<td style="text-align:left;">
+informacion subre uber
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Horvath Kiss, Antonio
+</td>
+<td style="text-align:left;">
+2016-05-09
+</td>
+<td style="text-align:left;">
+Dar a conocer los servicios que entrega Uber a nivel nacional e internacional.
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Harboe Bascuñán, Felipe
+</td>
+<td style="text-align:left;">
+2016-05-02
+</td>
+<td style="text-align:left;">
+Dar a conocer los servicios que entrega Uber a nivel internacional y nacional. Martes 6 de septiembre a las 12:00 horas en dependencias del Senado en Valparaíso
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ossandón Irarrázabal, Manuel José
+</td>
+<td style="text-align:left;">
+2016-04-28
+</td>
+<td style="text-align:left;">
+Poner en conocimiento del senador los distintos problemas generados por las aplicaciones de taxis las cuales trabajan con vehículos no autorizados por el Ministerio de transportes y telecomunicaciones.
+</td>
+<td style="text-align:left;">
+Johann müller
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Huerta Estrada, José Alejandro
+</td>
+<td style="text-align:left;">
+2016-04-14
+</td>
+<td style="text-align:left;">
+Manifestar su parecer sobre empresdas UBER Y Taxistas
+</td>
+<td style="text-align:left;">
+TRANSPORTES CASTRO Y CORREA LTDA
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ossandón Irarrázabal, Manuel José
+</td>
+<td style="text-align:left;">
+2016-04-13
+</td>
+<td style="text-align:left;">
+SITUACION DE LOS TAXIS COLECTIVOS
+</td>
+<td style="text-align:left;">
+PEDRO PIZARRO FERNANDEZ
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ossandón Irarrázabal, Manuel José
+</td>
+<td style="text-align:left;">
+2016-04-11
+</td>
+<td style="text-align:left;">
+Graves daños economicos que esta ocasionando al gremio de taxistas y radiotaxis ejecutivos, empresas extranjeras que estan operando en Santiago ilegalmente como son las empresas Uber y Cabify, las que no estan reguladas ni por el decreto 212 ni por el decreto 80. Que son los unicos decretos que regulan el transporte publico y privado en Chile
+</td>
+<td style="text-align:left;">
+ASOCIACION GREMIAL DE RADIOTAXIS EJECUTIVOS DE LA REGION METROPOLITANA
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Lagos Weber, Ricardo
+</td>
+<td style="text-align:left;">
+2015-11-25
+</td>
+<td style="text-align:left;">
+Decreto 210, especificamente presentan inquietudes sobre la entrega de recursos de programa renueva tu taxi
+</td>
+<td style="text-align:left;">
+S.T.C. Linea Juan Egaña
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Goic Boroevic, Carolina
+</td>
+<td style="text-align:left;">
+2015-09-24
+</td>
+<td style="text-align:left;">
+Solicitan la incorporación de los taxis básicos, ejecutivo y de turismo como beneficiarios del bono adicional especial que contempla el proyecto que introduce mejoras al trasporte público remunerado de pasajeros.
+</td>
+<td style="text-align:left;">
+TRANSPORTE
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Allende Bussi, Isabel
+</td>
+<td style="text-align:left;">
+2015-08-27
+</td>
+<td style="text-align:left;">
+Transportes - taxis colectivos.-
+</td>
+<td style="text-align:left;">
+mauricio acevedo quiroz
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Guillier Álvarez, Alejandro
+</td>
+<td style="text-align:left;">
+2015-08-18
+</td>
+<td style="text-align:left;">
+1.- Subsidio de renovación de material de los taxis colectivos en todas las regiones de Chile
+2.- Ley de Suplemento de Financiamiento del Transantiago (incluye reembolso compensatorio para los taxis colectivos de Chile)
+</td>
+<td style="text-align:left;">
+Fidel Vergara
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Girardi Lavín, Guido
+</td>
+<td style="text-align:left;">
+2015-07-02
+</td>
+<td style="text-align:left;">
+Se expuso las estrategias viales que presenta Uber para Santiago, así como de las alternativas de transporte con Uber x y otras iniciativas que han llevado adelante en Latinoamerica y Estados Unidos
+</td>
+<td style="text-align:left;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Allende Bussi, Isabel
+</td>
+<td style="text-align:left;">
+2015-05-04
+</td>
+<td style="text-align:left;">
+<p>Intercambiar información acerca de la situación que afecta a los taxis colectivos en las comunas de Copiapó, Diego de Almagro y Chañaral, principalmente.</p>
+<p>Se conversó acerca de la importancia de apoyar a los propietarios de los vehículos para que puedan poner en condiciones a los taxis colectivos. Asimismo, la situación de los conductores, sus fuentes laborales, y el desarrollo de las medidas que puedan apoyar la continuación y desarrollo de este tipo de transporte?.</p>
+Por su parte, el Presidente de CONTTRAMEN, Eduardo Castillo le informó , acerca de la cantidad de taxis colectivos que ellos han catastrado y que se encuentran con problemas. ?Las comunas más afectadas son Copiapó, con 1477 vehículos Diego de Almagro con 5 y Chañaral con 88. Además se han visto afectados tanto por el mayor valor de los repuestos, como por la escasez de los mismos?.
+</td>
+<td style="text-align:left;">
+Confederación Gremial de Organizaciones, Dueños, Conductores y Microempresarios de Taxis Colectivos y Transporte Menor Público y Privado de Chile. CONTTRAMEN C.G
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Chahuán Chahuán, Francisco
+</td>
+<td style="text-align:left;">
+2015-03-11
+</td>
+<td style="text-align:left;">
+plantea reforma a la ley de transito en su art. 40, respecto de la clasificación de taxis colectivos
+</td>
+<td style="text-align:left;">
+Gaston Fontecilla
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Este es solo un ejemplo de cómo podemos buscar materias de interés. Si hay algún otro tema que te interesa, puedes buscarlo aplicando este tipo de patrones.</p>
+</div>
+<div id="quiénes-han-solicitado-más-reuniones-eyes" class="section level3">
+<h3>¿Quiénes han solicitado más reuniones? 👀</h3>
+<p>Algo que sería interesante saber es quiénes han solicitado más reuniones, es decir, identificar a los/las <em>lobbistas</em> que participan con más frecuencias en audiencias en el Senado.
+Actualmente en la columna <code>asistentes</code> tenemos en una misma celda a todas las personas que participaron en la reunión. Para responder nuestra pregunta, necesitamos dividir esa columna para poder tener a cada asistente en una sola celda. Eso nos permitirá sumar cuántas veces aparece cada uno/a.
+Para lograr esto, utilizaremos la función <code>separate_rows()</code> del paquete {tidyr}. Hace lo mismo que <code>separate()</code>, pero con filas en vez de columnas. Para poder hacer la división, tenemos que indicar cuál es el patrón que separa cada uno de los nombres. En este caso, pareciera ser un punto y coma:</p>
+<pre><code>## # A tibble: 6 x 1
+##   asistentes                                                                    
+##   &lt;chr&gt;                                                                         
+## 1 Clement, Arturo; Picón Gutiérrez, Francisco Roberto; Del Solar Agüero, Felipe…
+## 2 Gallo Delgado, Fatima Patricia; Puelle, María Jimena                          
+## 3 Rimbaud, Axel                                                                 
+## 4 Reinoso Cifuentes, Mauricio; Bustos Munizaga, Maggie; Bielefeldt Herrería, Se…
+## 5 Munoz, Victoria; Amigo Bravo, Claudia Andrea; Montecinos, Erika; Benado Verga…
+## 6 Espinosa Ábalos, Cristian; TOLEDO MORENO, LUIS ALEJANDRO; Lagos, Patricio; FI…</code></pre>
+<p>Además de separar los nombres, los convertiremos a formato título, es decir, haremos que la inicial de cada palabra esté en mayúscula. ¿Por qué hacemos esto? Porque como esto son datos que se ingresan manualmente, nada asegura que todas las personas lo hagan utilizando el mismo criterio. A veces aparecen solo con mayúscula inicial, otras solo con MAYÚSCULAS y otras solo con minúsculas. Al utilizar la función <code>str_to_title()</code> nos aseguramos que todos los nombres queden escritos del mismo modo y así podamos sumarlos.
+⚠ADVERTENCIA⚠: esto no resuelve errores de tipeo. Tampoco que a unas veces las personas se hayan registrado con el primer apellido y otras con los dos.</p>
+<p>Exploremos quiénes son las cinco personas que han participado en más reuniones desde 2014:</p>
+<pre class="r"><code>reuniones %&gt;% 
+  separate_rows(asistentes, sep = &quot;; &quot;) %&gt;% 
+  mutate(asistentes = str_to_title(asistentes)) %&gt;% 
+  count(asistentes, sort = T) %&gt;% 
+  top_n(5)</code></pre>
+<p>Todos son representantes de las principales agencias de lobby del país:</p>
+<p><img src="/posts/scraping-audiencias-senado.es_files/top-5-lobby.JPG" /></p>
+<p>Sería razonable sospechar que el nombre del primer <em>lobista</em> pueda estar escrito de más de una forma en la base de datos (por ejemplo, que en algún momento se haya registrado como “Aguero” en vez de “Agüero”). Exploremos buscando por su primer apellido “Del Solar”:</p>
+<pre class="r"><code>reuniones %&gt;% 
+  separate_rows(asistentes, sep = &quot;; &quot;) %&gt;% 
+  mutate(asistentes = str_to_title(asistentes)) %&gt;% 
+  filter(str_detect(asistentes, &quot;Del Solar&quot;)) %&gt;% 
+  count(asistentes, sort = TRUE)</code></pre>
+<pre><code>## # A tibble: 7 x 2
+##   asistentes                        n
+##   &lt;chr&gt;                         &lt;int&gt;
+## 1 &quot;Del Solar Agüero, Felipe&quot;       77
+## 2 &quot;Del Solar Agüero , Felipe &quot;      6
+## 3 &quot;Del Solar Agüero , Felipe&quot;       2
+## 4 &quot;Del Solar Cádiz, Eduardo&quot;        2
+## 5 &quot;Del Solar Gutiérrez, Carlos&quot;     2
+## 6 &quot;Del Solar, Laura&quot;                2
+## 7 &quot;Del Solar, Ernesto&quot;              1</code></pre>
+<p>Mmm… no era el problema que sospechaba, sino otro: espacios extras en lugares que no corresponden. El espacio después del nombre podemos sacarlo con una expresión regular cuando separamos las columnas. Tenemos que indicar que puede o no haber un espacio antes del punto y coma (<code>\\s*</code>). El espacio antes de la coma también podemos eliminarlo con un expresión regular: que cada vez que encuentre un espacio seguido de una coma (<code>\\s,</code>) lo remplace solo por una coma:</p>
+<pre class="r"><code>reuniones %&gt;% 
+  separate_rows(asistentes, sep = &quot;\\s*; &quot;) %&gt;% 
+  mutate(asistentes = str_to_title(asistentes),
+         asistentes = str_replace(asistentes, &quot;\\s,&quot;, &quot;,&quot;)) %&gt;% 
+  filter(str_detect(asistentes, &quot;Del Solar&quot;)) %&gt;% 
+  count(asistentes, sort = TRUE)</code></pre>
+<pre><code>## # A tibble: 5 x 2
+##   asistentes                      n
+##   &lt;chr&gt;                       &lt;int&gt;
+## 1 Del Solar Agüero, Felipe       85
+## 2 Del Solar Cádiz, Eduardo        2
+## 3 Del Solar Gutiérrez, Carlos     2
+## 4 Del Solar, Laura                2
+## 5 Del Solar, Ernesto              1</code></pre>
+<p>Ahora que pareciera que los nombres de asistentes están un poco más limpios, podríamos guardarlos en un nuevo objeto para poder seguir consultándolos:</p>
+<pre class="r"><code>asistentes_reuniones &lt;- reuniones %&gt;% 
+  separate_rows(asistentes, sep = &quot;\\s*; &quot;) %&gt;% 
+  mutate(asistentes = str_to_title(asistentes), 
+         asistentes = str_replace(asistentes, &quot;\\s,&quot;, &quot;,&quot;))</code></pre>
+<p>Ahora que sabemos que Felipe del Solar es quien más hace lobby en el Senado, sería interesante saber con quién se ha reunido:</p>
+<pre class="r"><code>asistentes_reuniones %&gt;% 
+  filter(str_detect(asistentes, &quot;Del Solar Agüero&quot;)) %&gt;% 
+  count(sujeto_pasivo, sort = TRUE)</code></pre>
+<pre><code>## # A tibble: 37 x 2
+##    sujeto_pasivo                           n
+##    &lt;chr&gt;                               &lt;int&gt;
+##  1 Pizarro Soto, Jorge                    12
+##  2 Pérez San Martín, Lily                  6
+##  3 Ossandón Irarrázabal, Manuel José       5
+##  4 Pugh Olavarría, Kenneth                 5
+##  5 Quinteros Lara, Rabindranath            5
+##  6 Coloma Correa, Juan Antonio             3
+##  7 Ferrada Henríquez, Rafael Alejandro     3
+##  8 Girardi Lavín, Guido                    3
+##  9 Lagos Weber, Ricardo                    3
+## 10 Araya Guerrero, Pedro                   2
+## # … with 27 more rows</code></pre>
+<p>Se ha reunido con 37 senadores/as distintos.
+En nuestro filtro no hemos considerado la fecha. Eso sería algo importante de considerar porque la segunda senadora con la que más se ha reunido es Lily Perez, quien desde 2018 ya no es parlamentaria. Repetiremos la búsqueda, pero filtraremos los datos a partir del 11 de marzo de 2018, el inicio de la última legislatura (para la mitad del senado). De este modo solo nos mostrará senadores en ejercicio:</p>
+<pre class="r"><code>asistentes_reuniones %&gt;% 
+  filter(str_detect(asistentes, &quot;Del Solar Agüero&quot;), fecha &gt;= &quot;2018-03-11&quot;) %&gt;% 
+  count(sujeto_pasivo, sort = TRUE)</code></pre>
+<pre><code>## # A tibble: 14 x 2
+##    sujeto_pasivo                           n
+##    &lt;chr&gt;                               &lt;int&gt;
+##  1 Pizarro Soto, Jorge                     5
+##  2 Pugh Olavarría, Kenneth                 5
+##  3 Quinteros Lara, Rabindranath            4
+##  4 Ferrada Henríquez, Rafael Alejandro     3
+##  5 Galilea Vial, Rodrigo                   2
+##  6 Huenchumilla Jaramillo, Francisco       2
+##  7 Aravena Acuña, Carmen Gloria            1
+##  8 Ebensperger Orrego, Luz Eliana          1
+##  9 Frites López, Jorge                     1
+## 10 Lagos Weber, Ricardo                    1
+## 11 Latorre Riveros, Juan Ignacio           1
+## 12 Ossandón Irarrázabal, Manuel José       1
+## 13 Prohens Espinosa, Rafael                1
+## 14 Sánchez Wadie, Alexandre                1</code></pre>
+<p>Sería interesante explorar los temas de cada reunión y a quién representó en cada caso. Para ello, generaremos una tabla con el paquete {kableExtra}. Eliminaremos algunas columnas para poder ver mejor los resultados:</p>
+<pre class="r"><code>asistentes_reuniones %&gt;% 
+  filter(str_detect(asistentes, &quot;Del Solar Agüero&quot;), fecha &gt;= &quot;2018-03-11&quot;) %&gt;% 
+  select(-asistentes, -duracion, -lugar) %&gt;% 
+  kable() %&gt;% 
+  kable_styling(full_width = F, fixed_thead = T) %&gt;% 
+  row_spec(0, background = &quot;#B6C1FF&quot;) %&gt;% 
+  column_spec(3, width = &quot;50em&quot;) %&gt;%
+  scroll_box(width = &quot;100%&quot;, height = &quot;500px&quot;)</code></pre>
+<div style="border: 1px solid #ddd; padding: 0px; overflow-y: scroll; height:500px; overflow-x: scroll; width:100%; ">
+<table class="table" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;background-color: #B6C1FF !important;position: sticky; top:0; background-color: #FFFFFF;">
+sujeto_pasivo
+</th>
+<th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;background-color: #B6C1FF !important;position: sticky; top:0; background-color: #FFFFFF;">
+fecha
+</th>
+<th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;background-color: #B6C1FF !important;position: sticky; top:0; background-color: #FFFFFF;">
+materia
+</th>
+<th style="text-align:left;position: sticky; top:0; background-color: #FFFFFF;background-color: #B6C1FF !important;position: sticky; top:0; background-color: #FFFFFF;">
+representado
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Pugh Olavarría, Kenneth
+</td>
+<td style="text-align:left;">
+2020-11-19
+</td>
+<td style="text-align:left;width: 50em; ">
+Ley de financiamiento estrategia de las FFAA
+</td>
+<td style="text-align:left;">
+Asocacion de la Industria del Salmón de Chile AG
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Quinteros Lara, Rabindranath
+</td>
+<td style="text-align:left;">
+2020-03-09
+</td>
+<td style="text-align:left;width: 50em; ">
+Principales problemas de la industria y agenda legislativa para la acuicultura.
+</td>
+<td style="text-align:left;">
+Asocacion de la Industria del Salmón de Chile AG
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pugh Olavarría, Kenneth
+</td>
+<td style="text-align:left;">
+2020-01-09
+</td>
+<td style="text-align:left;width: 50em; ">
+Reunión es cancelada por don Felipe de Solar vía telefónica
+</td>
+<td style="text-align:left;">
+Puerto Ventanas S.A
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2019-12-02
+</td>
+<td style="text-align:left;width: 50em; ">
+se presenta interés en PL Fármacos II, considerando que debe tener políticas de bioequivalencias a full y manifiestan que falta paraguas en salud para políticas de medicamentos, los que debieran estar en planes de seguridad social y en un canal de distribución que incluya las cadenas de farmacias. Debiera existir un organismo de evaluación sanitaria con imparcialidad
+</td>
+<td style="text-align:left;">
+camara de la innovación farmaceutica de Chile
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ossandón Irarrázabal, Manuel José
+</td>
+<td style="text-align:left;">
+2019-08-14
+</td>
+<td style="text-align:left;width: 50em; ">
+LEY DE FARMACOS 2
+</td>
+<td style="text-align:left;">
+camara de la innovación farmaceutica de Chile
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Sánchez Wadie, Alexandre
+</td>
+<td style="text-align:left;">
+2019-08-12
+</td>
+<td style="text-align:left;width: 50em; ">
+Comentar la situación de varamiento de carbón en el sector Playa Las Ventanas e informar las operaciones de Puerto Ventana S.A.
+</td>
+<td style="text-align:left;">
+Puerto Ventanas S.A
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Galilea Vial, Rodrigo
+</td>
+<td style="text-align:left;">
+2019-08-12
+</td>
+<td style="text-align:left;width: 50em; ">
+Manifestar la posición de la industria, respecto de las modificaciones propuestas a la Ley Ricarte Soto, contenidas en el Boletín N° 12.025-03, que se encuentra actualmente en la Comisión de Economía.
+</td>
+<td style="text-align:left;">
+camara de la innovación farmaceutica de Chile
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Lagos Weber, Ricardo
+</td>
+<td style="text-align:left;">
+2019-07-29
+</td>
+<td style="text-align:left;width: 50em; ">
+Proyecto de Ley Farmacia 2
+</td>
+<td style="text-align:left;">
+camara de la innovación farmaceutica de Chile
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2019-07-22
+</td>
+<td style="text-align:left;width: 50em; ">
+<p>Se presenta preocupación por la ley de fármacos II y su problema que puede tener con la ley de cáncer</p>
+se sugiere visiten a senadores miembros de comisión de salud
+</td>
+<td style="text-align:left;">
+camara de la innovación farmaceutica de Chile
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2019-07-22
+</td>
+<td style="text-align:left;width: 50em; ">
+Se refieren a ley Fármacos 2 y sus aprehensiones al respecto.
+</td>
+<td style="text-align:left;">
+camara de la innovación farmaceutica de Chile
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ferrada Henríquez, Rafael Alejandro
+</td>
+<td style="text-align:left;">
+2019-07-04
+</td>
+<td style="text-align:left;width: 50em; ">
+Analizar la agenda legislativa del sector acuícola.
+</td>
+<td style="text-align:left;">
+Asocacion de la Industria del Salmón de Chile AG
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ferrada Henríquez, Rafael Alejandro
+</td>
+<td style="text-align:left;">
+2019-07-04
+</td>
+<td style="text-align:left;width: 50em; ">
+Presentar formalmente a la Cámara de la Innovación Farmacéutica y manifestar nuestra postura sobre distintos aspectos de la agenda legislativa del sector.
+</td>
+<td style="text-align:left;">
+camara de la innovación farmaceutica de Chile
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ferrada Henríquez, Rafael Alejandro
+</td>
+<td style="text-align:left;">
+2019-07-04
+</td>
+<td style="text-align:left;width: 50em; ">
+Informar sobre los detalles de la operación de Uber en Chile
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Galilea Vial, Rodrigo
+</td>
+<td style="text-align:left;">
+2019-06-10
+</td>
+<td style="text-align:left;width: 50em; ">
+Informar sobre los detalles de la operación de Uber en Chile.
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Huenchumilla Jaramillo, Francisco
+</td>
+<td style="text-align:left;">
+2019-06-06
+</td>
+<td style="text-align:left;width: 50em; ">
+no se realizó reunión
+</td>
+<td style="text-align:left;">
+camara de la innovación farmaceutica de Chile
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2019-04-29
+</td>
+<td style="text-align:left;width: 50em; ">
+Se presenta representante de UBER en Chile y expone sobre los beneficios de la aplicación en Chile y en otros países
+</td>
+<td style="text-align:left;">
+Uber B.V.
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Quinteros Lara, Rabindranath
+</td>
+<td style="text-align:left;">
+2019-04-01
+</td>
+<td style="text-align:left;width: 50em; ">
+Desarrollo del sector farmacéutico y opinión sobre ley de fármacos II
+</td>
+<td style="text-align:left;">
+camara de la innovación farmaceutica de Chile
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pugh Olavarría, Kenneth
+</td>
+<td style="text-align:left;">
+2018-12-27
+</td>
+<td style="text-align:left;width: 50em; ">
+Se cancela audiencia por motivo de agenda de los solicitantes, según correo electrónico del 10-12-2018.
+</td>
+<td style="text-align:left;">
+Sociedad Nacional de Pesca FG
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pizarro Soto, Jorge
+</td>
+<td style="text-align:left;">
+2018-12-04
+</td>
+<td style="text-align:left;width: 50em; ">
+SE INFORMA DE LO INDICADO EN LA SOLICITUD Y SE SOLICITA CONTACTO CON AUTORIDADES REGIONALES PARA TRAMITES PROPIOS. SENADOR EXPLICA QUE NO ES DE SU ÁMBITO Y SUGIERE QUE HAGAN SOLICITUD DE AUDIENCIAS POR LOBBY CON AUTORIDADES
+</td>
+<td style="text-align:left;">
+Administradora General de Fondos
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pugh Olavarría, Kenneth
+</td>
+<td style="text-align:left;">
+2018-11-19
+</td>
+<td style="text-align:left;width: 50em; ">
+campaña aumento consumo de pescado
+</td>
+<td style="text-align:left;">
+Sociedad Nacional de Pesca FG
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Pugh Olavarría, Kenneth
+</td>
+<td style="text-align:left;">
+2018-11-15
+</td>
+<td style="text-align:left;width: 50em; ">
+Saludo Protocolar y presentación Directiva
+</td>
+<td style="text-align:left;">
+Sociedad Nacional de Pesca FG
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Ebensperger Orrego, Luz Eliana
+</td>
+<td style="text-align:left;">
+2018-10-25
+</td>
+<td style="text-align:left;width: 50em; ">
+Tema la inconstitucionalidad del proyecto de la jibia. Ellos están postulando al sello de sustantibilidad a nivel mundial MSC , así como también revisan el estado de salud en el impacto medio ambiental y gobernanza y además tiene 5 pesqueras registradas
+</td>
+<td style="text-align:left;">
+Sociedad Nacional de Pesca FG
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Quinteros Lara, Rabindranath
+</td>
+<td style="text-align:left;">
+2018-09-04
+</td>
+<td style="text-align:left;width: 50em; ">
+Dar a conocer posición de la Sociedad sobre situación de la actividad pesquera nacional.
+</td>
+<td style="text-align:left;">
+Sociedad Nacional de Pesca FG
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Frites López, Jorge
+</td>
+<td style="text-align:left;">
+2018-08-30
+</td>
+<td style="text-align:left;width: 50em; ">
+Agenda legislativa sector pesquero
+</td>
+<td style="text-align:left;">
+Sociedad Nacional de Pesca
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Huenchumilla Jaramillo, Francisco
+</td>
+<td style="text-align:left;">
+2018-07-09
+</td>
+<td style="text-align:left;width: 50em; ">
+Presentación de la empresa y las actividades que realizan.
+</td>
+<td style="text-align:left;">
+Extend Comunicaciones
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Quinteros Lara, Rabindranath
+</td>
+<td style="text-align:left;">
+2018-06-18
+</td>
+<td style="text-align:left;width: 50em; ">
+Entrega información sobre proyecto inmobiliario en ciudad de Puerto Montt.
+</td>
+<td style="text-align:left;">
+Inmobiliaria Pocuro SpA
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Latorre Riveros, Juan Ignacio
+</td>
+<td style="text-align:left;">
+2018-05-28
+</td>
+<td style="text-align:left;width: 50em; ">
+Fueron recibidos por Diego Vela, jefe de gabinete del Senador, presentaron el trabajo que hace Extend.
+</td>
+<td style="text-align:left;">
+Extend Comunicaciones
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Prohens Espinosa, Rafael
+</td>
+<td style="text-align:left;">
+2018-05-15
+</td>
+<td style="text-align:left;width: 50em; ">
+Presentar al equipo a cargo del Área de Asuntos Políticos y Legislativos de Extend. Manifestar la disposición a colaborar con el trabajo legislativo en las áreas que sea pertinente, respetando la plena autonomía de la función parlamentaria. También explicar la forma en que Extend cumple cabalmente con Ley de Lobby que regula esta actividad.
+</td>
+<td style="text-align:left;">
+Extend Comunicaciones
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Aravena Acuña, Carmen Gloria
+</td>
+<td style="text-align:left;">
+2018-05-14
+</td>
+<td style="text-align:left;width: 50em; ">
+Presentaciòn de equipo a cargo del area politica y legislativa de Extend
+</td>
+<td style="text-align:left;">
+Extend Comunicaciones
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Podemos observar que sus principales representados son la industria pesquera en general y la de salmón en particular, la industria portuaria, las farmaceúticas, las AFP, Uber y una inmobiliaria. Es posible advertir que en el período consultados sus primeras reuniones fueron para promover los servicios de su empresa (Extend Comunicaciones).</p>
+<p>Podríamos reutilizar el mimsmo código para consultar por otros lobistas.</p>
+</div>
+</div>
+<div id="conclusiones" class="section level2">
+<h2>Conclusiones</h2>
+<p>En este post mostramos el paso a paso para <em>escrapear</em> una tabla de un sitio web y limpiar los datos para que sean analizables. Nos enfocamos en la página de audiencias del Senado, ya que se trata de un tema de relevancia pública y en el que es importante que los datos estén fácilmente accesibles.</p>
+<p>Uno de los principales problemas que notamos fue que, como se trata de datos ingresados manualmente, hay muchas incosistencias, lo que nos obliga a crear patrones de búsqueda complejos que puedan lidiar con eso. Como ejemplo adicional a lo ya visto, miremos la duración de las reuniones:</p>
+<pre><code>## `stat_bin()` using `bins = 30`. Pick better value with `binwidth`.</code></pre>
+<p><img src="/posts/scraping-audiencias-senado.es_files/figure-html/unnamed-chunk-29-1.png" width="672" /></p>
+<p>¿En serio hay senadores/as que sostienen reuniones de 10 horas? Claramente se trataría de un problema de ingreso de los datos 🙄.</p>
+<p>En un próximo tutorial sobre este tema veremos qué hacer cuando la información de interés está en más de una página y repartida en distintas etiquetas. Por el momento, si quieres replicar este análisis, puedes encontrar todo el código disponible en <a href="">este proyecto en rstudio.cloud</a> .</p>
+</div>
+<div class="footnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Lo primero primero que debería hacer es seguir ciertas normas de “etiqueta” y averiguar si tengo autorización para escrapear la página. Sin embargo, desde mi punto de vista (que puedes o no compartir), estos son datos de interés público y están disponibles en un sitio web que es público, por lo que no considero que sea necesario “pedir permiso”. En otro post más adelante mostraré cómo ser cortés a la hora de escrapear contenido.<a href="#fnref1" class="footnote-back">↩︎</a></p></li>
+<li id="fn2"><p>Cuando tenemos más de un elemento con la misma etiqueta, como en este caso, podemos seleccionarlo también por la posición. El código que tendríamos que haber utilizado es:</p>
+<pre><code>reuniones_html %&gt;% 
+  html_nodes(&quot;table:nth-child(2)&quot;) %&gt;% 
+  html_table()</code></pre>
+<p>Para este post preferí mostrar el procedimiento que uno haría cuando recién empieza a aplicar este tipo de técnicas.<a href="#fnref2" class="footnote-back">↩︎</a></p></li>
+</ol>
+</div>
+
+            </div>
+        </article>
+
+        <hr />
+
+        <div class="post-info">
+
+            <p><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>7308 Palabras</p>
+
+            <p><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-calendar"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>2020-05-01 20:00 -0400</p>
+        </div>
+
+        
+
+        
+    </main>
+
+            </div>
+
+            
+                <footer class="footer">
+    <div class="footer__inner">
+        <div class="footer__content">
+            <span style="font-size:0.6rem;">&copy; 2020</span>
+            
+                <span><a href="/">Riva Quiroga</a></span>
+            
+            <span><a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></span>
+            <span> <a href="/posts/index.xml" target="_blank" title="rss"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-rss"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg></a></span>
+        </div>
+    </div>
+    <div class="footer__inner">
+        <div class="footer__content">
+
+        </div>
+    </div>
+    <div class="footer__inner">
+        <div class="footer__content">
+            <span>Powered by <a href="http://gohugo.io">Hugo</a></span>
+            <span>Theme by <a href="https://github.com/rhazdon">rhazdon</a></span>
+        </div>
+    </div>
+</footer>
+
+            
+        </div>
+
+        
+
+
+
+
+<script type="text/javascript" src="/bundle.min.4c3fb12a087ceed4a52cb5d57068a9795c7069617a01ca70f788052ad66e1791779e6c72686e1dc0ca13dc03b0203204b6566bb0dd1ee80de2b7ff4d8fe53db2.js" integrity="sha512-TD&#43;xKgh87tSlLLXVcGipeVxwaWF6Acpw94gFKtZuF5F3nmxyaG4dwMoT3AOwIDIEtlZrsN0e6A3it/9Nj&#43;U9sg=="></script>
+
+
+
+    </body>
+</html>
