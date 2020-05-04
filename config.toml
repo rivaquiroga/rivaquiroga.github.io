@@ -117,11 +117,16 @@ disableHugoGeneratorInject = false
     weight     = 2
   [[menu.main]]
     identifier = "clases"
-    name       = "clases/teaching"
+    name       = "docencia/teaching"
     url        = "clases/"
     weight     = 3
   [[menu.main]]
     identifier = "charlas"
-    name       = "presentaciones/talks"
+    name       = "charlas/talks"
     url        = "charlas/"
     weight     = 4
+  [[menu.main]]
+    identifier = "acerca"
+    name       = "acerca de/about"
+    url        = "acerca/"
+    weight     = 5
