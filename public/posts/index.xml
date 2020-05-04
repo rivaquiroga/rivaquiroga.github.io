@@ -26,9 +26,9 @@ Actualmente, cuando accedemos a la página de audiencias nos encontramos con una
 <p>En esta primera parte mostraremos el proceso de obtención y limpieza de los datos. <a href="/post/2020/05/scraping-audiencias-senado-parte-2/">En la segunda</a>, exploraremos dos aspectos: veremos cómo hacer búsquedas por palabras clave en el contenido de las reuniones y averiguaremos quiénes solicitan más audiencias, con qué senadores/as se han reunido y los intereses de quién representan.</p>
 <p>Algunas de las cosas que mostraremos cómo hacer a lo largo de esta primera parte:</p>
 <ul>
-<li>escrapear datos que se encuentran en una tabla usando el paquete {rvest}</li>
-<li>separar variables que se encuentran dentro de una misma columna usando el paquete {tidyr}</li>
-<li>crear nombres de archivos que incluyan la fecha en que se crearon usando los paquetes {lubridate} y {glue}.</li>
+<li>👷‍♀ escrapear datos que se encuentran en una tabla usando el paquete {rvest}</li>
+<li>:axe: separar variables que se encuentran dentro de una misma columna usando el paquete {tidyr}</li>
+<li>💾 crear nombres de archivos que incluyan la fecha en que se crearon usando los paquetes {lubridate} y {glue}.</li>
 </ul>
 <div id="los-paquetes-que-utilizaremos-package" class="section level3">
 <h3>Los paquetes que utilizaremos 📦</h3>
@@ -72,7 +72,7 @@ head(reuniones)</code></pre>
 <p>¡Listo! Tenemos toda la tabla en nuestro computador :)
 Antes de analizarla, tenemos que hacer un par de arreglos.</p>
 </div>
-<div id="unificar-el-nombre-de-las-variables-pencil" class="section level3">
+<div id="unificar-el-nombre-de-las-variables-pencil2" class="section level3">
 <h3>Unificar el nombre de las variables ✏</h3>
 <p>Si miramos la tabla anterior, veremos que no hay consistencia en el uso de mayúsculas y minúsculas en los nombres de las variables. Además, algunas de ellas tienen espacios en el nombre, lo que nos forzaría a rodearlas de tildes graves cuando queramos mencionarlas en nuestro código (así: <code>`Sujeto pasivo`</code>).</p>
 <p>Para resolver esto, usaremos la función <code>clean_names()</code> del paquete {janitor} que, como su nombre lo indica, sirve precisamente para limpiar nombres. La opción por defecto es <em>snake case</em>, es decir, todo en minúsculas y las palabras separadas por un guión bajo (así: <code>sujeto_pasivo</code>). Rescribiremos nuestro objeto y luego chequearemos que quedó todo bien con la función <code>names()</code>, que imprime los nombres de las variables de un set de datos.</p>
@@ -1778,7 +1778,7 @@ En nuestro filtro no hemos considerado la fecha. Eso sería algo importante de t
 ## 7 Administradora General de Fondos                     1
 ## 8 Inmobiliaria Pocuro SpA                              1
 ## 9 Sociedad Nacional de Pesca                           1</code></pre>
-<p>Podemos observar que en el período consultado, ha defendido principalmente los intereses de las farmaceúticas, la industria pesquera en general y la de salmón en particular, la industria portuaria y Uber. Además, ha representado en una ocasión a las AFP y a una inmobiliaria. En cuatro ocasiones ha representado a su propia consultora, Extend Comunicaciones, probablemente para ofrecer sus servicios.
+<p>Podemos observar que en el período consultado, ha defendido principalmente los intereses de las farmaceúticas 💊, la industria pesquera en general y la de salmón en particular, la industria portuaria y Uber. Además, ha representado en una ocasión a las AFP y a una inmobiliaria. En cuatro ocasiones ha representado a su propia consultora, Extend Comunicaciones, probablemente para ofrecer sus servicios.
 En la siguiente tabla podemos ver el detalle de los temas de cada reunión, las fechas y con quién se reunió en cada caso:</p>
 <pre class="r"><code>asistentes_reuniones %&gt;% 
   filter(str_detect(asistentes, &quot;Del Solar Agüero&quot;), fecha &gt;= &quot;2018-03-11&quot;) %&gt;% 
@@ -2219,7 +2219,7 @@ Extend Comunicaciones
 <p>En este tutorial en dos partes mostramos el paso a paso para <em>escrapear</em> una tabla de un sitio web y limpiar los datos para que sean analizables. Nos enfocamos en la página de audiencias del Senado, ya que se trata de un tema de relevancia pública y en el que es importante que los datos estén fácilmente accesibles.</p>
 <p>Uno de los principales problemas que enfrentamos fue que, como se trata de datos ingresados manualmente, hay muchas incosistencias, lo que nos obliga a crear patrones de búsqueda complejos que puedan lidiar con eso. Como ejemplo adicional a lo ya visto, miremos la duración de las reuniones:</p>
 <p><img src="/posts/scraping-audiencias-senado-parte-2.es_files/figure-html/unnamed-chunk-22-1.png" width="672" /></p>
-<p>¿Realmente hay senadores/as que sostienen reuniones de 10 horas? Claramente se trataría de un problema de ingreso de los datos 🙄.</p>
+<p>¿Realmente hay senadores/as que sostienen reuniones de 600 minutos? Claramente se trataría de un problema de ingreso de los datos 🙄.</p>
 <p>En un próximo tutorial sobre <em>web scraping</em> veremos qué hacer cuando la información de interés está en más de una página y repartida en distintas etiquetas. Por el momento, si quieres replicar el análisis que hicimos acá, todo el código está disponible en <a href="https://rstudio.cloud/project/1232033">este proyecto en rstudio.cloud</a>.</p>
 <div id="notas" class="section level4">
 <h4>Notas</h4>

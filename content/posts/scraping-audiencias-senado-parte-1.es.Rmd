@@ -21,9 +21,9 @@ En esta primera parte mostraremos el proceso de obtención y limpieza de los dat
 
 Algunas de las cosas que mostraremos cómo hacer a lo largo de esta primera parte:
 
-* escrapear datos que se encuentran en una tabla usando el paquete {rvest}
-* separar variables que se encuentran dentro de una misma columna usando el paquete {tidyr}
-* crear nombres de archivos que incluyan la fecha en que se crearon usando los paquetes {lubridate} y {glue}.
+* :construction_worker_woman: escrapear datos que se encuentran en una tabla usando el paquete {rvest}
+* :axe: separar variables que se encuentran dentro de una misma columna usando el paquete {tidyr}
+* :floppy_disk: crear nombres de archivos que incluyan la fecha en que se crearon usando los paquetes {lubridate} y {glue}.
 
 
 ### Los paquetes que utilizaremos :package:
@@ -88,7 +88,7 @@ head(reuniones)
 ¡Listo! Tenemos toda la tabla en nuestro computador :)
 Antes de analizarla, tenemos que hacer un par de arreglos.
 
-### Unificar el nombre de las variables :pencil:
+### Unificar el nombre de las variables :pencil2:
 
 Si miramos la tabla anterior, veremos que no hay consistencia en el uso de mayúsculas y minúsculas en los nombres de las variables. Además, algunas de ellas tienen espacios en el nombre, lo que nos forzaría a rodearlas de tildes graves cuando queramos mencionarlas en nuestro código (así: `` `Sujeto pasivo` ``). 
 

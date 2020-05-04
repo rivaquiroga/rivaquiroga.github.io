@@ -18,9 +18,9 @@ images: ~
 <p>En esta primera parte mostraremos el proceso de obtención y limpieza de los datos. <a href="/post/2020/05/scraping-audiencias-senado-parte-2/">En la segunda</a>, exploraremos dos aspectos: veremos cómo hacer búsquedas por palabras clave en el contenido de las reuniones y averiguaremos quiénes solicitan más audiencias, con qué senadores/as se han reunido y los intereses de quién representan.</p>
 <p>Algunas de las cosas que mostraremos cómo hacer a lo largo de esta primera parte:</p>
 <ul>
-<li>escrapear datos que se encuentran en una tabla usando el paquete {rvest}</li>
-<li>separar variables que se encuentran dentro de una misma columna usando el paquete {tidyr}</li>
-<li>crear nombres de archivos que incluyan la fecha en que se crearon usando los paquetes {lubridate} y {glue}.</li>
+<li>:construction_worker_woman: escrapear datos que se encuentran en una tabla usando el paquete {rvest}</li>
+<li>:axe: separar variables que se encuentran dentro de una misma columna usando el paquete {tidyr}</li>
+<li>:floppy_disk: crear nombres de archivos que incluyan la fecha en que se crearon usando los paquetes {lubridate} y {glue}.</li>
 </ul>
 <div id="los-paquetes-que-utilizaremos-package" class="section level3">
 <h3>Los paquetes que utilizaremos :package:</h3>
@@ -64,8 +64,8 @@ head(reuniones)</code></pre>
 <p>¡Listo! Tenemos toda la tabla en nuestro computador :)
 Antes de analizarla, tenemos que hacer un par de arreglos.</p>
 </div>
-<div id="unificar-el-nombre-de-las-variables-pencil" class="section level3">
-<h3>Unificar el nombre de las variables :pencil:</h3>
+<div id="unificar-el-nombre-de-las-variables-pencil2" class="section level3">
+<h3>Unificar el nombre de las variables :pencil2:</h3>
 <p>Si miramos la tabla anterior, veremos que no hay consistencia en el uso de mayúsculas y minúsculas en los nombres de las variables. Además, algunas de ellas tienen espacios en el nombre, lo que nos forzaría a rodearlas de tildes graves cuando queramos mencionarlas en nuestro código (así: <code>`Sujeto pasivo`</code>).</p>
 <p>Para resolver esto, usaremos la función <code>clean_names()</code> del paquete {janitor} que, como su nombre lo indica, sirve precisamente para limpiar nombres. La opción por defecto es <em>snake case</em>, es decir, todo en minúsculas y las palabras separadas por un guión bajo (así: <code>sujeto_pasivo</code>). Rescribiremos nuestro objeto y luego chequearemos que quedó todo bien con la función <code>names()</code>, que imprime los nombres de las variables de un set de datos.</p>
 <pre class="r"><code>reuniones &lt;- clean_names(reuniones)

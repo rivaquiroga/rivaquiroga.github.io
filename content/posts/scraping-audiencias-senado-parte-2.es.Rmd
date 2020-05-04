@@ -227,7 +227,7 @@ asistentes_reuniones %>%
   count(representado, sort = TRUE)
 ```
 
-Podemos observar que en el período consultado, ha defendido principalmente los intereses de las farmaceúticas, la industria pesquera en general y la de salmón en particular, la industria portuaria y Uber. Además, ha representado en una ocasión a las AFP y a una inmobiliaria. En cuatro ocasiones ha representado a su propia consultora, Extend Comunicaciones, probablemente para ofrecer sus servicios. 
+Podemos observar que en el período consultado, ha defendido principalmente los intereses de las farmaceúticas :pill:, la industria pesquera en general y la de salmón en particular, la industria portuaria y Uber. Además, ha representado en una ocasión a las AFP y a una inmobiliaria. En cuatro ocasiones ha representado a su propia consultora, Extend Comunicaciones, probablemente para ofrecer sus servicios. 
 En la siguiente tabla podemos ver el detalle de los temas de cada reunión, las fechas y con quién se reunió en cada caso: 
 
 ```{r, eval = FALSE}
@@ -265,7 +265,7 @@ ggplot(reuniones) + aes(duracion) + geom_histogram(fill = "#E5C2CD") +
   labs(x = "duración en minutos", y = "cantidad de audiencias")
 ```
 
-¿Realmente hay senadores/as que sostienen reuniones de 10 horas? Claramente se trataría de un problema de ingreso de los datos :roll_eyes:. 
+¿Realmente hay senadores/as que sostienen reuniones de 600 minutos? Claramente se trataría de un problema de ingreso de los datos :roll_eyes:. 
 
 En un próximo tutorial sobre _web scraping_ veremos qué hacer cuando la información de interés está en más de una página y repartida en distintas etiquetas. Por el momento, si quieres replicar el análisis que hicimos acá, todo el código está disponible en [este proyecto en rstudio.cloud](https://rstudio.cloud/project/1232033). 
 
