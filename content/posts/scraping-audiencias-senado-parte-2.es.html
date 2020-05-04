@@ -27,7 +27,7 @@ library(ggplot2)</code></pre>
 <div id="los-datos-open_file_folder" class="section level3">
 <h3>Los datos :open_file_folder:</h3>
 <p>Primero, cargaremos los datos de la versión en <code>.csv</code> que guardamos en la primera parte de este tutorial.</p>
-<pre class="r"><code>reuniones &lt;- read_delim(&quot;PONER LA URL&quot;, delim = &quot;|&quot;)
+<pre class="r"><code>reuniones &lt;- read_delim(&quot;https://raw.githubusercontent.com/rivaquiroga/pagina-personal/master/content/posts/data/reuniones_senadores_2020-05-02.csv?token=AHPXJMHJJQJ2A4HE7J652DK6XCLC4&quot;, delim = &quot;|&quot;)
 head(reuniones)</code></pre>
 <pre><code>## # A tibble: 6 x 7
 ##   sujeto_pasivo  fecha      duracion lugar  materia    asistentes  representado 
