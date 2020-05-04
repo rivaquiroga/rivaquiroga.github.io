@@ -40,7 +40,7 @@ library(ggplot2)
 Primero, cargaremos los datos de la versión en `.csv` que guardamos en la primera parte de este tutorial. 
 
 ```{r eval = FALSE}
-reuniones <- read_delim("PONER LA URL", delim = "|")
+reuniones <- read_delim("https://raw.githubusercontent.com/rivaquiroga/pagina-personal/master/content/posts/data/reuniones_senadores_2020-05-02.csv?token=AHPXJMHJJQJ2A4HE7J652DK6XCLC4", delim = "|")
 head(reuniones)
 ```
 
