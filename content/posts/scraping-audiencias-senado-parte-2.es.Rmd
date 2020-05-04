@@ -271,7 +271,7 @@ En un próximo tutorial sobre _web scraping_ veremos qué hacer cuando la inform
 
 #### Notas
 [^1]: Claramente, esa tabla no la generó solo ese código. Por razones pedagógicas, opté por no mostrar las líneas que crean la tabla para no desviar la atención del objetivo: buscar un patrón con `str_detect()`. Lo mismo aplica para el resto de las tablas de este tipo. 
-Si te interesa saber, utilicé el paquete {kableExtra} para generarlas. En cada caso, hay que agregar estas líneas de código mostradoim:
+Si te interesa saber, utilicé el paquete {kableExtra} para generarlas. En cada caso, hay que agregar estas líneas al código:
 ```
   kable() %>%
   kable_styling(fixed_thead = T) %>% 
