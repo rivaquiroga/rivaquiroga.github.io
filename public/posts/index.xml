@@ -20,15 +20,15 @@ Actualmente, cuando accedemos a la página de audiencias nos encontramos con una
 
 
 <p>En este tutorial vamos a utilizar la tećnica conocida como <em>web scraping</em> para extraer información de la página de lobby del Senado de Chile. Específicamente, veremos cómo extraer con R la tabla en que aparece el registro de las reuniones que sostiene cada senador/a y cómo transformarla para que quede en un formato analizable.</p>
-<p>Actualmente, cuando accedemos a <a href="https://www.senado.cl/appsenado/index.php?mo=lobby&amp;ac=GetReuniones">la página de audiencias</a> nos encontramos con una sola tabla que contiene todos los registros de reuniones desde 2014 a la fecha. Si queremos encontrar algo, solo podemos hacerlo con la opción de buscar de nuestro navegador. No es posible filtrar por senador/a para ver todas sus reuniones. Tampoco es posible buscar patrones complejos (por ejemplo, varias palabras al mismo tiempo) y menos explorar quiénes han solicitado más reuniones.</p>
+<p>Actualmente, cuando accedemos a <a href="https://www.senado.cl/appsenado/index.php?mo=lobby&amp;ac=GetReuniones">la página de audiencias</a> nos encontramos con una sola tabla que contiene todos los registros de reuniones desde 2014 a la fecha. Si queremos encontrar algo, solo podemos hacerlo con la opción de buscar de nuestro navegador. No es posible filtrar por senador/a para ver todas sus reuniones. Tampoco es posible buscar patrones complejos (por ejemplo, varias palabras al mismo tiempo) y menos explorar quiénes han solicitado más reuniones 😑.</p>
 <p><img src="/posts/scraping-audiencias-senado.es_files/pagina-audiencias-senado.png" /></p>
 <p>El objetivo de este tutorial es mostrar paso a paso cómo convetir esa tabla en un set de datos analizable en R. Es un ejemplo sencillo de <em>web scraping</em> porque solo trabajaremos con un elemento del sitio web. El principal desafío será limpiar los datos para poder utilizarlos.</p>
 <p>En esta primera parte mostraremos el proceso de obtención y limpieza de los datos. <a href="/post/2020/05/scraping-audiencias-senado-parte-2/">En la segunda</a>, exploraremos dos aspectos: veremos cómo hacer búsquedas por palabras clave en el contenido de las reuniones y averiguaremos quiénes solicitan más audiencias, con qué senadores/as se han reunido y los intereses de quién representan.</p>
 <p>Algunas de las cosas que mostraremos cómo hacer a lo largo de esta primera parte:</p>
 <ul>
-<li>👷‍♀ escrapear datos que se encuentran en una tabla usando el paquete {rvest}</li>
-<li>:axe: separar variables que se encuentran dentro de una misma columna usando el paquete {tidyr}</li>
-<li>💾 crear nombres de archivos que incluyan la fecha en que se crearon usando los paquetes {lubridate} y {glue}.</li>
+<li>escrapear datos que se encuentran en una tabla usando el paquete {rvest}</li>
+<li>separar variables que se encuentran dentro de una misma columna usando el paquete {tidyr}</li>
+<li>crear nombres de archivos que incluyan la fecha en que se crearon usando los paquetes {lubridate} y {glue}.</li>
 </ul>
 <div id="los-paquetes-que-utilizaremos-package" class="section level3">
 <h3>Los paquetes que utilizaremos 📦</h3>
@@ -2220,7 +2220,7 @@ Extend Comunicaciones
 <p>Uno de los principales problemas que enfrentamos fue que, como se trata de datos ingresados manualmente, hay muchas incosistencias, lo que nos obliga a crear patrones de búsqueda complejos que puedan lidiar con eso. Como ejemplo adicional a lo ya visto, miremos la duración de las reuniones:</p>
 <p><img src="/posts/scraping-audiencias-senado-parte-2.es_files/figure-html/unnamed-chunk-22-1.png" width="672" /></p>
 <p>¿Realmente hay senadores/as que sostienen reuniones de 600 minutos? Claramente se trataría de un problema de ingreso de los datos 🙄.</p>
-<p>En un próximo tutorial sobre <em>web scraping</em> veremos qué hacer cuando la información de interés está en más de una página y repartida en distintas etiquetas. Por el momento, si quieres replicar el análisis que hicimos acá, todo el código está disponible en <a href="https://rstudio.cloud/project/1232033">este proyecto en rstudio.cloud</a>.</p>
+<p>En un próximo tutorial sobre <em>web scraping</em> veremos qué hacer cuando la información de interés está en más de una página y repartida en distintas etiquetas. Por el momento, si quieres replicar el análisis que hicimos acá, todo el código está disponible en 💻<a href="https://rstudio.cloud/project/1232033">este proyecto en rstudio.cloud</a>.</p>
 <div id="notas" class="section level4">
 <h4>Notas</h4>
 </div>

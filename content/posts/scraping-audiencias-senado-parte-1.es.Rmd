@@ -11,7 +11,7 @@ images: ~
 
 En este tutorial vamos a utilizar la tećnica conocida como _web scraping_ para extraer información de la página de lobby del Senado de Chile. Específicamente, veremos cómo extraer con R la tabla en que aparece el registro de las reuniones que sostiene cada senador/a y cómo transformarla para que quede en un formato analizable.
 
-Actualmente, cuando accedemos a [la página de audiencias](https://www.senado.cl/appsenado/index.php?mo=lobby&ac=GetReuniones) nos encontramos con una sola tabla que contiene todos los registros de reuniones desde 2014 a la fecha. Si queremos encontrar algo, solo podemos hacerlo con la opción de buscar de nuestro navegador. No es posible filtrar por senador/a para ver todas sus reuniones. Tampoco es posible buscar patrones complejos (por ejemplo, varias palabras al mismo tiempo) y menos explorar quiénes han solicitado más reuniones. 
+Actualmente, cuando accedemos a [la página de audiencias](https://www.senado.cl/appsenado/index.php?mo=lobby&ac=GetReuniones) nos encontramos con una sola tabla que contiene todos los registros de reuniones desde 2014 a la fecha. Si queremos encontrar algo, solo podemos hacerlo con la opción de buscar de nuestro navegador. No es posible filtrar por senador/a para ver todas sus reuniones. Tampoco es posible buscar patrones complejos (por ejemplo, varias palabras al mismo tiempo) y menos explorar quiénes han solicitado más reuniones :expressionless:. 
 
 ![](/posts/scraping-audiencias-senado.es_files/pagina-audiencias-senado.png){}
 
@@ -21,9 +21,9 @@ En esta primera parte mostraremos el proceso de obtención y limpieza de los dat
 
 Algunas de las cosas que mostraremos cómo hacer a lo largo de esta primera parte:
 
-* :construction_worker_woman: escrapear datos que se encuentran en una tabla usando el paquete {rvest}
-* :axe: separar variables que se encuentran dentro de una misma columna usando el paquete {tidyr}
-* :floppy_disk: crear nombres de archivos que incluyan la fecha en que se crearon usando los paquetes {lubridate} y {glue}.
+* escrapear datos que se encuentran en una tabla usando el paquete {rvest}
+* separar variables que se encuentran dentro de una misma columna usando el paquete {tidyr}
+* crear nombres de archivos que incluyan la fecha en que se crearon usando los paquetes {lubridate} y {glue}.
 
 
 ### Los paquetes que utilizaremos :package:

@@ -42,7 +42,7 @@ Actualmente, cuando accedemos a la página de audiencias nos encontramos con una
 Actualmente, cuando accedemos a la página de audiencias nos encontramos con una sola tabla que contiene todos los registros de reuniones desde 2014 a la fecha.">
 <meta itemprop="datePublished" content="2020-05-03T00:00:00&#43;00:00" />
 <meta itemprop="dateModified" content="2020-05-03T00:00:00&#43;00:00" />
-<meta itemprop="wordCount" content="2470">
+<meta itemprop="wordCount" content="2468">
 <meta itemprop="image" content="/"/>
 
 
@@ -131,15 +131,15 @@ Actualmente, cuando accedemos a la página de audiencias nos encontramos con una
 
 
 <p>En este tutorial vamos a utilizar la tećnica conocida como <em>web scraping</em> para extraer información de la página de lobby del Senado de Chile. Específicamente, veremos cómo extraer con R la tabla en que aparece el registro de las reuniones que sostiene cada senador/a y cómo transformarla para que quede en un formato analizable.</p>
-<p>Actualmente, cuando accedemos a <a href="https://www.senado.cl/appsenado/index.php?mo=lobby&amp;ac=GetReuniones">la página de audiencias</a> nos encontramos con una sola tabla que contiene todos los registros de reuniones desde 2014 a la fecha. Si queremos encontrar algo, solo podemos hacerlo con la opción de buscar de nuestro navegador. No es posible filtrar por senador/a para ver todas sus reuniones. Tampoco es posible buscar patrones complejos (por ejemplo, varias palabras al mismo tiempo) y menos explorar quiénes han solicitado más reuniones.</p>
+<p>Actualmente, cuando accedemos a <a href="https://www.senado.cl/appsenado/index.php?mo=lobby&amp;ac=GetReuniones">la página de audiencias</a> nos encontramos con una sola tabla que contiene todos los registros de reuniones desde 2014 a la fecha. Si queremos encontrar algo, solo podemos hacerlo con la opción de buscar de nuestro navegador. No es posible filtrar por senador/a para ver todas sus reuniones. Tampoco es posible buscar patrones complejos (por ejemplo, varias palabras al mismo tiempo) y menos explorar quiénes han solicitado más reuniones 😑.</p>
 <p><img src="/posts/scraping-audiencias-senado.es_files/pagina-audiencias-senado.png" /></p>
 <p>El objetivo de este tutorial es mostrar paso a paso cómo convetir esa tabla en un set de datos analizable en R. Es un ejemplo sencillo de <em>web scraping</em> porque solo trabajaremos con un elemento del sitio web. El principal desafío será limpiar los datos para poder utilizarlos.</p>
 <p>En esta primera parte mostraremos el proceso de obtención y limpieza de los datos. <a href="/post/2020/05/scraping-audiencias-senado-parte-2/">En la segunda</a>, exploraremos dos aspectos: veremos cómo hacer búsquedas por palabras clave en el contenido de las reuniones y averiguaremos quiénes solicitan más audiencias, con qué senadores/as se han reunido y los intereses de quién representan.</p>
 <p>Algunas de las cosas que mostraremos cómo hacer a lo largo de esta primera parte:</p>
 <ul>
-<li>👷‍♀ escrapear datos que se encuentran en una tabla usando el paquete {rvest}</li>
-<li>:axe: separar variables que se encuentran dentro de una misma columna usando el paquete {tidyr}</li>
-<li>💾 crear nombres de archivos que incluyan la fecha en que se crearon usando los paquetes {lubridate} y {glue}.</li>
+<li>escrapear datos que se encuentran en una tabla usando el paquete {rvest}</li>
+<li>separar variables que se encuentran dentro de una misma columna usando el paquete {tidyr}</li>
+<li>crear nombres de archivos que incluyan la fecha en que se crearon usando los paquetes {lubridate} y {glue}.</li>
 </ul>
 <div id="los-paquetes-que-utilizaremos-package" class="section level3">
 <h3>Los paquetes que utilizaremos 📦</h3>
@@ -326,7 +326,7 @@ write_delim(reuniones, glue(&quot;reuniones_senadores_{hoy}.csv&quot;), delim = 
 
         <div class="post-info">
 
-            <p><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>2470 Palabras</p>
+            <p><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>2468 Palabras</p>
 
             <p><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-calendar"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>2020-05-02 20:00 -0400</p>
         </div>
