@@ -2,7 +2,7 @@
 title: 'Imágenes satelitales no accesibles al público: un tutorial sobre web scraping
   + un mapa'
 author: Riva Quiroga
-date: '2020-06-28'
+date: '2020-06-29'
 slug: imagenes-satelitales-no-accesibles
 categories: []
 tags:
@@ -30,13 +30,13 @@ El año pasado dicté un curso de introducción al análisis de datos con R para
 
 Cuando vi la página me pareció que se podría resolver de forma parecida a uno de los ejemplos de _web scraping_ que habíamos visto en clases, así que decidí dedicar parte de la sesión a abordar este problema. Me pareció interesante mostrar en vivo y en directo cómo enfrentaría el desafío y las dificultades que van apareciendo. Y sobre todo, mostrar que fallar, estar mirando la documentación de las funciones y buscar en Google son parte central del proceso.
 
-En este post reconstruiré el paso a paso para extraer las tablas que aparecen en esa entrada de Wikipedia y visualizar los datos que ahí aparecen. Hay muchas páginas (de Wikipedia y otras) en que la información que queremos aparece repartida en más de una tabla. Así que el procedimiento que seguiremos acá podría a adaptarse a otros casos similares. 
+En este post reconstruiré el paso a paso para extraer las tablas que aparecen en esa entrada de Wikipedia y visualizar los datos que ahí aparecen. Hay muchas páginas (de Wikipedia y otras) en que la información que queremos aparece repartida en más de una tabla. Así que el procedimiento que seguiremos acá podría adaptarse a otros casos similares. 
 
 Algunas de las cosas que mostraremos:
 
 * cómo extraer información de más de una etiqueta html
 * cómo unir tablas en un solo _dataframe_
-* cómo lidiar con caracteres invisibles :exploding_head:
+* cómo lidiar con caracteres invisibles :anguished:
 * cómo usar expresiones regulares para limpiar datos
 * cómo hacer un mapa con el paquete {leaflet}
 
@@ -109,7 +109,7 @@ El primer paso es leer el código html de la página que nos interesa. Para ello
 wikipedia_html <- read_html("https://es.wikipedia.org/wiki/Anexo:Im%C3%A1genes_satelitales_no_accesibles_al_p%C3%BAblico")
 ```
 
-Tal como comentamos anteriormente, necesitamos extraer los datos que están en dos etiquetas: 
+Tal como comentamos anteriormente, necesitamos ahora extraer los datos que están en dos etiquetas: 
 
 * `h4`  
 * `table`
@@ -139,7 +139,7 @@ Antes de seguir, tenemos que editar este objeto. Tenemos 21 nombres de países, 
 Error: Tibble columns must have compatible sizes. * Size 21: Existing data. * Size 19: Column at position 2. ℹ Only values of size one are recycled.
 ```
 
-Exactamente eso pasó mientras hacía clases :grimacing:. Así que tuve que volver atrás, editar el objeto con los nombres de los países y re-ejecutar el código. Ahora que ya sé que eso ocurre, mejor resolvámoslo altiro. 
+Exactamente eso pasó mientras hacía la clase :grimacing:. Así que tuve que volver atrás, editar el objeto con los nombres de los países y re-ejecutar el código. Ahora que ya sé que eso ocurre, mejor resolvámoslo altiro. 
 Como son pocos elementos, los podemos eliminar indicando su posición:
 
 ```{r}
@@ -205,7 +205,7 @@ Algo que siempre hago cuando tengo que limpiar datos es partir con el nombre de 
 names(no_accesibles)
 ```
 
-Para resolver esto, podemos usar la función `clean_names()` del paquete {janitor}. Por defecto deja todos los nombres en _snake case_ (o sea, minúsculas separadas por guion bajo), pero si uno prefiere otra formato (como _camelCase_), se indicar en los argumentos.
+Para resolver esto, podemos usar la función `clean_names()` del paquete {janitor}. Por defecto deja todos los nombres en _snake case_ (o sea, minúsculas separadas por guion bajo), pero si uno prefiere otra formato (como _camelCase_), se puede indicar en los argumentos.
 
 
 ```{r}
@@ -236,7 +236,7 @@ En los casos en que no se indicaba ningún nombre entre paréntesis, nos quedó 
 
 Ahora necesitamos los datos sobre latitud y longitud. Para ello, haremos dos llamadas a `separate()`. A esta función tenemos que darle como argumentos qué columna queremos separar y cuál es el patrón que las está separando. En la primera llamada a la función separaremos las coordenadas en grados-minutos-segundos del resto, y en la segunda separaremos la latitud de la longitud. 
 
-```{r}
+```{r warning = FALSE}
 no_accesibles <- separate(no_accesibles,
                           coordenadas,
                           c("coordenadas_gms", "latitud_longitud"), " / ") %>%
@@ -281,7 +281,7 @@ Esto es muy extraño, porque en algunos casos sí pudo convertirlos. Durante un 
 <iframe src="https://giphy.com/embed/JRsCPanIljSb38QLOC" width="480" height="360" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></p>
 </p>
 
-Claramente hay por ahí algún caracter no numérico que está haciendo que sea imposible convertir los datos. Y que hizo imposible también usar `extract()` cuando lo intenté con esas columnas. Primero revisé si no había algo extraño al inicio. El resultado es esperado: tengo dígitos o el signo menos.
+¿Qué está pasando acá? Claramente hay por ahí algún caracter no numérico que está haciendo que sea imposible convertir los datos. Y que hizo imposible también usar `extract()` cuando lo intenté con esas columnas. Primero revisé si no había algo extraño al inicio. El resultado es esperado: tengo dígitos o el signo menos.
 
 ```{r}
 str_extract(no_accesibles$longitud, "^(.)")
@@ -290,7 +290,7 @@ Miremos el final:
 ```{r}
 str_extract(no_accesibles$longitud, ".$")
 ```
-¡¿Y eso?! :exploding_head: Hay una nada misteriosa al final de todas las longitudes excepto de las que sí se pudieron convertir. ¿Será solo el último? Probemos con los dos:
+¡¿Y eso?! :anguished: Hay una nada misteriosa al final de todas las longitudes excepto de las que sí se pudieron convertir. ¿Será solo el último? Probemos con los dos:
 
 ```{r}
 str_extract(no_accesibles$longitud, "..$")
@@ -346,7 +346,7 @@ No sé cual es su experiencia vital con R, pero a mí las cosas nunca me funcion
 
 ```{r}
 no_accesibles <- no_accesibles %>% 
-  unite("zona", c(lugar, explicacion), sep = ": \n", remove = FALSE, na.rm = TRUE)
+  unite("zona", c(nombre_en_espanol, explicacion), sep = ": \n", remove = FALSE, na.rm = TRUE)
 
 leaflet(no_accesibles) %>%
   addTiles() %>%
