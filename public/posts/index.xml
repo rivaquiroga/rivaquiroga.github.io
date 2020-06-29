@@ -5,8 +5,411 @@
         <description>Recent content in Posts on riva quiroga</description>
         <generator>Hugo -- gohugo.io</generator>
         <copyright>&lt;a href=&#34;https://creativecommons.org/licenses/by-nc/4.0/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;CC BY-NC 4.0&lt;/a&gt;</copyright>
-        <lastBuildDate>Sun, 03 May 2020 00:00:00 +0000</lastBuildDate>
+        <lastBuildDate>Tue, 30 Jun 2020 00:00:00 +0000</lastBuildDate>
         <atom:link href="/posts/index.xml" rel="self" type="application/rss+xml" />
+        
+        <item>
+            <title>Imágenes satelitales no accesibles al público: un tutorial sobre web scraping &#43; un mapa</title>
+            <link>/post/2020/06/imagenes-satelitales-no-accesibles/</link>
+            <pubDate>Tue, 30 Jun 2020 00:00:00 +0000</pubDate>
+            
+            <guid>/post/2020/06/imagenes-satelitales-no-accesibles/</guid>
+            <description>El año pasado dicté un curso de introducción al análisis de datos con R para estudiantes de Periodismo. Dos estudiantes del curso, V. y F., me preguntaron un día si era posible extraer los datos que estaban en esta entrada de Wikipedia sobre imágenes satelitales que no son accesibles al público. En ella hay una lista de países con zonas que aparecen borrosas o pixeladas en Google Maps.</description>
+            <content type="html"><![CDATA[
+<script src="/rmarkdown-libs/htmlwidgets/htmlwidgets.js"></script>
+<script src="/rmarkdown-libs/jquery/jquery.min.js"></script>
+<link href="/rmarkdown-libs/leaflet/leaflet.css" rel="stylesheet" />
+<script src="/rmarkdown-libs/leaflet/leaflet.js"></script>
+<link href="/rmarkdown-libs/leafletfix/leafletfix.css" rel="stylesheet" />
+<script src="/rmarkdown-libs/Proj4Leaflet/proj4-compressed.js"></script>
+<script src="/rmarkdown-libs/Proj4Leaflet/proj4leaflet.js"></script>
+<link href="/rmarkdown-libs/rstudio_leaflet/rstudio_leaflet.css" rel="stylesheet" />
+<script src="/rmarkdown-libs/leaflet-binding/leaflet.js"></script>
+
+
+<p>El año pasado dicté un curso de introducción al análisis de datos con R para estudiantes de Periodismo. Dos estudiantes del curso, V. y F., me preguntaron un día si era posible extraer los datos que estaban en esta <a href="https://es.wikipedia.org/wiki/Anexo:Im%C3%A1genes_satelitales_no_accesibles_al_p%C3%BAblico">entrada de Wikipedia sobre imágenes satelitales que no son accesibles al público</a>. En ella hay una lista de países con zonas que aparecen borrosas o pixeladas en Google Maps. Para cada país se incluye una tabla con datos sobre esos lugares, como el nombre, la explicación y las coordenadas:</p>
+<p align="center">
+<img src="/posts/scraping-imagenes-no-accesibles_files/wikipedia.png" />
+</p>
+<p>Cuando vi la página me pareció que se podría resolver de forma parecida a uno de los ejemplos de <em>web scraping</em> que habíamos visto en clases, así que decidí dedicar parte de la sesión a abordar este problema. Me pareció interesante mostrar en vivo y en directo cómo enfrentaría el desafío y las dificultades que van apareciendo. Y sobre todo, mostrar que fallar, estar mirando la documentación de las funciones y buscar en Google son parte central del proceso.</p>
+<p>En este post reconstruiré el paso a paso para extraer las tablas que aparecen en esa entrada de Wikipedia y visualizar los datos que ahí aparecen. Hay muchas páginas (de Wikipedia y otras) en que la información que queremos aparece repartida en más de una tabla. Así que el procedimiento que seguiremos acá podría a adaptarse a otros casos similares.</p>
+<p>Algunas de las cosas que mostraremos:</p>
+<ul>
+<li>cómo extraer información de más de una etiqueta html</li>
+<li>cómo unir tablas en un solo <em>dataframe</em></li>
+<li>cómo lidiar con caracteres invisibles 🤯</li>
+<li>cómo usar expresiones regulares para limpiar datos</li>
+<li>cómo hacer un mapa con el paquete {leaflet}</li>
+</ul>
+<div id="podemos-escrapear-wikipedia-thinking_face" class="section level3">
+<h3>¿Podemos “escrapear” Wikipedia? 🤔</h3>
+<p>Hay ciertas preguntas que tenemos que hacernos antes de “escrapear” un sitio web. Obviamente, hay preguntas técnicas: ¿es viable extraer la información que está ahí? ¿Qué paquetes necesito para hacerlo? Pero también hay una pregunta ética: ¿puedo hacerlo? Para responder esta última pregunta tenemos que hacer dos cosas:</p>
+<ol style="list-style-type: decimal">
+<li>Mirar los términos de uso del sitio web. En algunos casos se explicita que no está autorizada la utilización de herramientas de extracción de datos. Aquí, como ejemplo, está lo que dicen las condiciones de uso de Amazon, que prohiben ese tipo de técnicas:</li>
+</ol>
+<p align="center">
+<img src="/posts/scraping-imagenes-no-accesibles_files/terminos-uso-amazon.png" />
+</p>
+<ol start="2" style="list-style-type: decimal">
+<li>Si vemos que los términos de uso nos dicen que es posible extraer datos (o si en los términos de uso no dice explícitamente que no podemos hacerlo), tenemos que revisar luego el archivo <code>robots.txt</code>. Encontraremos ahí información importante sobre cómo podemos interactuar con el sitio web. El paquete <a href="https://docs.ropensci.org/robotstxt/">{robotstxt}</a> incluye algunas funciones que permiten revisar este archivo. En el caso de Wikipedia, nos pide que nos portemos bien y no vayamos muy rápido (por ejemplo, si estuviésemos extrayendo datos de varias páginas a la vez).</li>
+</ol>
+<pre class="r"><code>robotstxt::robotstxt(&quot;es.wikipedia.org&quot;)$comments %&gt;% head()</code></pre>
+<pre><code>##   line                                                               comment
+## 1    1                # robots.txt for http://www.wikipedia.org/ and friends
+## 2    2                                                                     #
+## 3    3   # Please note: There are a lot of pages on this site, and there are
+## 4    4 # some misbehaved spiders out there that go _way_ too fast. If you&#39;re
+## 5    5              # irresponsible, your access to the site may be blocked.
+## 6    6                                                                     #</code></pre>
+<p>En este caso solo queremos información de una página, así que no es necesario tomar precauciones sobre la velocidad de las peticiones. Pero si quisiéramos extraer información de varias páginas, tendríamos que tomar alguna precaución al respecto.</p>
+</div>
+<div id="antes-de-empezar-cómo-espero-que-se-vean-los-datos-al-final-del-proceso-pencil2" class="section level3">
+<h3>Antes de empezar: ¿cómo espero que se vean los datos al final del proceso? ✏</h3>
+<p>Algo que siempre me ha resultado útil al procesar datos es imaginarme cómo esperaría que se viera el resultado final. En este caso, cómo imagino el <em>data frame</em> resultante luego de escrapear la página y limpiar y ordenar los datos. Lo que queremos es tener una fila por cada lugar no accesible y que el país sea una variable. Así que ese día en la clase dibujé algo así en la pizarra:</p>
+<p align="center">
+<img src="/posts/scraping-imagenes-no-accesibles_files/idea.JPG" />
+</p>
+<p>Tener esta imagen inicial me guía al decidir cómo extraer y transformar los datos. Por ejemplo, me permite darme cuenta que necesito escrapear tanto las tablas como los nombres de países, y que luego tengo que buscar una forma de unir todo en un solo <em>data frame</em>.</p>
+</div>
+<div id="identificar-las-etiquetas-html-con-selector-gadget-mag" class="section level3">
+<h3>Identificar las etiquetas html con Selector Gadget 🔍</h3>
+<p>Lo primero, entonces, es saber qué exactamente es lo tengo que escrapear de esa página de Wikipedia. <a href="https://selectorgadget.com/">Selector Gadget</a> es una extensión de Google Chrome que permite identificar las etiquetas html en un sitio web solo haciendo clic sobre el elemento que nos interesa.
+Al revisar, podemos ver que los nombres de los países están en <code>h4</code>:</p>
+<p align="center">
+<img src="/posts/scraping-imagenes-no-accesibles_files/div-h4.png" style="width:80.0%" />
+</p>
+<p>Las tablas, como cabría esperar, están en <code>table</code>.</p>
+<p align="center">
+<img src="/posts/scraping-imagenes-no-accesibles_files/div-table.png" style="width:80.0%" />
+</p>
+<p>Ahora sí, vamos a R.</p>
+</div>
+<div id="los-paquetes-que-utilizaremos-package" class="section level3">
+<h3>Los paquetes que utilizaremos 📦</h3>
+<pre class="r"><code>install.packages(&quot;tidyverse&quot;) 
+install.packages(&quot;janitor&quot;) 
+install.packages(&quot;leaflet&quot;)</code></pre>
+<pre class="r"><code>library(rvest) 
+library(dplyr)
+library(tidyr)
+library(stringr)
+library(janitor)
+library(leaflet)</code></pre>
+</div>
+<div id="importar-los-datos-inbox_tray" class="section level3">
+<h3>Importar los datos 📥</h3>
+<p>El primer paso es leer el código html de la página que nos interesa. Para ello, utilizaremos funciones del paquete <a href="https://rvest.tidyverse.org/">{rvest}</a>.</p>
+<pre class="r"><code>wikipedia_html &lt;- read_html(&quot;https://es.wikipedia.org/wiki/Anexo:Im%C3%A1genes_satelitales_no_accesibles_al_p%C3%BAblico&quot;)</code></pre>
+<p>Tal como comentamos anteriormente, necesitamos extraer los datos que están en dos etiquetas:</p>
+<ul>
+<li><code>h4</code><br />
+</li>
+<li><code>table</code></li>
+</ul>
+<div id="extraer-los-nombres-de-los-países" class="section level4">
+<h4>Extraer los nombres de los países</h4>
+<p>Con la función <code>html_nodes()</code> indicamos que queremos todo lo que está en <code>h4</code> y con <code>html_text()</code> especificamos que nos interesa solo el texto:</p>
+<pre class="r"><code>wikipedia_html %&gt;%
+  html_nodes(&quot;h4&quot;) %&gt;%
+  html_text()</code></pre>
+<pre><code>##  [1] &quot;Irak[editar]&quot;                   &quot;Pakistán[editar]&quot;              
+##  [3] &quot;Corea del Norte[editar]&quot;        &quot;Corea del Sur[editar]&quot;         
+##  [5] &quot;Japón[editar]&quot;                  &quot;Taiwán[editar]&quot;                
+##  [7] &quot;Filipinas[editar]&quot;              &quot;Turkmenistán[editar]&quot;          
+##  [9] &quot;Alemania[editar]&quot;               &quot;Dinamarca, Islas Faroe[editar]&quot;
+## [11] &quot;Eslovaquia[editar]&quot;             &quot;España[editar]&quot;                
+## [13] &quot;Francia[editar]&quot;                &quot;Irlanda[editar]&quot;               
+## [15] &quot;Países Bajos[editar]&quot;           &quot;Polonia[editar]&quot;               
+## [17] &quot;Portugal[editar]&quot;               &quot;Rusia[editar]&quot;                 
+## [19] &quot;Suecia[editar]&quot;                 &quot;Estados Unidos[editar]&quot;        
+## [21] &quot;Chile[editar]&quot;</code></pre>
+<p>Funciona, pero sería mejor si elimináramos <code>[editar]</code>. Para ello, agregaremos una función más a nuestro bloque de código anterior: <code>str_remove()</code>. Esta función nos permite remover elementos de una cadena de caracteres. En este caso, tenemos que “escapar” los corchetes <code>[</code> <code>]</code> usando barras invertidas para que los interprete de forma literal, de lo contrario, creerá que estamos utilizando los corchetes para agrupar caracteres dentro de la expresión regular. Guardaremos esta cadena de caracteres en un objeto al que llamaremos <code>paises</code>.</p>
+<pre class="r"><code>paises &lt;- wikipedia_html %&gt;%
+  html_nodes(&quot;h4&quot;) %&gt;%
+  html_text() %&gt;%
+  str_remove(&quot;\\[editar\\]&quot;)
+
+paises</code></pre>
+<pre><code>##  [1] &quot;Irak&quot;                   &quot;Pakistán&quot;               &quot;Corea del Norte&quot;       
+##  [4] &quot;Corea del Sur&quot;          &quot;Japón&quot;                  &quot;Taiwán&quot;                
+##  [7] &quot;Filipinas&quot;              &quot;Turkmenistán&quot;           &quot;Alemania&quot;              
+## [10] &quot;Dinamarca, Islas Faroe&quot; &quot;Eslovaquia&quot;             &quot;España&quot;                
+## [13] &quot;Francia&quot;                &quot;Irlanda&quot;                &quot;Países Bajos&quot;          
+## [16] &quot;Polonia&quot;                &quot;Portugal&quot;               &quot;Rusia&quot;                 
+## [19] &quot;Suecia&quot;                 &quot;Estados Unidos&quot;         &quot;Chile&quot;</code></pre>
+<p>Antes de seguir, tenemos que editar este objeto. Tenemos 21 nombres de países, pero hay solo 19 tablas. Corea del Norte y Corea del Sur aparecen mencionadas en la página, pero no se incluye una tabla con datos. Si no las eliminamos ahora, cuando tratemos de asociar cada nombre de país con su tabla nos aparecerá este error:</p>
+<pre><code>Error: Tibble columns must have compatible sizes. * Size 21: Existing data. * Size 19: Column at position 2. ℹ Only values of size one are recycled.</code></pre>
+<p>Exactamente eso pasó mientras hacía clases 😬. Así que tuve que volver atrás, editar el objeto con los nombres de los países y re-ejecutar el código. Ahora que ya sé que eso ocurre, mejor resolvámoslo altiro.
+Como son pocos elementos, los podemos eliminar indicando su posición:</p>
+<pre class="r"><code>paises &lt;- paises[-c(3:4)] </code></pre>
+</div>
+<div id="extraer-las-tablas" class="section level4">
+<h4>Extraer las tablas</h4>
+<p>Para extraer las tablas haremos una operación similar, solo que cambiando la etiqueta y usando <code>html_table()</code> para indicar que queremos conservar las tablas con ese formato. Guardamos todo en un objeto al que llamaremos <code>tablas</code>:</p>
+<pre class="r"><code>tablas &lt;- wikipedia_html %&gt;%
+  html_nodes(&quot;table&quot;) %&gt;%
+  html_table()</code></pre>
+<p><code>tablas</code> es un objeto tipo lista que contiene 19 elementos: las 19 tablas que estaban en la página.</p>
+<pre class="r"><code>class(tablas)</code></pre>
+<pre><code>## [1] &quot;list&quot;</code></pre>
+<pre class="r"><code>length(tablas)</code></pre>
+<pre><code>## [1] 19</code></pre>
+<p>Si miramos nuestro objeto con <code>View(tablas)</code>, podemos hacernos una mejor idea de lo que hay en su interior.</p>
+<p align="center">
+<img src="/posts/scraping-imagenes-no-accesibles_files/view_tablas.png" />
+</p>
+</div>
+</div>
+<div id="juntemos-todo-en-un-tibble" class="section level3">
+<h3>Juntemos todo en un tibble</h3>
+<p>Ahora que tenemos todos los datos que necesitamos, los juntaremos en un <em>data frame</em>, específicamente, en un variante de <em>data frame</em> llamada <em>tibble</em>. ¿Por qué un tibble? Porque en una columna tendremos una fila por cada nombre de país y en la otra columna tendremos una tabla por fila. Es decir, crearemos una tabla que en su interior tiene otras tablas. La ventaja de crear un <em>tibble</em> es que se imprime de una manera que hace más fácil mirar los datos en la consola. Para ello, usaremos la función <code>tibble()</code> e indicaremos como argumentos los nombres que queremos que tengan las columnas y en qué objetos se encuentran esos datos actualmente.</p>
+<pre class="r"><code>no_accesibles &lt;- tibble(pais = paises, lugares = tablas)
+
+head(no_accesibles)</code></pre>
+<pre><code>## # A tibble: 6 x 2
+##   pais         lugares         
+##   &lt;chr&gt;        &lt;list&gt;          
+## 1 Irak         &lt;df[,4] [1 × 4]&gt;
+## 2 Pakistán     &lt;df[,4] [1 × 4]&gt;
+## 3 Japón        &lt;df[,4] [1 × 4]&gt;
+## 4 Taiwán       &lt;df[,4] [8 × 4]&gt;
+## 5 Filipinas    &lt;df[,4] [2 × 4]&gt;
+## 6 Turkmenistán &lt;df[,4] [1 × 4]&gt;</code></pre>
+<p>Pero ¿qué es esto? <code>no_accesibles</code> es un <em>data frame</em> que tiene otros <em>data frames</em> en su interior. El formato tibble imprime la columna <code>lugares</code> de esa manera compacta para que sea más fácil trabajar con este objeto. En la clase hice un dibujo así en la pizarra para explicar qué es lo que teníamos en este momento:</p>
+<p align="center">
+<img src="/posts/scraping-imagenes-no-accesibles_files/anidado.JPG" />
+</p>
+</div>
+<div id="la-magia-de-unnest" class="section level3">
+<h3>La magia de <code>unnest()</code></h3>
+<p>Si bien tenemos todos los datos en una sola tabla, los tenemos en dos niveles de profundidad, por decirlo de algún modo. En el dibujo que hicimos al inicio de cómo imaginábamos los datos, teníamos una fila por lugar no accesible, no una fila por país. Para subir de nivel (o “desanidar”) los <em>data frames</em> que tenemos en la columna <code>lugares</code>, usaremos la función <code>unnest()</code> (literalmente, <em>desanidar</em>) del paquete {tidyr}. Primero le indicamos el nombre de nuestro objeto y luego la columna a desanidar:</p>
+<pre class="r"><code>no_accesibles &lt;- unnest(no_accesibles, lugares)
+
+head(no_accesibles)</code></pre>
+<pre><code>## # A tibble: 6 x 5
+##   pais   Coordenadas              `Área/lugar`    Explicación             Enlace
+##   &lt;chr&gt;  &lt;chr&gt;                    &lt;chr&gt;           &lt;chr&gt;                   &lt;chr&gt; 
+## 1 Irak   30°34′2″N 47°46′6″E﻿ / …  Hotel Shatt al… Ya no está censurada. … [2]   
+## 2 Pakis… 27°51′0″N 65°10′0″E﻿ / …  Base Aérea Pre… Los vehículos aéreos n… [3]   
+## 3 Japón  24°17′21″N 153°58′41″E﻿…  Aeropuerto de … El territorio más orie… [4]   
+## 4 Taiwán 24°12′22″N 120°36′26″E﻿…  Taichung        Antigua imagen de la b… [5]   
+## 5 Taiwán 25°02′42″N 121°36′12″E﻿…  Fábrica Milita… Superposición oval      [6]   
+## 6 Taiwán 24°12′26″N 120°48′01″E﻿…  Reservas milit… Dos reservas militares… [7]</code></pre>
+<p>¡Listo! Ya tenemos todos los datos en una sola tabla. Ahora, necesitamos un poco de orden.</p>
+</div>
+<div id="limpieza-de-datos" class="section level3">
+<h3>Limpieza de datos</h3>
+<p>Algo que siempre hago cuando tengo que limpiar datos es partir con el nombre de las varibles. Si miramos cómo están actualmente, veremos que algunas tienen mayúscula inicial y que una de las variables tiene una barra, lo que nos obligaría a rodearla de tildes graves al incluirla en nuestro código (así: <code>`Área/lugar`</code>).</p>
+<pre class="r"><code>names(no_accesibles)</code></pre>
+<pre><code>## [1] &quot;pais&quot;        &quot;Coordenadas&quot; &quot;Área/lugar&quot;  &quot;Explicación&quot; &quot;Enlace&quot;</code></pre>
+<p>Para resolver esto, podemos usar la función <code>clean_names()</code> del paquete {janitor}. Por defecto deja todos los nombres en <em>snake case</em> (o sea, minúsculas separadas por guion bajo), pero si uno prefiere otra formato (como <em>camelCase</em>), se indicar en los argumentos.</p>
+<pre class="r"><code>no_accesibles &lt;- clean_names(no_accesibles)
+
+names(no_accesibles)</code></pre>
+<pre><code>## [1] &quot;pais&quot;        &quot;coordenadas&quot; &quot;area_lugar&quot;  &quot;explicacion&quot; &quot;enlace&quot;</code></pre>
+</div>
+<div id="separar-columnas-scissors" class="section level2">
+<h2>Separar columnas ✂</h2>
+<p>Actualmente, la columa <code>coordenadas</code> tiene tres tipos de información distinta: las coordenadas en formato grados-minutos-segundos, la latitud-longitud y el nombre del lugar en inglés (o en su lengua original, en algunos casos).</p>
+<pre><code>## # A tibble: 67 x 1
+##    coordenadas                                                                  
+##    &lt;chr&gt;                                                                        
+##  1 30°34′2″N 47°46′6″E﻿ / ﻿30.56722, 47.76833﻿ (Shatt al Arab Hotel)               
+##  2 27°51′0″N 65°10′0″E﻿ / ﻿27.85000, 65.16667﻿ (Predator Air Base)                 
+##  3 24°17′21″N 153°58′41″E﻿ / ﻿24.28917, 153.97806﻿ (Minami Torishima Airport)      
+##  4 24°12′22″N 120°36′26″E﻿ / ﻿24.206117, 120.607181﻿ (northwestern Taichung (Ta…   
+##  5 25°02′42″N 121°36′12″E﻿ / ﻿25.044976, 121.60346﻿ (Nangang, Taipei (Taibei) T…   
+##  6 24°12′26″N 120°48′01″E﻿ / ﻿24.207203, 120.800278﻿ (Xinshe, Taiwan)              
+##  7 24°09′04″N 120°44′11″E﻿ / ﻿24.15111, 120.736259﻿ (Taiping, Taiwan)              
+##  8 24°11′11″N 120°39′03″E﻿ / ﻿24.18626, 120.65074﻿ (Shuinan, Taichung (Taizhong…   
+##  9 25°06′27″N 121°32′09″E﻿ / ﻿25.107496, 121.535756﻿ (National Security Bureau …   
+## 10 25°02′50″N 121°35′29″E﻿ / ﻿25.047352, 121.591471﻿ (Army Logistics Command he…   
+## # … with 57 more rows</code></pre>
+<p>Necesitamos separarlas y para eso utilizaremos funciones del paquete <a href="https://tidyr.tidyverse.org/">{tidyr}</a>. Como no hay un solo patrón de caracteres dividiendo todas las variables que están dentro de <code>coordenadas</code>, no podemos hacerlo con una sola llamada a <code>separate()</code>. A primera vista, la mejor opción parecía ser utilizar <code>extract()</code> para extraer los datos de latitud, longitud y nombre del lugar; sin embargo, cuando traté de hacerlo durante la clase no funcionó cómo esperaba. Por alguna extraña razón (que después descubriría) ninguna expresión regular lograba coincidir con la latitud y la longitud. Solo funcionó con el nombre del lugar:</p>
+<pre class="r"><code>no_accesibles &lt;- extract(no_accesibles,
+                         coordenadas, 
+                         into = &quot;lugar&quot;, 
+                         regex = &quot;\\((.+)\\)&quot;,
+                         remove = FALSE)
+
+select(no_accesibles, lugar)</code></pre>
+<pre><code>## # A tibble: 67 x 1
+##    lugar                                      
+##    &lt;chr&gt;                                      
+##  1 Shatt al Arab Hotel                        
+##  2 Predator Air Base                          
+##  3 Minami Torishima Airport                   
+##  4 northwestern Taichung (Taizhong) Taiwan    
+##  5 Nangang, Taipei (Taibei) Taiwan            
+##  6 Xinshe, Taiwan                             
+##  7 Taiping, Taiwan                            
+##  8 Shuinan, Taichung (Taizhong), Taiwan       
+##  9 National Security Bureau Headquarters      
+## 10 Army Logistics Command headquarters, Taiwan
+## # … with 57 more rows</code></pre>
+<p>En los casos en que no se indicaba ningún nombre entre paréntesis, nos quedó un <code>NA</code>, que era lo esperado.</p>
+<p>Ahora necesitamos los datos sobre latitud y longitud. Para ello, haremos dos llamadas a <code>separate()</code>. A esta función tenemos que darle como argumentos qué columna queremos separar y cuál es el patrón que las está separando. En la primera llamada a la función separaremos las coordenadas en grados-minutos-segundos del resto, y en la segunda separaremos la latitud de la longitud.</p>
+<pre class="r"><code>no_accesibles &lt;- separate(no_accesibles,
+                          coordenadas,
+                          c(&quot;coordenadas_gms&quot;, &quot;latitud_longitud&quot;), &quot; / &quot;) %&gt;%
+  separate(latitud_longitud, 
+           c(&quot;latitud&quot;, &quot;longitud&quot;), 
+           &quot;,* &quot;) </code></pre>
+<pre><code>## Warning: Expected 2 pieces. Additional pieces discarded in 63 rows [1, 2, 3, 4,
+## 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, ...].</code></pre>
+<pre class="r"><code>head(no_accesibles)</code></pre>
+<pre><code>## # A tibble: 6 x 8
+##   pais   coordenadas_gms  latitud longitud lugar  area_lugar explicacion  enlace
+##   &lt;chr&gt;  &lt;chr&gt;            &lt;chr&gt;   &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt;      &lt;chr&gt;        &lt;chr&gt; 
+## 1 Irak   30°34′2″N 47°46… 30.567… 47.76833﻿ Shatt… Hotel Sha… Ya no está … [2]   
+## 2 Pakis… 27°51′0″N 65°10… 27.850… 65.16667﻿ Preda… Base Aére… Los vehícul… [3]   
+## 3 Japón  24°17′21″N 153°… 24.289… 153.978… Minam… Aeropuert… El territor… [4]   
+## 4 Taiwán 24°12′22″N 120°… 24.206… 120.607… north… Taichung   Antigua ima… [5]   
+## 5 Taiwán 25°02′42″N 121°… 25.044… 121.603… Nanga… Fábrica M… Superposici… [6]   
+## 6 Taiwán 24°12′26″N 120°… 24.207… 120.800… Xinsh… Reservas … Dos reserva… [7]</code></pre>
+<p>Ahora sí tenemos las variables necesarias. Latitud y longitud están como caracter, así que tenemos que transformarlas a numéricas. Pero antes, quedémonos solo con las variables que nos interesan y descartemos el resto.</p>
+<pre class="r"><code>no_accesibles &lt;- select(no_accesibles,
+                        pais, lugar, latitud, longitud,  nombre_en_espanol = area_lugar, explicacion)</code></pre>
+<p>En principio, transformar la <code>latitud</code> y <code>longitud</code> en variables de tipo numérico debería haber sido algo sencillo. Pero ocurrió lo siguiente:</p>
+<pre class="r"><code>no_accesibles %&gt;%
+  mutate(latitud = as.numeric(latitud)) %&gt;%
+  mutate(longitud = as.numeric(longitud))</code></pre>
+<pre><code>## Warning in mask$eval_all_mutate(dots[[i]]): NAs introducidos por coerción</code></pre>
+<pre><code>## # A tibble: 67 x 6
+##    pais   lugar      latitud longitud nombre_en_espanol       explicacion       
+##    &lt;chr&gt;  &lt;chr&gt;        &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;                   &lt;chr&gt;             
+##  1 Irak   Shatt al …    30.6       NA Hotel Shatt al Arab, B… Ya no está censur…
+##  2 Pakis… Predator …    27.8       NA Base Aérea Predator[12]​ Los vehículos aér…
+##  3 Japón  Minami To…    24.3       NA Aeropuerto de Minami T… El territorio más…
+##  4 Taiwán northwest…    24.2       NA Taichung                Antigua imagen de…
+##  5 Taiwán Nangang, …    25.0       NA Fábrica Militar 202 de… Superposición oval
+##  6 Taiwán Xinshe, T…    24.2       NA Reservas militares de … Dos reservas mili…
+##  7 Taiwán Taiping, …    24.2       NA Reservas militares de … Reservas militare…
+##  8 Taiwán Shuinan, …    24.2       NA Aeropuerto de Shuinan … Aeropuerto, fotog…
+##  9 Taiwán National …    25.1       NA Cuartel General del Bu… Pixelado          
+## 10 Taiwán Army Logi…    25.0       NA Sede del cuartel gener… Pixelado          
+## # … with 57 more rows</code></pre>
+<p>¿Por qué <code>NA</code>s en longitud? R nos advierte que se introdujeron <code>NA</code>s por coerción, pero en esa columna pareciera solo haber números:</p>
+<pre class="r"><code>no_accesibles$longitud</code></pre>
+<pre><code>##  [1] &quot;47.76833﻿&quot;     &quot;65.16667﻿&quot;     &quot;153.97806﻿&quot;    &quot;120.607181﻿&quot;   &quot;121.60346﻿&quot;   
+##  [6] &quot;120.800278﻿&quot;   &quot;120.736259﻿&quot;   &quot;120.65074﻿&quot;    &quot;121.535756﻿&quot;   &quot;121.591471﻿&quot;  
+## [11] &quot;121.53977﻿&quot;    &quot;125.08853﻿&quot;    &quot;125.071878﻿&quot;   &quot;53.7042972﻿&quot;   &quot;6.04222﻿&quot;     
+## [16] &quot;11.53389﻿&quot;     &quot;-7.25917﻿&quot;     &quot;17.54167﻿&quot;     &quot;-3.733313﻿&quot;    &quot;-3.78772﻿&quot;    
+## [21] &quot;-1.012094﻿&quot;    &quot;-2.718279﻿&quot;    &quot;-4.503900﻿&quot;    &quot;-16.754688﻿&quot;   &quot;4.291461﻿&quot;    
+## [26] &quot;4.315500﻿&quot;     &quot;1.244167﻿&quot;     &quot;4.70944﻿&quot;      &quot;-1.88000﻿&quot;     &quot;-7.2863111﻿&quot;  
+## [31] &quot;5.9794139﻿&quot;    &quot;5.3687944﻿&quot;    &quot;4.9348778﻿&quot;    &quot;5.3583667﻿&quot;    &quot;4.4396500﻿&quot;   
+## [36] &quot;6.8939194﻿&quot;    &quot;5.9944444﻿&quot;    &quot;5.7034944﻿&quot;    &quot;5.6793944﻿&quot;    &quot;6.4303﻿&quot;      
+## [41] &quot;4.4718389﻿&quot;    &quot;5.8771889﻿&quot;    &quot;21.002371﻿&quot;    &quot;-9.20677﻿&quot;     &quot;40.4832472&quot;  
+## [46] &quot;95.3283694&quot;   &quot;179.2350778&quot;  &quot;37.46861﻿&quot;     &quot;17.682741﻿&quot;    &quot;17.855496﻿&quot;   
+## [51] &quot;18.087294﻿&quot;    &quot;-77.0365500﻿&quot;  &quot;-77.00028﻿&quot;    &quot;-77.06694﻿&quot;    &quot;-76.8290667﻿&quot; 
+## [56] &quot;-76.5743444﻿&quot;  &quot;-76.89167﻿&quot;    &quot;-76.4739000﻿&quot;  &quot;-70.5433694﻿&quot;  &quot;-103.79361﻿&quot;  
+## [61] &quot;-74.88500﻿&quot;    &quot;-71.52306﻿&quot;    &quot;-75.7600889﻿&quot;  &quot;-118.3408389﻿&quot; &quot;-145.15000﻿&quot;  
+## [66] &quot;-81.6978861&quot;  &quot;-74.2641417﻿&quot;</code></pre>
+<p>Pero cuando tratamos de hacer la coerción… ¡<code>NA</code>s!</p>
+<pre class="r"><code>as.numeric(no_accesibles$longitud)</code></pre>
+<pre><code>## Warning: NAs introducidos por coerción</code></pre>
+<pre><code>##  [1]        NA        NA        NA        NA        NA        NA        NA
+##  [8]        NA        NA        NA        NA        NA        NA        NA
+## [15]        NA        NA        NA        NA        NA        NA        NA
+## [22]        NA        NA        NA        NA        NA        NA        NA
+## [29]        NA        NA        NA        NA        NA        NA        NA
+## [36]        NA        NA        NA        NA        NA        NA        NA
+## [43]        NA        NA  40.48325  95.32837 179.23508        NA        NA
+## [50]        NA        NA        NA        NA        NA        NA        NA
+## [57]        NA        NA        NA        NA        NA        NA        NA
+## [64]        NA        NA -81.69789        NA</code></pre>
+<p>Esto es muy extraño, porque en algunos casos sí pudo convertirlos. Durante un momento pensé que esto no iba a resultar y que el ejercicio quedaba hasta aquí. 💔 ¿La mejor opción en momentos como este? Recreo.</p>
+<p align="center">
+<iframe src="https://giphy.com/embed/JRsCPanIljSb38QLOC" width="480" height="360" frameBorder="0" class="giphy-embed" allowFullScreen>
+</iframe>
+</p>
+</p>
+<p>Claramente hay por ahí algún caracter no numérico que está haciendo que sea imposible convertir los datos. Y que hizo imposible también usar <code>extract()</code> cuando lo intenté con esas columnas. Primero revisé si no había algo extraño al inicio. El resultado es esperado: tengo dígitos o el signo menos.</p>
+<pre class="r"><code>str_extract(no_accesibles$longitud, &quot;^(.)&quot;)</code></pre>
+<pre><code>##  [1] &quot;4&quot; &quot;6&quot; &quot;1&quot; &quot;1&quot; &quot;1&quot; &quot;1&quot; &quot;1&quot; &quot;1&quot; &quot;1&quot; &quot;1&quot; &quot;1&quot; &quot;1&quot; &quot;1&quot; &quot;5&quot; &quot;6&quot; &quot;1&quot; &quot;-&quot; &quot;1&quot; &quot;-&quot;
+## [20] &quot;-&quot; &quot;-&quot; &quot;-&quot; &quot;-&quot; &quot;-&quot; &quot;4&quot; &quot;4&quot; &quot;1&quot; &quot;4&quot; &quot;-&quot; &quot;-&quot; &quot;5&quot; &quot;5&quot; &quot;4&quot; &quot;5&quot; &quot;4&quot; &quot;6&quot; &quot;5&quot; &quot;5&quot;
+## [39] &quot;5&quot; &quot;6&quot; &quot;4&quot; &quot;5&quot; &quot;2&quot; &quot;-&quot; &quot;4&quot; &quot;9&quot; &quot;1&quot; &quot;3&quot; &quot;1&quot; &quot;1&quot; &quot;1&quot; &quot;-&quot; &quot;-&quot; &quot;-&quot; &quot;-&quot; &quot;-&quot; &quot;-&quot;
+## [58] &quot;-&quot; &quot;-&quot; &quot;-&quot; &quot;-&quot; &quot;-&quot; &quot;-&quot; &quot;-&quot; &quot;-&quot; &quot;-&quot; &quot;-&quot;</code></pre>
+<p>Miremos el final:</p>
+<pre class="r"><code>str_extract(no_accesibles$longitud, &quot;.$&quot;)</code></pre>
+<pre><code>##  [1] &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot; 
+## [20] &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot; 
+## [39] &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;2&quot; &quot;4&quot; &quot;8&quot; &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot; 
+## [58] &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;﻿&quot;  &quot;1&quot; &quot;﻿&quot;</code></pre>
+<p>¡¿Y eso?! 🤯 Hay una nada misteriosa al final de todas las longitudes excepto de las que sí se pudieron convertir. ¿Será solo el último? Probemos con los dos:</p>
+<pre class="r"><code>str_extract(no_accesibles$longitud, &quot;..$&quot;)</code></pre>
+<pre><code>##  [1] &quot;3﻿&quot;  &quot;7﻿&quot;  &quot;6﻿&quot;  &quot;1﻿&quot;  &quot;6﻿&quot;  &quot;8﻿&quot;  &quot;9﻿&quot;  &quot;4﻿&quot;  &quot;6﻿&quot;  &quot;1﻿&quot;  &quot;7﻿&quot;  &quot;3﻿&quot;  &quot;8﻿&quot;  &quot;2﻿&quot;  &quot;2﻿&quot; 
+## [16] &quot;9﻿&quot;  &quot;7﻿&quot;  &quot;7﻿&quot;  &quot;3﻿&quot;  &quot;2﻿&quot;  &quot;4﻿&quot;  &quot;9﻿&quot;  &quot;0﻿&quot;  &quot;8﻿&quot;  &quot;1﻿&quot;  &quot;0﻿&quot;  &quot;7﻿&quot;  &quot;4﻿&quot;  &quot;0﻿&quot;  &quot;1﻿&quot; 
+## [31] &quot;9﻿&quot;  &quot;4﻿&quot;  &quot;8﻿&quot;  &quot;7﻿&quot;  &quot;0﻿&quot;  &quot;4﻿&quot;  &quot;4﻿&quot;  &quot;4﻿&quot;  &quot;4﻿&quot;  &quot;3﻿&quot;  &quot;9﻿&quot;  &quot;9﻿&quot;  &quot;1﻿&quot;  &quot;7﻿&quot;  &quot;72&quot;
+## [46] &quot;94&quot; &quot;78&quot; &quot;1﻿&quot;  &quot;1﻿&quot;  &quot;6﻿&quot;  &quot;4﻿&quot;  &quot;0﻿&quot;  &quot;8﻿&quot;  &quot;4﻿&quot;  &quot;7﻿&quot;  &quot;4﻿&quot;  &quot;7﻿&quot;  &quot;0﻿&quot;  &quot;4﻿&quot;  &quot;1﻿&quot; 
+## [61] &quot;0﻿&quot;  &quot;6﻿&quot;  &quot;9﻿&quot;  &quot;9﻿&quot;  &quot;0﻿&quot;  &quot;61&quot; &quot;7﻿&quot;</code></pre>
+<p>El penúltimo caracter es un número en todos los casos. Pero la mayoría tiene un caracter misterioso al final.
+Nuestra situación, entonces, es la siguiente: tenemos 4 valores que terminan con un dígito y 63 con una nada misteriosa. ¿Cómo solucionarlo? Eliminemos la nada misteriosa al final de cada número.
+Una solución rápida sería borrar el último caracter así:</p>
+<pre class="r"><code>no_accesibles %&gt;%
+  mutate(longitud = str_remove(longitud, &quot;.$&quot;))</code></pre>
+<p>El problema es que lo perdería en los cuatro casos que sí son numéricos. Lo que haremos, entonces, será usar <code>if_else</code> dentro de <code>mutate</code> para indicar una condición para la modificación. Nuestra condición será: <code>is.na(str_extract(longitud, "[0-9]$")</code>. Con <code>str_extract()</code> estamos identificando todas las celdas que terminan con un dígito. Las que no terminan en dígito devuelven <code>NA</code>:</p>
+<pre class="r"><code>str_extract(no_accesibles$longitud, &quot;[0-9]$&quot;)</code></pre>
+<pre><code>##  [1] NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA 
+## [20] NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA 
+## [39] NA  NA  NA  NA  NA  NA  &quot;2&quot; &quot;4&quot; &quot;8&quot; NA  NA  NA  NA  NA  NA  NA  NA  NA  NA 
+## [58] NA  NA  NA  NA  NA  NA  NA  NA  &quot;1&quot; NA</code></pre>
+<p>Al rodear esta búsqueda de <code>is.na()</code>, lo que obtenemos es <code>TRUE</code> para los <code>NA</code> y <code>FALSE</code> para los dígitos. Eso nos permite dar nuestra condición dentro de <code>if_else()</code>: si el resultado es <code>TRUE</code>, removeremos el último caracter (<code>str_remove(longitud, ".$")</code>). Si es <code>FALSE</code>, dejamos todo tal como está:</p>
+<pre class="r"><code>no_accesibles &lt;- no_accesibles %&gt;%
+  mutate(longitud = if_else(is.na(str_extract(longitud, &quot;[0-9]$&quot;)), str_remove(longitud, &quot;.$&quot;), longitud)
+    ) </code></pre>
+<p>¡Listo! Ahora sí podemos convertir nuestras columnas a valores numéricos 🤞:</p>
+<pre class="r"><code>no_accesibles &lt;- no_accesibles %&gt;%
+  mutate(latitud = as.numeric(latitud)) %&gt;%
+  mutate(longitud = as.numeric(longitud))
+
+head(no_accesibles)</code></pre>
+<pre><code>## # A tibble: 6 x 6
+##   pais   lugar        latitud longitud nombre_en_espanol  explicacion           
+##   &lt;chr&gt;  &lt;chr&gt;          &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;              &lt;chr&gt;                 
+## 1 Irak   Shatt al Ar…    30.6     47.8 Hotel Shatt al Ar… Ya no está censurada.…
+## 2 Pakis… Predator Ai…    27.8     65.2 Base Aérea Predat… Los vehículos aéreos …
+## 3 Japón  Minami Tori…    24.3    154.  Aeropuerto de Min… El territorio más ori…
+## 4 Taiwán northwester…    24.2    121.  Taichung           Antigua imagen de la …
+## 5 Taiwán Nangang, Ta…    25.0    122.  Fábrica Militar 2… Superposición oval    
+## 6 Taiwán Xinshe, Tai…    24.2    121.  Reservas militare… Dos reservas militare…</code></pre>
+<p>🎉</p>
+<p>Todo listo.</p>
+<div id="el-momento-emocionante-de-la-clase-el-mapa-world_map" class="section level3">
+<h3>El momento emocionante de la clase: el mapa 🗺</h3>
+<p>Nunca había hecho un mapa en R. Así que hice lo que siempre hago cuando no sé hacer algo: buscar en Google. Tomé un ejemplo de la documentación del paquete {leaflet} que incluía la opción de <em>popup</em> para que apareciera el nombre del lugar al hacer clic, y lo adapté a nuestras variables. Para que apareciera tanto el nombre como la explicación, uní esas dos variables en una sola antes de crear el mapa.</p>
+<p>No sé cual es su experiencia vital con R, pero a mí las cosas nunca me funcionan la primera vez que las intento. Así que cuando ejecuté el código y todo funcionó, mi reacción fue:</p>
+<p align="center">
+<iframe src="https://giphy.com/embed/l2SqaQMFasJoL8Gic" width="480" height="330" frameBorder="0" class="giphy-embed" allowFullScreen>
+</iframe>
+</p>
+<pre class="r"><code>no_accesibles &lt;- no_accesibles %&gt;% 
+  unite(&quot;zona&quot;, c(lugar, explicacion), sep = &quot;: \n&quot;, remove = FALSE, na.rm = TRUE)
+
+leaflet(no_accesibles) %&gt;%
+  addTiles() %&gt;%
+  addMarkers(lng = ~longitud, lat = ~latitud, popup = ~htmlEscape(zona))</code></pre>
+<div id="htmlwidget-1" style="width:672px;height:480px;" class="leaflet html-widget"></div>
+<script type="application/json" data-for="htmlwidget-1">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addTiles","args":["//{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",null,null,{"minZoom":0,"maxZoom":18,"tileSize":256,"subdomains":"abc","errorTileUrl":"","tms":false,"noWrap":false,"zoomOffset":0,"zoomReverse":false,"opacity":1,"zIndex":1,"detectRetina":false,"attribution":"&copy; <a href=\"http://openstreetmap.org\">OpenStreetMap<\/a> contributors, <a href=\"http://creativecommons.org/licenses/by-sa/2.0/\">CC-BY-SA<\/a>"}]},{"method":"addMarkers","args":[[30.56722,27.85,24.28917,24.206117,25.044976,24.207203,24.15111,24.18626,25.107496,25.047352,25.03986,7.907422,7.872649,41.1729361,50.96056,48.71556,62.11278,47.88417,40.465201,40.40706,37.658157,36.747447,36.677281,28.223253,39.856537,39.876001,46.713056,44.14333,49.68028,53.0379694,50.9380139,51.4756889,51.5517917,52.1238722,52.2487222,52.2748278,52.4463889,51.65765,52.0369028,53.03347,52.2931778,52.0574222,52.221648,38.7042,62.7176889,79.323,66.271278,55.145,59.163661,59.332046,59.346302,38.8976694,38.8897194,38.9212889,42.11473111,42.9347,42.16,42.4424139,41.77615,32.37167,44.95333,42.57,44.0400944,34.1148111,62.39167,41.472528,-43.1989194],[47.76833,65.16667,153.97806,120.607181,121.60346,120.800278,120.736259,120.65074,121.535756,121.591471,121.53977,125.08853,125.071878,53.7042972,6.04222,11.53389,-7.25917,17.54167,-3.733313,-3.78772,-1.012094,-2.718279,-4.5039,-16.754688,4.291461,4.3155,1.244167,4.70944,-1.88,-7.2863111,5.9794139,5.3687944,4.9348778,5.3583667,4.43965,6.8939194,5.9944444,5.7034944,5.6793944,6.4303,4.4718389,5.8771889,21.002371,-9.20677,40.4832472,95.3283694,179.2350778,37.46861,17.682741,17.855496,18.087294,-77.03655,-77.00028,-77.06694,-76.8290667,-76.5743444,-76.89167,-76.4739,-70.5433694,-103.79361,-74.885,-71.52306,-75.7600889,-118.3408389,-145.15,-81.6978861,-74.2641417],null,null,null,{"interactive":true,"draggable":false,"keyboard":true,"title":"","alt":"","zIndexOffset":0,"opacity":1,"riseOnHover":false,"riseOffset":250},["Shatt al Arab Hotel: \nYa no está censurada. Babilonia, catalogado como gobernación homónima en el mapa, era borrosa. Aunque las tierras agrícolas alrededor de la ciudad son claras, esta tenía tonalidad gris.[11]​","Predator Air Base: \nLos vehículos aéreos no tripulados Predator. Se eliminaron las imágenes de 2006. A las imágenes de 2007 se les han retirado las marcas de pista.","Minami Torishima Airport: \nEl territorio más oriental del Japón. Pista de aterrizaje sobresaturada en blanco. Marcas de pista invisibles.","northwestern Taichung (Taizhong) Taiwan: \nAntigua imagen de la base con misiles de crucero[cita requerida]","Nangang, Taipei (Taibei) Taiwan: \nSuperposición oval","Xinshe, Taiwan: \nDos reservas militares, fotografía montada","Taiping, Taiwan: \nReservas militares, fotografía montada","Shuinan, Taichung (Taizhong), Taiwan: \nAeropuerto, fotografía montada. (Obsérvese además los trazos de un camino circular al oeste, que según algunos reportes de una página web describen un supuesto experimento nuclear.","National Security Bureau Headquarters: \nPixelado","Army Logistics Command headquarters, Taiwan: \nPixelado","Republic of China Air Force facility, Taiwan: \nPixelado","Valencia City, Bukidnon, Philippines: \nLa mayor parte de las imágenes satelitales de Valencia City, especialmente el centro, no son actualizadas por Google. Al ser aumentadas, las imágenes se ven borrosas y, hasta cierto punto, no disponibles.","Musuan Peak, Maramag, Bukidnon, Philippines: \nLa mayor parte de las imágenes satelitales del Pico Musuan y sus alrededores, no son actualizadas por Google. Al ser aumentadas, las imágenes se ven borrosas y, hasta cierto punto, no disponibles.","Garabogazköl Basin: \nLa depresión Garabogazköl aparece pixelada en Forumilab, mientras que en todos los demás servicios de mapeo aparece como una laguna normal.","NATO Air Base Geilenkirchen: \nEn Google Maps se ve algo sumamente borroso en el lado occidental de la base.","Ingolstadt Manching Airport: \nYa no está borroso en Google Maps. Todo el aeropuerto está borroso en el modo de vista aérea de Bing Maps.","Faroe Islands: \nGrandes áreas del archipiélago Vágar son imágenes con resolución sumamente baja.","Possible site of switchyard of Gabcicovo Power Station: \nEl patio de transformadores de la central hidroeléctrica está oscurecido por una imagen de un campo de hierba, como se evidencia por las líneas eléctricas que van desde y hacia el área, así como una vía de servicio que termina repentinamente en su borde. También se pueden observar patrones repetitivos en la hierba.","Puerta de Hierro: \nRegimiento Estratégico de Transmisiones número 22 (RETES22)[13]​[14]​Imagen incoherente con el entorno. Completamente borrosa en Bing.","Puerta de Hierro: \nMando de Transmisiones del Ejército[14]​[15]​Censurado en la vista de pájaro en Bing.","Helipuerto de Cartagena: \nHelipuerto censurado en Google Maps y en 2007 para Google Earth.","El Ejido: \nHelipuerto censurado en la mayoría de mapas. Visible en Google Earth entre junio de 2005 y marzo de 2007.","Malaga Airport: \nLa base aérea anexa al aeropuerto de Málaga está censurada en la mayoría de mapas, hasta la propia pista está censurada en Bing Maps.","unknown: \nDesconocido. Puede verse desde el aire en el satélite, pero a la hora de abrir el Google Street View se ve borroso desde lejos y faltan las imágenes del tramo de carretera más cercano.","Cuartel de Es Castell: \nDifuminada totalmente en Google Maps y en Bing en menor medida.","Fortaleza de La Mola: \nToda la superficie de la península está censurada en ambas plataformas, aunque se organizan visitas a la fortaleza y hay imágenes en Google Street View.","HWU transmitter: \nBaja resolución.","Marcoule: \nEl complejo nuclear de Marcoule del Commissariat à l'énergie atomique et aux énergies alternatives es mostrado con baja resolución.","AREVA La Hague nuclear fuel reprocessing facility: \nEl centro de reprocesado de La Hague es mostrado con baja resolución.","Portlaoise Prison: \nUna vieja imagen satelital de 2005 está superpuesta sobre las nuevas imágenes para toda el área de la prisión. La prisión alberga miembros condenados del Ejército Republicano Irlandés Provisional (IRA) y otras organizaciones paramilitares ilegales. Las características de seguridad incluyen un destacamento del ejército de las Fuerzas de Defensa Irlandesas armado con fusiles de asalto y ametralladoras antiaéreas. Sobre todo el complejo opera una zona de exclusión aérea.","unknown: \nImágenes borradas en Google maps y pixeladas en Bing Maps. Marcado como AFCENT en mapas.","Generaal Majoor de Ruyter van Steveninck Kazerne: \n","Gilze-Rijen Air Base: \nPixelado","Personeelsvereniging Tankwerkplaats: \nBuen ejemplo de censura. Es visible en Bing.","ESA: \nAntigua ubicación de las oficinas de la \"Defensie Pijpleiding Organisatie\", no tenía que ser pixelado.","Twente Air Force Base: \n","Prinses Margriet Army Base: \n","Volkel Air Force Base: \n","Command and Control Support: \n","Munitiecomplex Veenhuizen: \nDepósito de municiones.","Radio Nora: \n","Deelen: \n","AMW: \nLa cuadra contiene las oficinas de la Agencia de la Propiedad Militar y la Oficina de Supervisión Técnica Militar, por lo que está borrosa. El área es visible en Bing Maps.","Ministério da Defesa: \nSede del Ministerio de Defensa en Lisboa. Se muestra una imagen borrosa muestra, pero las capas de datos están integradas cuando se mira en fechas anteriores.","El aeropuerto está obviamente borroso en Google Maps, pero no en Bing.","Todas las islas grandes han sido obviamente borradas.","Bing Maps muestra un área casi visible.","Chekhov: \nChéjov (en ruso: Чехов) es una pueblo y el centro administrativo del Distrito Chekhovsky del Oblast de Moscú. Se desconoce el motivo por el cual esta área está borrosa. El área se puede visitar en Google Maps con el modo street view.","Hall High-security prison: \nPrisión de alta seguridad Hall. Enlace a Bing[16]​ Borroso en Bing. Algo visible en Google.","Försvarets Radioanstalt - Swedish National Defence Radio Establishment: \nInstalación parcialmente rodeada por bosques, que está difuminada en Bing y Yahoo Maps. Fue reemplazada con una superposición de bosques mal editada en Eniro.se y Hitta.se. Es visible en Google Maps.","Högkvarteret (HKV) - Swedish Armed Forces Headquarters: \nSede de las Fuerzas Armadas de Suecia. Un edificio cuadrado, de ladrillo rojo.\nCensurado en Apple's Maps y Bing - Enlace a Bing.[17]​\nEs visible en Google Maps, Google Earth, Hitta.se y Eniro.se","White House and environs: \nEdificios borrosos o censurados en varias fechas en Google Earth. En otros años, el área carece de cualquier tipo de censura.","U.S. Capitol and environs: \nEdificios borrosos o censurados en varias fechas en Google Earth. En otros años, el área carece de cualquier tipo de censura.","Naval Observatory/Residence of Vice President Dick Cheney: \nEdificios borrosos en varias fechas en Google Earth. En otros años, el área carece de cualquier ofuscación.","Elmira Correctional Facility: \nCensurado en Google Earth el 9 de abril de 2006.","Auburn Correctional Facility: \nSe muestra como censurado, aunque no en todos los años.","Elmira-Corning Regional Airport: \nCensurado en Google Earth el 29 de abril de 2006.","Cornell University, Ithaca, NY: \nInstalación borrosa en Google Maps, pero no en Bing Maps.","Sagamore Bridge: \nPixelado en Bing Maps, pero no en Google Maps.","WIPP: \nUn sitio a una milla al sur de la Planta Piloto para el Aislamiento de Residuos (WIPP) está borroso en Bing Maps.","Alcoa: \nInstalación borrosa en Bing Maps, pero no en Google Maps.","Sandy Pond Converter Station: \nInstalación borrosa en Bing Maps, pero no en Google Maps.","Fort Drum: \nLos terrenos y todos los edificios son borrosos en Google Maps, pero no en Bing Maps.","Hollywood Bowl: \nUn objeto está oscurecido solo en visión en ángulo de 45°. Las imágenes más antiguas de Bing y Yahoo, así como la vista estándar de Google Maps, no están ocultas. No hay nada de interés en el lugar.","HAARP: \nLa gran superficie de tierra sobre la instalación del High Frequency Active Auroral Research Program (HAARP) ha sido dejada con una resolución más baja que sus alrededores. Tanto en Google Maps como Bing Maps.","La visión desde la calle está oscurecida en Google. Fue el hogar de Ariel Castro, hasta su demolición el 7 de agosto de 2013.","Tantauco: \nUna pequeña área se muestra con imágenes de baja resolución."],null,null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]}],"limits":{"lat":[-43.1989194,79.323],"lng":[-145.15,179.2350778]}},"evals":[],"jsHooks":[]}</script>
+<p>La opción por defecto de Leaflet es trabajar con los mapas de OpenStreetMap. Lo realmente interesante sería utilizar Google Maps. Pero eso lo dejaremos para un futuro post :)</p>
+</div>
+<div id="enigma-resuelto-los-caracteres-misteriosos" class="section level3">
+<h3>Enigma resuelto: los caracteres misteriosos</h3>
+<p>Cuando estaba escribiendo este post intenté nuevamente extraer latitud y longitud usando una expresión regular. Y nuevamente fracasé. Pero al menos descubrí qué era lo que pasaba. En algún momento copié y pegué esos valores fuera de un <em>chunk</em> de código y lo que vi fue esto:</p>
+<p align="center">
+<img src="/posts/scraping-imagenes-no-accesibles_files/caracteres-invisibles.png" />
+</p>
+<p>¡Eso son los caracteres misteriosos!</p>
+</div>
+<div id="enigma-sin-resolver-tantauco-face_with_raised_eyebrow" class="section level3">
+<h3>Enigma sin resolver: Tantauco 🤨</h3>
+<p>En Sudamérica, el único lugar que aparece en esta lista es Tantauco, un parque nacional privado administrado por la Fundación Futuro, cuyo <a href="http://www.fundacionfuturo.cl/nosotros/equipo/">directorio</a> está conformado por la familia del actual presidente, Sebastián Piñera. ¿Por qué hay una zona cuya imagen satelital no es accesible?¿Qué hay ahí que no podemos ver?</p>
+<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5945.757525944808!2d-74.26813312739111!3d-43.1990441378468!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDExJzU2LjEiUyA3NMKwMTUnNTAuOSJX!5e1!3m2!1ses!2scl!4v1593380486584!5m2!1ses!2scl" width="600" height="450" frameborder="0" style="border:0;" allowfullscreen aria-hidden="false" tabindex="0">
+</iframe>
+</div>
+</div>
+]]></content>
+        </item>
         
         <item>
             <title>Lobby en el Senado. Parte 1: extracción de los registros de audiencias</title>

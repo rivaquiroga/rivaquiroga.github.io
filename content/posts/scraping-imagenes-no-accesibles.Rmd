@@ -1,0 +1,374 @@
+---
+title: 'Imágenes satelitales no accesibles al público: un tutorial sobre web scraping
+  + un mapa'
+author: Riva Quiroga
+date: '2020-06-30'
+slug: imagenes-satelitales-no-accesibles
+categories: []
+tags:
+  - web scraping
+  - datos espaciales
+toc: 
+images: ~
+---
+
+```{r, echo = FALSE, message = FALSE}
+library(rvest) 
+library(dplyr)
+library(tidyr)
+library(stringr)
+library(janitor)
+library(leaflet)
+library(htmltools)
+```
+
+El año pasado dicté un curso de introducción al análisis de datos con R para estudiantes de Periodismo. Dos estudiantes del curso, V. y F., me preguntaron un día si era posible extraer los datos que estaban en esta [entrada de Wikipedia sobre imágenes satelitales que no son accesibles al público](https://es.wikipedia.org/wiki/Anexo:Im%C3%A1genes_satelitales_no_accesibles_al_p%C3%BAblico). En ella hay una lista de países con zonas que aparecen borrosas o pixeladas en Google Maps. Para cada país se incluye una tabla con datos sobre esos lugares, como el nombre, la explicación y las coordenadas:
+
+<p align="center">
+![](/posts/scraping-imagenes-no-accesibles_files/wikipedia.png)
+</p>
+
+Cuando vi la página me pareció que se podría resolver de forma parecida a uno de los ejemplos de _web scraping_ que habíamos visto en clases, así que decidí dedicar parte de la sesión a abordar este problema. Me pareció interesante mostrar en vivo y en directo cómo enfrentaría el desafío y las dificultades que van apareciendo. Y sobre todo, mostrar que fallar, estar mirando la documentación de las funciones y buscar en Google son parte central del proceso.
+
+En este post reconstruiré el paso a paso para extraer las tablas que aparecen en esa entrada de Wikipedia y visualizar los datos que ahí aparecen. Hay muchas páginas (de Wikipedia y otras) en que la información que queremos aparece repartida en más de una tabla. Así que el procedimiento que seguiremos acá podría a adaptarse a otros casos similares. 
+
+Algunas de las cosas que mostraremos:
+
+* cómo extraer información de más de una etiqueta html
+* cómo unir tablas en un solo _dataframe_
+* cómo lidiar con caracteres invisibles :exploding_head:
+* cómo usar expresiones regulares para limpiar datos
+* cómo hacer un mapa con el paquete {leaflet}
+
+### ¿Podemos "escrapear" Wikipedia? :thinking_face:
+
+Hay ciertas preguntas que tenemos que hacernos antes de "escrapear" un sitio web. Obviamente, hay preguntas técnicas: ¿es viable extraer la información que está ahí? ¿Qué paquetes necesito para hacerlo? Pero también hay una pregunta ética: ¿puedo hacerlo? Para responder esta última pregunta tenemos que hacer dos cosas:
+
+1. Mirar los términos de uso del sitio web. En algunos casos se explicita que no está autorizada la utilización de herramientas de extracción de datos. Aquí, como ejemplo, está lo que dicen las condiciones de uso de Amazon, que prohiben ese tipo de técnicas:
+
+<p align="center">
+![](/posts/scraping-imagenes-no-accesibles_files/terminos-uso-amazon.png)
+</p>
+
+2. Si vemos que los términos de uso nos dicen que es posible extraer datos (o si en los términos de uso no dice explícitamente que no podemos hacerlo), tenemos que revisar luego el archivo `robots.txt`. Encontraremos ahí información importante sobre cómo podemos interactuar con el sitio web. El paquete [{robotstxt}](https://docs.ropensci.org/robotstxt/) incluye algunas funciones que permiten revisar este archivo. En el caso de Wikipedia, nos pide que nos portemos bien y no vayamos muy rápido (por ejemplo, si estuviésemos extrayendo datos de varias páginas a la vez). 
+
+```{r}
+robotstxt::robotstxt("es.wikipedia.org")$comments %>% head()
+```
+En este caso solo queremos información de una página, así que no es necesario tomar precauciones sobre la velocidad de las peticiones. Pero si quisiéramos extraer información de varias páginas, tendríamos que tomar alguna precaución al respecto. 
+
+### Antes de empezar: ¿cómo espero que se vean los datos al final del proceso? :pencil2:
+
+Algo que siempre me ha resultado útil al procesar datos es imaginarme cómo esperaría que se viera el resultado final. En este caso, cómo imagino el _data frame_ resultante luego de escrapear la página y limpiar y ordenar los datos. Lo que queremos es tener una fila por cada lugar no accesible y que el país sea una variable. Así que ese día en la clase dibujé algo así en la pizarra:
+
+<p align="center">
+![](/posts/scraping-imagenes-no-accesibles_files/idea.JPG)
+</p>
+
+Tener esta imagen inicial me guía al decidir cómo extraer y transformar los datos. Por ejemplo, me permite darme cuenta que necesito escrapear tanto las tablas como los nombres de países, y que luego tengo que buscar una forma de unir todo en un solo _data frame_.
+
+### Identificar las etiquetas html con Selector Gadget :mag:
+
+Lo primero, entonces, es saber qué exactamente es lo tengo que escrapear de esa página de Wikipedia. [Selector Gadget](https://selectorgadget.com/) es una extensión de Google Chrome que permite identificar las etiquetas html en un sitio web solo haciendo clic sobre el elemento que nos interesa. 
+Al revisar, podemos ver que los nombres de los países están en `h4`:
+
+<p align="center">
+![](/posts/scraping-imagenes-no-accesibles_files/div-h4.png){width=80%}
+</p>
+
+Las tablas, como cabría esperar, están en `table`.
+
+<p align="center">
+![](/posts/scraping-imagenes-no-accesibles_files/div-table.png){width=80%}
+</p>
+
+Ahora sí, vamos a R.
+
+
+### Los paquetes que utilizaremos :package:
+```{r, eval = FALSE}
+install.packages("tidyverse") 
+install.packages("janitor") 
+install.packages("leaflet")
+```
+
+```{r, message = FALSE}
+library(rvest) 
+library(dplyr)
+library(tidyr)
+library(stringr)
+library(janitor)
+library(leaflet)
+```
+
+### Importar los datos :inbox_tray:
+
+El primer paso es leer el código html de la página que nos interesa. Para ello, utilizaremos funciones del paquete [{rvest}](https://rvest.tidyverse.org/).
+
+```{r}
+wikipedia_html <- read_html("https://es.wikipedia.org/wiki/Anexo:Im%C3%A1genes_satelitales_no_accesibles_al_p%C3%BAblico")
+```
+
+Tal como comentamos anteriormente, necesitamos extraer los datos que están en dos etiquetas: 
+
+* `h4`  
+* `table`
+
+#### Extraer los nombres de los países
+
+Con la función `html_nodes()` indicamos que queremos todo lo que está en `h4` y con `html_text()` especificamos que nos interesa solo el texto:
+
+```{r}
+wikipedia_html %>%
+  html_nodes("h4") %>%
+  html_text()
+```
+Funciona, pero sería mejor si elimináramos `[editar]`. Para ello, agregaremos una función más a nuestro bloque de código anterior: `str_remove()`. Esta función nos permite remover elementos de una cadena de caracteres. En este caso, tenemos que "escapar" los corchetes `[` `]` usando barras invertidas para que los interprete de forma literal, de lo contrario, creerá que estamos utilizando los corchetes para agrupar caracteres dentro de la expresión regular. Guardaremos esta cadena de caracteres en un objeto al que llamaremos `paises`.
+
+```{r}
+paises <- wikipedia_html %>%
+  html_nodes("h4") %>%
+  html_text() %>%
+  str_remove("\\[editar\\]")
+
+paises
+```
+Antes de seguir, tenemos que editar este objeto. Tenemos 21 nombres de países, pero hay solo 19 tablas. Corea del Norte y Corea del Sur aparecen mencionadas en la página, pero no se incluye una tabla con datos. Si no las eliminamos ahora, cuando tratemos de asociar cada nombre de país con su tabla nos aparecerá este error:
+
+```
+Error: Tibble columns must have compatible sizes. * Size 21: Existing data. * Size 19: Column at position 2. ℹ Only values of size one are recycled.
+```
+
+Exactamente eso pasó mientras hacía clases :grimacing:. Así que tuve que volver atrás, editar el objeto con los nombres de los países y re-ejecutar el código. Ahora que ya sé que eso ocurre, mejor resolvámoslo altiro. 
+Como son pocos elementos, los podemos eliminar indicando su posición:
+
+```{r}
+paises <- paises[-c(3:4)] 
+```
+
+#### Extraer las tablas
+
+Para extraer las tablas haremos una operación similar, solo que cambiando la etiqueta y usando `html_table()` para indicar que queremos conservar las tablas con ese formato. Guardamos todo en un objeto al que llamaremos `tablas`:
+
+```{r}
+tablas <- wikipedia_html %>%
+  html_nodes("table") %>%
+  html_table()
+```
+
+`tablas` es un objeto tipo lista que contiene 19 elementos: las 19 tablas que estaban en la página. 
+```{r}
+class(tablas)
+length(tablas)
+```
+
+Si miramos nuestro objeto con `View(tablas)`, podemos hacernos una mejor idea de lo que hay en su interior.
+
+<p align="center">
+![](/posts/scraping-imagenes-no-accesibles_files/view_tablas.png)
+</p>
+
+### Juntemos todo en un tibble
+
+Ahora que tenemos todos los datos que necesitamos, los juntaremos en un _data frame_, específicamente, en un variante de _data frame_ llamada _tibble_. ¿Por qué un tibble? Porque en una columna tendremos una fila por cada nombre de país y en la otra columna tendremos una tabla por fila. Es decir, crearemos una tabla que en su interior tiene otras tablas. La ventaja de crear un _tibble_ es que se imprime de una manera que hace más fácil mirar los datos en la consola. Para ello, usaremos la función `tibble()` e indicaremos como argumentos los nombres que queremos que tengan las columnas y en qué objetos se encuentran esos datos actualmente.
+
+```{r}
+no_accesibles <- tibble(pais = paises, lugares = tablas)
+
+head(no_accesibles)
+```
+
+Pero ¿qué es esto? `no_accesibles` es un _data frame_ que tiene otros _data frames_ en su interior. El formato tibble imprime la columna `lugares` de esa manera compacta para que sea más fácil trabajar con este objeto. En la clase hice un dibujo así en la pizarra para explicar qué es lo que teníamos en este momento:
+
+<p align="center">
+![](/posts/scraping-imagenes-no-accesibles_files/anidado.JPG)
+</p>
+
+### La magia de `unnest()`
+
+Si bien tenemos todos los datos en una sola tabla, los tenemos en dos niveles de profundidad, por decirlo de algún modo. En el dibujo que hicimos al inicio de cómo imaginábamos los datos, teníamos una fila por lugar no accesible, no una fila por país. Para subir de nivel (o "desanidar") los _data frames_ que tenemos en la columna `lugares`, usaremos la función `unnest()` (literalmente, _desanidar_) del paquete {tidyr}. Primero le indicamos el nombre de nuestro objeto y luego la columna a desanidar:
+
+```{r}
+no_accesibles <- unnest(no_accesibles, lugares)
+
+head(no_accesibles)
+```
+
+¡Listo! Ya tenemos todos los datos en una sola tabla. Ahora, necesitamos un poco de orden.
+
+### Limpieza de datos
+
+Algo que siempre hago cuando tengo que limpiar datos es partir con el nombre de las varibles. Si miramos cómo están actualmente, veremos que algunas tienen mayúscula inicial y que una de las variables tiene una barra, lo que nos obligaría a rodearla de tildes graves al incluirla en nuestro código (así: `` `Área/lugar` ``). 
+
+
+```{r}
+names(no_accesibles)
+```
+
+Para resolver esto, podemos usar la función `clean_names()` del paquete {janitor}. Por defecto deja todos los nombres en _snake case_ (o sea, minúsculas separadas por guion bajo), pero si uno prefiere otra formato (como _camelCase_), se indicar en los argumentos.
+
+
+```{r}
+no_accesibles <- clean_names(no_accesibles)
+
+names(no_accesibles)
+```
+
+## Separar columnas :scissors:
+
+Actualmente, la columa `coordenadas` tiene tres tipos de información distinta: las coordenadas en formato grados-minutos-segundos, la latitud-longitud y el nombre del lugar en inglés (o en su lengua original, en algunos casos). 
+
+```{r echo = FALSE}
+select(no_accesibles, coordenadas)
+```
+Necesitamos separarlas y para eso utilizaremos funciones del paquete [{tidyr}](https://tidyr.tidyverse.org/). Como no hay un solo patrón de caracteres dividiendo todas las variables que están dentro de `coordenadas`, no podemos hacerlo con una sola llamada a `separate()`. A primera vista, la mejor opción parecía ser utilizar `extract()` para extraer los datos de latitud, longitud y nombre del lugar; sin embargo, cuando traté de hacerlo durante la clase no funcionó cómo esperaba. Por alguna extraña razón (que después descubriría) ninguna expresión regular lograba coincidir con la latitud y la longitud. Solo funcionó con el nombre del lugar: 
+
+```{r}
+no_accesibles <- extract(no_accesibles,
+                         coordenadas, 
+                         into = "lugar", 
+                         regex = "\\((.+)\\)",
+                         remove = FALSE)
+
+select(no_accesibles, lugar)
+```
+En los casos en que no se indicaba ningún nombre entre paréntesis, nos quedó un `NA`, que era lo esperado. 
+
+Ahora necesitamos los datos sobre latitud y longitud. Para ello, haremos dos llamadas a `separate()`. A esta función tenemos que darle como argumentos qué columna queremos separar y cuál es el patrón que las está separando. En la primera llamada a la función separaremos las coordenadas en grados-minutos-segundos del resto, y en la segunda separaremos la latitud de la longitud. 
+
+```{r}
+no_accesibles <- separate(no_accesibles,
+                          coordenadas,
+                          c("coordenadas_gms", "latitud_longitud"), " / ") %>%
+  separate(latitud_longitud, 
+           c("latitud", "longitud"), 
+           ",* ") 
+
+head(no_accesibles)
+  
+```
+Ahora sí tenemos las variables necesarias. Latitud y longitud están como caracter, así que tenemos que transformarlas a numéricas. Pero antes, quedémonos solo con las variables que nos interesan y descartemos el resto.
+
+
+```{r}
+no_accesibles <- select(no_accesibles,
+                        pais, lugar, latitud, longitud,  nombre_en_espanol = area_lugar, explicacion)
+```
+
+En principio, transformar la `latitud` y `longitud` en variables de tipo numérico debería haber sido algo sencillo. Pero ocurrió lo siguiente:
+
+
+```{r}
+
+no_accesibles %>%
+  mutate(latitud = as.numeric(latitud)) %>%
+  mutate(longitud = as.numeric(longitud))
+```
+
+¿Por qué `NA`s en longitud? R nos advierte que se introdujeron `NA`s por coerción, pero en esa columna pareciera solo haber números:
+
+```{r}
+no_accesibles$longitud
+```
+Pero cuando tratamos de hacer la coerción... ¡`NA`s!
+```{r}
+as.numeric(no_accesibles$longitud)
+
+```
+Esto es muy extraño, porque en algunos casos sí pudo convertirlos. Durante un momento pensé que esto no iba a resultar y que el ejercicio quedaba hasta aquí. :broken_heart: ¿La mejor opción en momentos como este? Recreo.
+
+<p align="center">
+<iframe src="https://giphy.com/embed/JRsCPanIljSb38QLOC" width="480" height="360" frameBorder="0" class="giphy-embed" allowFullScreen></iframe></p>
+</p>
+
+Claramente hay por ahí algún caracter no numérico que está haciendo que sea imposible convertir los datos. Y que hizo imposible también usar `extract()` cuando lo intenté con esas columnas. Primero revisé si no había algo extraño al inicio. El resultado es esperado: tengo dígitos o el signo menos.
+
+```{r}
+str_extract(no_accesibles$longitud, "^(.)")
+```
+Miremos el final:
+```{r}
+str_extract(no_accesibles$longitud, ".$")
+```
+¡¿Y eso?! :exploding_head: Hay una nada misteriosa al final de todas las longitudes excepto de las que sí se pudieron convertir. ¿Será solo el último? Probemos con los dos:
+
+```{r}
+str_extract(no_accesibles$longitud, "..$")
+```
+El penúltimo caracter es un número en todos los casos. Pero la mayoría tiene un caracter misterioso al final. 
+Nuestra situación, entonces, es la siguiente: tenemos 4 valores que terminan con un dígito y 63 con una nada misteriosa. ¿Cómo solucionarlo? Eliminemos la nada misteriosa al final de cada número. 
+Una solución rápida sería borrar el último caracter así:
+
+```{r, eval = FALSE}
+no_accesibles %>%
+  mutate(longitud = str_remove(longitud, ".$"))
+```
+
+El problema es que lo perdería en los cuatro casos que sí son numéricos. Lo que haremos, entonces, será usar `if_else` dentro de `mutate` para indicar una condición para la modificación. Nuestra condición será: `is.na(str_extract(longitud, "[0-9]$")`. Con `str_extract()` estamos identificando todas las celdas que terminan con un dígito. Las que no terminan en dígito devuelven `NA`:  
+
+```{r}
+str_extract(no_accesibles$longitud, "[0-9]$")
+```
+
+Al rodear esta búsqueda de `is.na()`, lo que obtenemos es `TRUE` para los `NA` y `FALSE` para los dígitos. Eso nos permite dar nuestra condición dentro de `if_else()`: si el resultado es `TRUE`, removeremos el último caracter (`str_remove(longitud, ".$")`). Si es `FALSE`, dejamos todo tal como está: 
+
+```{r}
+no_accesibles <- no_accesibles %>%
+  mutate(longitud = if_else(is.na(str_extract(longitud, "[0-9]$")), str_remove(longitud, ".$"), longitud)
+    ) 
+  
+```
+
+¡Listo! Ahora sí podemos convertir nuestras columnas a valores numéricos :crossed_fingers::
+
+```{r}
+no_accesibles <- no_accesibles %>%
+  mutate(latitud = as.numeric(latitud)) %>%
+  mutate(longitud = as.numeric(longitud))
+
+head(no_accesibles)
+```
+
+:tada:
+
+Todo listo. 
+
+### El momento emocionante de la clase: el mapa :world_map:
+
+Nunca había hecho un mapa en R. Así que hice lo que siempre hago cuando no sé hacer algo: buscar en Google. Tomé un ejemplo de la documentación del paquete {leaflet} que incluía la opción de _popup_ para que apareciera el nombre del lugar al hacer clic, y lo adapté a nuestras variables. Para que apareciera tanto el nombre como la explicación, uní esas dos variables en una sola antes de crear el mapa.
+
+No sé cual es su experiencia vital con R, pero a mí las cosas nunca me funcionan la primera vez que las intento. Así que cuando ejecuté el código y todo funcionó, mi reacción fue:
+
+<p align="center">
+<iframe src="https://giphy.com/embed/l2SqaQMFasJoL8Gic" width="480" height="330" frameBorder="0" class="giphy-embed" allowFullScreen></iframe>
+</p>
+
+
+```{r}
+no_accesibles <- no_accesibles %>% 
+  unite("zona", c(lugar, explicacion), sep = ": \n", remove = FALSE, na.rm = TRUE)
+
+leaflet(no_accesibles) %>%
+  addTiles() %>%
+  addMarkers(lng = ~longitud, lat = ~latitud, popup = ~htmlEscape(zona))
+```
+
+La opción por defecto de Leaflet es trabajar con los mapas de OpenStreetMap. Lo realmente interesante sería utilizar Google Maps. Pero eso lo dejaremos para un futuro post :)
+
+
+### Enigma resuelto: los caracteres misteriosos
+
+Cuando estaba escribiendo este post intenté nuevamente extraer latitud y longitud usando una expresión regular. Y nuevamente fracasé. Pero al menos descubrí qué era lo que pasaba. En algún momento copié y pegué esos valores fuera de un _chunk_ de código y lo que vi fue esto:
+
+<p align="center">
+![](/posts/scraping-imagenes-no-accesibles_files/caracteres-invisibles.png)
+</p>
+¡Eso son los caracteres misteriosos!
+
+
+### Enigma sin resolver: Tantauco :face_with_raised_eyebrow:
+
+En Sudamérica, el único lugar que aparece en esta lista es Tantauco, un parque nacional privado administrado por la Fundación Futuro, cuyo [directorio](http://www.fundacionfuturo.cl/nosotros/equipo/) está conformado por la familia del actual presidente, Sebastián Piñera. ¿Por qué hay una zona cuya imagen satelital no es accesible?¿Qué hay ahí que no podemos ver?
+
+<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5945.757525944808!2d-74.26813312739111!3d-43.1990441378468!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDExJzU2LjEiUyA3NMKwMTUnNTAuOSJX!5e1!3m2!1ses!2scl!4v1593380486584!5m2!1ses!2scl" width="600" height="450" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+
