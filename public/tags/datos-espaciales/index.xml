@@ -13,10 +13,10 @@
     
     <item>
       <title>Imágenes satelitales no accesibles al público: un tutorial sobre web scraping &#43; un mapa</title>
-      <link>/post/2020/06/imagenes-satelitales-no-accesibles/</link>
+      <link>/posts/2020/06/imagenes-satelitales-no-accesibles/</link>
       <pubDate>Tue, 30 Jun 2020 00:00:00 +0000</pubDate>
       
-      <guid>/post/2020/06/imagenes-satelitales-no-accesibles/</guid>
+      <guid>/posts/2020/06/imagenes-satelitales-no-accesibles/</guid>
       <description>El año pasado dicté un curso de introducción al análisis de datos con R para estudiantes de Periodismo. Dos estudiantes del curso, V. y F., me preguntaron un día si era posible extraer los datos que estaban en esta entrada de Wikipedia sobre imágenes satelitales que no son accesibles al público. En ella hay una lista de países con zonas que aparecen borrosas o pixeladas en Google Maps.</description>
     </item>
     

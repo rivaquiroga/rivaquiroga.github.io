@@ -13,10 +13,10 @@
     
     <item>
       <title>Lobby en el Senado. Parte 1: extracción de los registros de audiencias</title>
-      <link>/post/2020/05/scraping-audiencias-senado-parte-1/</link>
+      <link>/posts/2020/05/scraping-audiencias-senado-parte-1/</link>
       <pubDate>Sun, 03 May 2020 00:00:00 +0000</pubDate>
       
-      <guid>/post/2020/05/scraping-audiencias-senado-parte-1/</guid>
+      <guid>/posts/2020/05/scraping-audiencias-senado-parte-1/</guid>
       <description>En este tutorial vamos a utilizar la tećnica conocida como web scraping para extraer información de la página de lobby del Senado de Chile. Específicamente, veremos cómo extraer con R la tabla en que aparece el registro de las reuniones que sostiene cada senador/a y cómo transformarla para que quede en un formato analizable.
 Actualmente, cuando accedemos a la página de audiencias nos encontramos con una sola tabla que contiene todos los registros de reuniones desde 2014 a la fecha.</description>
     </item>

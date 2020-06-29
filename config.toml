@@ -37,7 +37,7 @@ disable404     = false
 disableHugoGeneratorInject = false
 
 [permalinks]
-  posts = "/post/:year/:month/:slug/"
+  posts = "/posts/:year/:month/:slug/"
 
 [author]
   name = "Riva Quiroga"
