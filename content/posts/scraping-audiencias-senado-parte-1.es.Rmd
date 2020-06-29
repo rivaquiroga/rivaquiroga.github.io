@@ -4,7 +4,8 @@ author: Riva Quiroga
 date: '2020-05-03'
 slug: scraping-audiencias-senado-parte-1
 categories: [R]
-tags: []
+tags:
+  - web scraping
 comments: yes
 images: ~
 ---
