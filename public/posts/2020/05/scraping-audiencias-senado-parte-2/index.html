@@ -11,7 +11,7 @@
 En esta segunda parte, revisaremos algunas estrategias para hacer búsquedas en el contenido de las reuniones." />
 <meta name="keywords" content="" />
 <meta name="robots" content="noodp" />
-<link rel="canonical" href="https://rivaquiroga.cl/posts/2020/05/scraping-audiencias-senado-parte-2/" />
+<link rel="canonical" href="/posts/2020/05/scraping-audiencias-senado-parte-2/" />
 
 
 <title>
@@ -27,28 +27,28 @@ En esta segunda parte, revisaremos algunas estrategias para hacer búsquedas en 
 
 
 
-<link rel="stylesheet" href="https://rivaquiroga.cl/main.min.9332f157fb6d9aad6647a409da5f8b25d7796d7190afb0450b0dce4021e4694d.css">
+<link rel="stylesheet" href="/main.min.9332f157fb6d9aad6647a409da5f8b25d7796d7190afb0450b0dce4021e4694d.css">
 
 
 
-<link rel="apple-touch-icon" sizes="180x180" href="https://rivaquiroga.cl/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="https://rivaquiroga.cl/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="https://rivaquiroga.cl/favicon-16x16.png">
-<link rel="manifest" href="https://rivaquiroga.cl/site.webmanifest">
-<link rel="mask-icon" href="https://rivaquiroga.cl/safari-pinned-tab.svg" color="#252627">
-<link rel="shortcut icon" href="https://rivaquiroga.cl/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#252627">
+<link rel="shortcut icon" href="/favicon.ico">
 <meta name="theme-color" content="#252627"><meta itemprop="name" content="Lobby en el Senado. Parte 2: exploración de los registros de audiencias">
 <meta itemprop="description" content="En la primera parte de este tutorial, vimos cómo utilizar la tećnica conocida como web scraping para extraer información de la página de lobby del Senado de Chile. Usando R, importamos la tabla con el registro de las reuniones que sostiene cada senador/a y la transformamos para que quedara lista para el análisis.
 En esta segunda parte, revisaremos algunas estrategias para hacer búsquedas en el contenido de las reuniones.">
 <meta itemprop="datePublished" content="2020-05-03T00:00:00&#43;00:00" />
 <meta itemprop="dateModified" content="2020-05-03T00:00:00&#43;00:00" />
 <meta itemprop="wordCount" content="5640">
-<meta itemprop="image" content="https://rivaquiroga.cl/"/>
+<meta itemprop="image" content="/"/>
 
 
 
 <meta itemprop="keywords" content="web scraping," /><meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://rivaquiroga.cl/"/>
+<meta name="twitter:image" content="/"/>
 
 <meta name="twitter:title" content="Lobby en el Senado. Parte 2: exploración de los registros de audiencias"/>
 <meta name="twitter:description" content="En la primera parte de este tutorial, vimos cómo utilizar la tećnica conocida como web scraping para extraer información de la página de lobby del Senado de Chile. Usando R, importamos la tabla con el registro de las reuniones que sostiene cada senador/a y la transformamos para que quedara lista para el análisis.
@@ -71,7 +71,7 @@ En esta segunda parte, revisaremos algunas estrategias para hacer búsquedas en 
         <div class="container">
             <header class="header">
     <span class="header__inner">
-        <a href="https://rivaquiroga.cl/" style="text-decoration: none;">
+        <a href="/" style="text-decoration: none;">
     <div class="logo">
         
             <span class="logo__mark">></span>
@@ -85,7 +85,7 @@ En esta segunda parte, revisaremos algunas estrategias para hacer búsquedas en 
         <span class="header__right">
             
                 <nav class="menu">
-    <ul class="menu__inner"><li><a href="https://rivaquiroga.cl/posts/">blog</a></li><li><a href="https://rivaquiroga.cl/proyectos/">proyectos/projects</a></li><li><a href="https://rivaquiroga.cl/clases/">docencia/teaching</a></li><li><a href="https://rivaquiroga.cl/charlas/">charlas/talks</a></li><li><a href="https://rivaquiroga.cl/acerca/">acerca de/about</a></li>
+    <ul class="menu__inner"><li><a href="/posts/">blog</a></li><li><a href="/proyectos/">proyectos/projects</a></li><li><a href="/clases/">docencia/teaching</a></li><li><a href="/charlas/">charlas/talks</a></li><li><a href="/acerca/">acerca de/about</a></li>
     </ul>
 </nav>
 
@@ -121,16 +121,16 @@ En esta segunda parte, revisaremos algunas estrategias para hacer búsquedas en 
         </div>
 
         <article>
-            <h1 class="post-title"><a href="https://rivaquiroga.cl/posts/2020/05/scraping-audiencias-senado-parte-2/">Lobby en el Senado. Parte 2: exploración de los registros de audiencias</a></h1>
+            <h1 class="post-title"><a href="/posts/2020/05/scraping-audiencias-senado-parte-2/">Lobby en el Senado. Parte 2: exploración de los registros de audiencias</a></h1>
 
             
 
             <div class="post-content">
                 
-<script src="https://rivaquiroga.cl/rmarkdown-libs/kePrint/kePrint.js"></script>
+<script src="/rmarkdown-libs/kePrint/kePrint.js"></script>
 
 
-<p>En <a href="https://rivaquiroga.cl/post/2020/05/scraping-audiencias-senado-parte-1/">la primera parte de este tutorial</a>, vimos cómo utilizar la tećnica conocida como <em>web scraping</em> para extraer información de la página de lobby del Senado de Chile. Usando R, importamos la tabla con el registro de las reuniones que sostiene cada senador/a y la transformamos para que quedara lista para el análisis.</p>
+<p>En <a href="/post/2020/05/scraping-audiencias-senado-parte-1/">la primera parte de este tutorial</a>, vimos cómo utilizar la tećnica conocida como <em>web scraping</em> para extraer información de la página de lobby del Senado de Chile. Usando R, importamos la tabla con el registro de las reuniones que sostiene cada senador/a y la transformamos para que quedara lista para el análisis.</p>
 <p>En esta segunda parte, revisaremos algunas estrategias para hacer búsquedas en el contenido de las reuniones. También, averiguaremos quiénes solicitan más audiencias, los intereses de quiénes representan y con qué senadores/as se han reunido.</p>
 <p>El objetivo principal será mostrar cómo hacer búsquedas en nuestros datos usando expresiones regulares y funciones del paquete {stringr}. También veremos cómo separar observaciones que están en una misma fila usando el paquete {tidyr}.</p>
 <div id="los-paquetes-que-utilizaremos-package" class="section level3">
@@ -2126,7 +2126,7 @@ Extend Comunicaciones
 <h2>Conclusiones</h2>
 <p>En este tutorial en dos partes mostramos el paso a paso para <em>escrapear</em> una tabla de un sitio web y limpiar los datos para que sean analizables. Nos enfocamos en la página de audiencias del Senado, ya que se trata de un tema de relevancia pública y en el que es importante que los datos estén fácilmente accesibles.</p>
 <p>Uno de los principales problemas que enfrentamos fue que, como se trata de datos ingresados manualmente, hay muchas incosistencias, lo que nos obliga a crear patrones de búsqueda complejos que puedan lidiar con eso. Como ejemplo adicional a lo ya visto, miremos la duración de las reuniones:</p>
-<p><img src="https://rivaquiroga.cl/posts/scraping-audiencias-senado-parte-2.es_files/figure-html/unnamed-chunk-22-1.png" width="672" /></p>
+<p><img src="/posts/scraping-audiencias-senado-parte-2.es_files/figure-html/unnamed-chunk-22-1.png" width="672" /></p>
 <p>¿Realmente hay senadores/as que sostienen reuniones de 600 minutos? Claramente se trataría de un problema de ingreso de los datos 🙄.</p>
 <p>En un próximo tutorial sobre <em>web scraping</em> veremos qué hacer cuando la información de interés está en más de una página y repartida en distintas etiquetas. Por el momento, si quieres replicar el análisis que hicimos acá, todo el código está disponible en 💻<a href="https://rstudio.cloud/project/1232033">este proyecto en rstudio.cloud</a>.</p>
 <div id="notas" class="section level4">
@@ -2154,7 +2154,7 @@ Si te interesa saber, utilicé el paquete {kableExtra} para generarlas. En cada 
 
         <div class="post-info">
                 <p>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-tag meta-icon"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7" y2="7"></line></svg><span class="tag"><a href="https://rivaquiroga.cl/tags/web-scraping">web scraping</a></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-tag meta-icon"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7" y2="7"></line></svg><span class="tag"><a href="/tags/web-scraping">web scraping</a></span>
                 </p>
 
             <p><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>5640 Palabras</p>
@@ -2172,7 +2172,7 @@ Si te interesa saber, utilicé el paquete {kableExtra} para generarlas. En cada 
                 <div class="pagination__buttons">
                     
                         <span class="button previous">
-                            <a href="https://rivaquiroga.cl/posts/2020/05/scraping-audiencias-senado-parte-1/">
+                            <a href="/posts/2020/05/scraping-audiencias-senado-parte-1/">
                                 <span class="button__icon">←</span>
                                 <span class="button__text">Lobby en el Senado. Parte 1: extracción de los registros de audiencias</span>
                             </a>
@@ -2198,10 +2198,10 @@ Si te interesa saber, utilicé el paquete {kableExtra} para generarlas. En cada 
         <div class="footer__content">
             <span style="font-size:0.6rem;">&copy; 2020</span>
             
-                <span><a href="https://rivaquiroga.cl/">Riva Quiroga</a></span>
+                <span><a href="/">Riva Quiroga</a></span>
             
             <span><a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></span>
-            <span> <a href="https://rivaquiroga.cl/posts/index.xml" target="_blank" title="rss"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-rss"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg></a></span>
+            <span> <a href="/posts/index.xml" target="_blank" title="rss"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-rss"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg></a></span>
         </div>
     </div>
     <div class="footer__inner">
@@ -2225,7 +2225,7 @@ Si te interesa saber, utilicé el paquete {kableExtra} para generarlas. En cada 
 
 
 
-<script type="text/javascript" src="https://rivaquiroga.cl/bundle.min.4c3fb12a087ceed4a52cb5d57068a9795c7069617a01ca70f788052ad66e1791779e6c72686e1dc0ca13dc03b0203204b6566bb0dd1ee80de2b7ff4d8fe53db2.js" integrity="sha512-TD&#43;xKgh87tSlLLXVcGipeVxwaWF6Acpw94gFKtZuF5F3nmxyaG4dwMoT3AOwIDIEtlZrsN0e6A3it/9Nj&#43;U9sg=="></script>
+<script type="text/javascript" src="/bundle.min.4c3fb12a087ceed4a52cb5d57068a9795c7069617a01ca70f788052ad66e1791779e6c72686e1dc0ca13dc03b0203204b6566bb0dd1ee80de2b7ff4d8fe53db2.js" integrity="sha512-TD&#43;xKgh87tSlLLXVcGipeVxwaWF6Acpw94gFKtZuF5F3nmxyaG4dwMoT3AOwIDIEtlZrsN0e6A3it/9Nj&#43;U9sg=="></script>
     <script>
         (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
         (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),

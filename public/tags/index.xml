@@ -2,21 +2,30 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Tags on riva quiroga</title>
-    <link>https://rivaquiroga.cl/tags/</link>
+    <link>/tags/</link>
     <description>Recent content in Tags on riva quiroga</description>
     <generator>Hugo -- gohugo.io</generator>
     <copyright>&lt;a href=&#34;https://creativecommons.org/licenses/by-nc/4.0/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;CC BY-NC 4.0&lt;/a&gt;</copyright>
-    <lastBuildDate>Sun, 03 May 2020 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 30 Jun 2020 00:00:00 +0000</lastBuildDate>
     
-	<atom:link href="https://rivaquiroga.cl/tags/index.xml" rel="self" type="application/rss+xml" />
+	<atom:link href="/tags/index.xml" rel="self" type="application/rss+xml" />
     
     
     <item>
-      <title>web scraping</title>
-      <link>https://rivaquiroga.cl/tags/web-scraping/</link>
-      <pubDate>Sun, 03 May 2020 00:00:00 +0000</pubDate>
+      <title>datos espaciales</title>
+      <link>/tags/datos-espaciales/</link>
+      <pubDate>Tue, 30 Jun 2020 00:00:00 +0000</pubDate>
       
-      <guid>https://rivaquiroga.cl/tags/web-scraping/</guid>
+      <guid>/tags/datos-espaciales/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>web scraping</title>
+      <link>/tags/web-scraping/</link>
+      <pubDate>Tue, 30 Jun 2020 00:00:00 +0000</pubDate>
+      
+      <guid>/tags/web-scraping/</guid>
       <description></description>
     </item>
     

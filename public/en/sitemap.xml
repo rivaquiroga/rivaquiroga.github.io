@@ -3,44 +3,44 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   
   <url>
-    <loc>https://rivaquiroga.cl/en/categories/</loc>
+    <loc>/en/categories/</loc>
     <xhtml:link
                 rel="alternate"
                 hreflang="es"
-                href="https://rivaquiroga.cl/categories/"
+                href="/categories/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="https://rivaquiroga.cl/en/categories/"
+                href="/en/categories/"
                 />
   </url>
   
   <url>
-    <loc>https://rivaquiroga.cl/en/</loc>
+    <loc>/en/</loc>
     <xhtml:link
                 rel="alternate"
                 hreflang="es"
-                href="https://rivaquiroga.cl/"
+                href="/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="https://rivaquiroga.cl/en/"
+                href="/en/"
                 />
   </url>
   
   <url>
-    <loc>https://rivaquiroga.cl/en/tags/</loc>
+    <loc>/en/tags/</loc>
     <xhtml:link
                 rel="alternate"
                 hreflang="es"
-                href="https://rivaquiroga.cl/tags/"
+                href="/tags/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="https://rivaquiroga.cl/en/tags/"
+                href="/en/tags/"
                 />
   </url>
   
