@@ -3,7 +3,7 @@ title: presentaciones / talks
 ---
 
 ## 2020
-* "The development of {datos} package for the R4DS Spanish translation" | [**rstudio::conf 2020**](https://resources.rstudio.com/rstudio-conf-2020) | San Francisco, EE. UU. | enero
+* "The development of {datos} package for the R4DS Spanish translation" | [**rstudio::conf 2020**](https://rstudio.com/speakers/riva-quiroga/) | San Francisco, EE. UU. | enero
 
 
 ## 2019

@@ -2,40 +2,31 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>web scraping on riva quiroga</title>
-    <link>/tags/web-scraping/</link>
+    <link>https://rivaquiroga.cl/tags/web-scraping/</link>
     <description>Recent content in web scraping on riva quiroga</description>
     <generator>Hugo -- gohugo.io</generator>
     <copyright>&lt;a href=&#34;https://creativecommons.org/licenses/by-nc/4.0/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;CC BY-NC 4.0&lt;/a&gt;</copyright>
-    <lastBuildDate>Tue, 30 Jun 2020 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 03 May 2020 00:00:00 +0000</lastBuildDate>
     
-	<atom:link href="/tags/web-scraping/index.xml" rel="self" type="application/rss+xml" />
+	<atom:link href="https://rivaquiroga.cl/tags/web-scraping/index.xml" rel="self" type="application/rss+xml" />
     
-    
-    <item>
-      <title>Imágenes satelitales no accesibles al público: un tutorial sobre web scraping &#43; un mapa</title>
-      <link>/posts/2020/06/imagenes-satelitales-no-accesibles/</link>
-      <pubDate>Tue, 30 Jun 2020 00:00:00 +0000</pubDate>
-      
-      <guid>/posts/2020/06/imagenes-satelitales-no-accesibles/</guid>
-      <description>El año pasado dicté un curso de introducción al análisis de datos con R para estudiantes de Periodismo. Dos estudiantes del curso, V. y F., me preguntaron un día si era posible extraer los datos que estaban en esta entrada de Wikipedia sobre imágenes satelitales que no son accesibles al público. En ella hay una lista de países con zonas que aparecen borrosas o pixeladas en Google Maps.</description>
-    </item>
     
     <item>
       <title>Lobby en el Senado. Parte 1: extracción de los registros de audiencias</title>
-      <link>/posts/2020/05/scraping-audiencias-senado-parte-1/</link>
+      <link>https://rivaquiroga.cl/posts/2020/05/scraping-audiencias-senado-parte-1/</link>
       <pubDate>Sun, 03 May 2020 00:00:00 +0000</pubDate>
       
-      <guid>/posts/2020/05/scraping-audiencias-senado-parte-1/</guid>
+      <guid>https://rivaquiroga.cl/posts/2020/05/scraping-audiencias-senado-parte-1/</guid>
       <description>En este tutorial vamos a utilizar la tećnica conocida como web scraping para extraer información de la página de lobby del Senado de Chile. Específicamente, veremos cómo extraer con R la tabla en que aparece el registro de las reuniones que sostiene cada senador/a y cómo transformarla para que quede en un formato analizable.
 Actualmente, cuando accedemos a la página de audiencias nos encontramos con una sola tabla que contiene todos los registros de reuniones desde 2014 a la fecha.</description>
     </item>
     
     <item>
       <title>Lobby en el Senado. Parte 2: exploración de los registros de audiencias</title>
-      <link>/posts/2020/05/scraping-audiencias-senado-parte-2/</link>
+      <link>https://rivaquiroga.cl/posts/2020/05/scraping-audiencias-senado-parte-2/</link>
       <pubDate>Sun, 03 May 2020 00:00:00 +0000</pubDate>
       
-      <guid>/posts/2020/05/scraping-audiencias-senado-parte-2/</guid>
+      <guid>https://rivaquiroga.cl/posts/2020/05/scraping-audiencias-senado-parte-2/</guid>
       <description>En la primera parte de este tutorial, vimos cómo utilizar la tećnica conocida como web scraping para extraer información de la página de lobby del Senado de Chile. Usando R, importamos la tabla con el registro de las reuniones que sostiene cada senador/a y la transformamos para que quedara lista para el análisis.
 En esta segunda parte, revisaremos algunas estrategias para hacer búsquedas en el contenido de las reuniones.</description>
     </item>

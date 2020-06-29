@@ -11,7 +11,7 @@
 Actualmente, cuando accedemos a la página de audiencias nos encontramos con una sola tabla que contiene todos los registros de reuniones desde 2014 a la fecha." />
 <meta name="keywords" content="" />
 <meta name="robots" content="noodp" />
-<link rel="canonical" href="/posts/2020/05/scraping-audiencias-senado-parte-1/" />
+<link rel="canonical" href="https://rivaquiroga.cl/posts/2020/05/scraping-audiencias-senado-parte-1/" />
 
 
 <title>
@@ -27,28 +27,28 @@ Actualmente, cuando accedemos a la página de audiencias nos encontramos con una
 
 
 
-<link rel="stylesheet" href="/main.min.9332f157fb6d9aad6647a409da5f8b25d7796d7190afb0450b0dce4021e4694d.css">
+<link rel="stylesheet" href="https://rivaquiroga.cl/main.min.9332f157fb6d9aad6647a409da5f8b25d7796d7190afb0450b0dce4021e4694d.css">
 
 
 
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#252627">
-<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="https://rivaquiroga.cl/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://rivaquiroga.cl/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://rivaquiroga.cl/favicon-16x16.png">
+<link rel="manifest" href="https://rivaquiroga.cl/site.webmanifest">
+<link rel="mask-icon" href="https://rivaquiroga.cl/safari-pinned-tab.svg" color="#252627">
+<link rel="shortcut icon" href="https://rivaquiroga.cl/favicon.ico">
 <meta name="theme-color" content="#252627"><meta itemprop="name" content="Lobby en el Senado. Parte 1: extracción de los registros de audiencias">
 <meta itemprop="description" content="En este tutorial vamos a utilizar la tećnica conocida como web scraping para extraer información de la página de lobby del Senado de Chile. Específicamente, veremos cómo extraer con R la tabla en que aparece el registro de las reuniones que sostiene cada senador/a y cómo transformarla para que quede en un formato analizable.
 Actualmente, cuando accedemos a la página de audiencias nos encontramos con una sola tabla que contiene todos los registros de reuniones desde 2014 a la fecha.">
 <meta itemprop="datePublished" content="2020-05-03T00:00:00&#43;00:00" />
 <meta itemprop="dateModified" content="2020-05-03T00:00:00&#43;00:00" />
 <meta itemprop="wordCount" content="2468">
-<meta itemprop="image" content="/"/>
+<meta itemprop="image" content="https://rivaquiroga.cl/"/>
 
 
 
 <meta itemprop="keywords" content="web scraping," /><meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="/"/>
+<meta name="twitter:image" content="https://rivaquiroga.cl/"/>
 
 <meta name="twitter:title" content="Lobby en el Senado. Parte 1: extracción de los registros de audiencias"/>
 <meta name="twitter:description" content="En este tutorial vamos a utilizar la tećnica conocida como web scraping para extraer información de la página de lobby del Senado de Chile. Específicamente, veremos cómo extraer con R la tabla en que aparece el registro de las reuniones que sostiene cada senador/a y cómo transformarla para que quede en un formato analizable.
@@ -72,7 +72,7 @@ Actualmente, cuando accedemos a la página de audiencias nos encontramos con una
         <div class="container">
             <header class="header">
     <span class="header__inner">
-        <a href="/" style="text-decoration: none;">
+        <a href="https://rivaquiroga.cl/" style="text-decoration: none;">
     <div class="logo">
         
             <span class="logo__mark">></span>
@@ -86,7 +86,7 @@ Actualmente, cuando accedemos a la página de audiencias nos encontramos con una
         <span class="header__right">
             
                 <nav class="menu">
-    <ul class="menu__inner"><li><a href="/posts/">blog</a></li><li><a href="/proyectos/">proyectos/projects</a></li><li><a href="/clases/">docencia/teaching</a></li><li><a href="/charlas/">charlas/talks</a></li><li><a href="/acerca/">acerca de/about</a></li>
+    <ul class="menu__inner"><li><a href="https://rivaquiroga.cl/posts/">blog</a></li><li><a href="https://rivaquiroga.cl/proyectos/">proyectos/projects</a></li><li><a href="https://rivaquiroga.cl/clases/">docencia/teaching</a></li><li><a href="https://rivaquiroga.cl/charlas/">charlas/talks</a></li><li><a href="https://rivaquiroga.cl/acerca/">acerca de/about</a></li>
     </ul>
 </nav>
 
@@ -122,7 +122,7 @@ Actualmente, cuando accedemos a la página de audiencias nos encontramos con una
         </div>
 
         <article>
-            <h1 class="post-title"><a href="/posts/2020/05/scraping-audiencias-senado-parte-1/">Lobby en el Senado. Parte 1: extracción de los registros de audiencias</a></h1>
+            <h1 class="post-title"><a href="https://rivaquiroga.cl/posts/2020/05/scraping-audiencias-senado-parte-1/">Lobby en el Senado. Parte 1: extracción de los registros de audiencias</a></h1>
 
             
 
@@ -132,9 +132,9 @@ Actualmente, cuando accedemos a la página de audiencias nos encontramos con una
 
 <p>En este tutorial vamos a utilizar la tećnica conocida como <em>web scraping</em> para extraer información de la página de lobby del Senado de Chile. Específicamente, veremos cómo extraer con R la tabla en que aparece el registro de las reuniones que sostiene cada senador/a y cómo transformarla para que quede en un formato analizable.</p>
 <p>Actualmente, cuando accedemos a <a href="https://www.senado.cl/appsenado/index.php?mo=lobby&amp;ac=GetReuniones">la página de audiencias</a> nos encontramos con una sola tabla que contiene todos los registros de reuniones desde 2014 a la fecha. Si queremos encontrar algo, solo podemos hacerlo con la opción de buscar de nuestro navegador. No es posible filtrar por senador/a para ver todas sus reuniones. Tampoco es posible buscar patrones complejos (por ejemplo, varias palabras al mismo tiempo) y menos explorar quiénes han solicitado más reuniones 😑.</p>
-<p><img src="/posts/scraping-audiencias-senado.es_files/pagina-audiencias-senado.png" /></p>
+<p><img src="https://rivaquiroga.cl/posts/scraping-audiencias-senado.es_files/pagina-audiencias-senado.png" /></p>
 <p>El objetivo de este tutorial es mostrar paso a paso cómo convetir esa tabla en un set de datos analizable en R. Es un ejemplo sencillo de <em>web scraping</em> porque solo trabajaremos con un elemento del sitio web. El principal desafío será limpiar los datos para poder utilizarlos.</p>
-<p>En esta primera parte mostraremos el proceso de obtención y limpieza de los datos. <a href="/post/2020/05/scraping-audiencias-senado-parte-2/">En la segunda</a>, exploraremos dos aspectos: veremos cómo hacer búsquedas por palabras clave en el contenido de las reuniones y averiguaremos quiénes solicitan más audiencias, con qué senadores/as se han reunido y los intereses de quién representan.</p>
+<p>En esta primera parte mostraremos el proceso de obtención y limpieza de los datos. <a href="https://rivaquiroga.cl/post/2020/05/scraping-audiencias-senado-parte-2/">En la segunda</a>, exploraremos dos aspectos: veremos cómo hacer búsquedas por palabras clave en el contenido de las reuniones y averiguaremos quiénes solicitan más audiencias, con qué senadores/as se han reunido y los intereses de quién representan.</p>
 <p>Algunas de las cosas que mostraremos cómo hacer a lo largo de esta primera parte:</p>
 <ul>
 <li>escrapear datos que se encuentran en una tabla usando el paquete {rvest}</li>
@@ -159,13 +159,13 @@ library(readr)</code></pre>
 <p>Lo primero que tenemos que hacer es leer los datos desde el sitio web del Senado<a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a>. Con la función <code>read_html()</code> importaremos todo el código html de la página de audiencias y lo guardaremos en un objeto de R al que llamaremos <code>reuniones_html</code>.</p>
 <pre class="r"><code>reuniones_html &lt;- read_html(&quot;https://www.senado.cl/appsenado/index.php?mo=lobby&amp;ac=GetReuniones&quot;)</code></pre>
 <p>Para poder extraer la información de la tabla necesitamos saber cuál es su etiqueta html. Usualmente las tablas tienen la etiqueta <code>table</code>, pero lo vamos a corroborar utilizando <a href="https://chrome.google.com/webstore/detail/selectorgadget/mhjhnkcfbdhnjickkkdbjoemdmbfginb">Selector Gadget</a>. Con esta extensión de Google Chrome podemos hacer clic sobre un elemento de la página para ver su etiqueta:</p>
-<p><img src="/posts/scraping-audiencias-senado-parte-1.es_files/selector-gadget.JPG" />
+<p><img src="https://rivaquiroga.cl/posts/scraping-audiencias-senado-parte-1.es_files/selector-gadget.JPG" />
 Ahora, extraeremos la información de la etiqueta html que nos interesa y la guardaremos en un objeto al que llamaremos <code>reuniones</code>. Para seleccionar la etiqueta usamos la función <code>html_nodes()</code> y luego con <code>html_table()</code> indicamos que queremos leer la tabla como tal (es decir, que queremos mantener ese formato):</p>
 <pre class="r"><code>reuniones &lt;- reuniones_html %&gt;% 
   html_nodes(&quot;table&quot;) %&gt;% 
   html_table()</code></pre>
 <p>En nuestro ambiente global (<em>Global Environment</em>) tenemos ahora el objeto <code>reuniones</code>, que corresponde a una lista de 2 elementos. Si lo revisamos usando <code>View(reuniones)</code>, veremos que el primero de ellos corresponde a la tabla pequeña que está encima de la tabla con las audiencias. La tabla que realmente nos interesa es la segunda (<code>[[2]]</code>)<a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a>.</p>
-<p><img src="/posts/scraping-audiencias-senado.es_files/view-reuniones.JPG" /></p>
+<p><img src="https://rivaquiroga.cl/posts/scraping-audiencias-senado.es_files/view-reuniones.JPG" /></p>
 <p>Lo que haremos a continuación será quedarnos solo con el segundo elemento de la lista (es decir, <code>reuniones[[2]]</code>) y convertir esta tabla en <em>un tibble</em>, un tipo especial de <em>data frame</em>. Convertirlo a un tibble no es un paso obligatorio, pero tiene ventajas como, por ejemplo, la forma en que se imprime en la consola. Si quieres conocer más detalles sobre los tibbles, puedes revisar el capítulo correspondiente de <a href="https://es.r4ds.hadley.nz/tibbles.html">“R para Ciencia de Datos”</a></p>
 <p>Reescribiremos entonces nuestro objeto para guardar estos cambios:</p>
 <pre class="r"><code>reuniones &lt;- tibble(reuniones[[2]])
@@ -197,7 +197,7 @@ names(reuniones)</code></pre>
 <h3>Separar las variables de la segunda columna ✂</h3>
 <p>La segunda columna de nuestro <em>data frame</em> tiene tres variables juntas: la fecha de la reunión, su duración en minutos y el lugar en que se llevó a cabo. Tal como está no nos sirve de mucho. Por ejemplo, no podemos filtrar con facilidad por fecha, ni tampoco podemos explorar la duración de las reuniones.</p>
 <p>Para resolver todo esto, lo primero que tendríamos que hacer es separar las variables, para que cada una tenga su propia columna. Para ello, podemos utilizar la función <code>separate()</code> del paquete {tidyr}. En esta función tenemos que indicar la columna que queremos separar, cómo queremos que se llamen las columnas nuevas y cuál es el patrón que separa los datos correspondientes a cada variable. Afortunadamente, hay un patrón. En principio podría parecernos que solo hay un espacio entre cada uno de estos datos (lo que no sería útil, porque no sería un patrón exclusivo para separar cada variable). Sin embargo, si miramos con atención, veremos que son dos espacios:</p>
-<p><img src="/posts/scraping-audiencias-senado-parte-1.es_files/dos-espacios.JPG" /></p>
+<p><img src="https://rivaquiroga.cl/posts/scraping-audiencias-senado-parte-1.es_files/dos-espacios.JPG" /></p>
 <p>Probemos, entonces, separar las columnas con ese patrón:</p>
 <pre class="r"><code>reuniones %&gt;% 
   separate(fecha_duracion_lugar, c(&quot;fecha&quot;, &quot;duracion&quot;, &quot;lugar&quot;), &quot;  &quot;)</code></pre>
@@ -297,7 +297,7 @@ write_delim(reuniones, glue(&quot;reuniones_senadores_{hoy}.csv&quot;), delim = 
 </div>
 <div id="segunda-parte-temas-de-las-reuniones-y-principales-lobistas-mag" class="section level3">
 <h3>Segunda parte: temas de las reuniones y principales lobistas 🔍</h3>
-<p>En la <a href="/post/2020/05/scraping-audiencias-senado-parte-2/">segunda parte</a> de este tutorial:</p>
+<p>En la <a href="https://rivaquiroga.cl/post/2020/05/scraping-audiencias-senado-parte-2/">segunda parte</a> de este tutorial:</p>
 <ul>
 <li><p>revisaremos cómo hacer búsquedas por palabras clave en el contenido de las reuniones</p></li>
 <li><p>averiguaremos quiénes solicitan más audiencias, con qué senadores/as se han reunido y los intereses de quién representan.</p></li>
@@ -326,7 +326,7 @@ write_delim(reuniones, glue(&quot;reuniones_senadores_{hoy}.csv&quot;), delim = 
 
         <div class="post-info">
                 <p>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-tag meta-icon"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7" y2="7"></line></svg><span class="tag"><a href="/tags/web-scraping">web scraping</a></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-tag meta-icon"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7" y2="7"></line></svg><span class="tag"><a href="https://rivaquiroga.cl/tags/web-scraping">web scraping</a></span>
                 </p>
 
             <p><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>2468 Palabras</p>
@@ -343,17 +343,10 @@ write_delim(reuniones, glue(&quot;reuniones_senadores_{hoy}.csv&quot;), delim = 
 
                 <div class="pagination__buttons">
                     
-                        <span class="button previous">
-                            <a href="/posts/2020/06/imagenes-satelitales-no-accesibles/">
-                                <span class="button__icon">←</span>
-                                <span class="button__text">Imágenes satelitales no accesibles al público: un tutorial sobre web scraping &#43; un mapa</span>
-                            </a>
-                        </span>
-                    
 
                     
                         <span class="button next">
-                            <a href="/posts/2020/05/scraping-audiencias-senado-parte-2/">
+                            <a href="https://rivaquiroga.cl/posts/2020/05/scraping-audiencias-senado-parte-2/">
                                 <span class="button__text">Lobby en el Senado. Parte 2: exploración de los registros de audiencias</span>
                                 <span class="button__icon">→</span>
                             </a>
@@ -377,10 +370,10 @@ write_delim(reuniones, glue(&quot;reuniones_senadores_{hoy}.csv&quot;), delim = 
         <div class="footer__content">
             <span style="font-size:0.6rem;">&copy; 2020</span>
             
-                <span><a href="/">Riva Quiroga</a></span>
+                <span><a href="https://rivaquiroga.cl/">Riva Quiroga</a></span>
             
             <span><a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></span>
-            <span> <a href="/posts/index.xml" target="_blank" title="rss"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-rss"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg></a></span>
+            <span> <a href="https://rivaquiroga.cl/posts/index.xml" target="_blank" title="rss"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-rss"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg></a></span>
         </div>
     </div>
     <div class="footer__inner">
@@ -404,7 +397,7 @@ write_delim(reuniones, glue(&quot;reuniones_senadores_{hoy}.csv&quot;), delim = 
 
 
 
-<script type="text/javascript" src="/bundle.min.4c3fb12a087ceed4a52cb5d57068a9795c7069617a01ca70f788052ad66e1791779e6c72686e1dc0ca13dc03b0203204b6566bb0dd1ee80de2b7ff4d8fe53db2.js" integrity="sha512-TD&#43;xKgh87tSlLLXVcGipeVxwaWF6Acpw94gFKtZuF5F3nmxyaG4dwMoT3AOwIDIEtlZrsN0e6A3it/9Nj&#43;U9sg=="></script>
+<script type="text/javascript" src="https://rivaquiroga.cl/bundle.min.4c3fb12a087ceed4a52cb5d57068a9795c7069617a01ca70f788052ad66e1791779e6c72686e1dc0ca13dc03b0203204b6566bb0dd1ee80de2b7ff4d8fe53db2.js" integrity="sha512-TD&#43;xKgh87tSlLLXVcGipeVxwaWF6Acpw94gFKtZuF5F3nmxyaG4dwMoT3AOwIDIEtlZrsN0e6A3it/9Nj&#43;U9sg=="></script>
     <script>
         (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
         (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
