@@ -63,7 +63,7 @@ images: ~
 <h3>Antes de empezar: ¿cómo espero que se vean los datos al final del proceso? :pencil2:</h3>
 <p>Algo que siempre me ha resultado útil al procesar datos es imaginarme cómo esperaría que se viera el resultado final. En este caso, cómo imagino el <em>data frame</em> resultante luego de escrapear la página y limpiar y ordenar los datos. Lo que queremos es tener una fila por cada lugar no accesible y que el país sea una variable. Así que ese día en la clase dibujé algo así en la pizarra:</p>
 <p align="center">
-<img src="/posts/imagenes-no-accesibles_files/idea.JPG" />
+<img src="/posts/imagenes-no-accesibles_files/idea.JPG" style="width:60.0%" />
 </p>
 <p>Tener esta imagen inicial me guía al decidir cómo extraer y transformar los datos. Por ejemplo, me permite darme cuenta que necesito escrapear tanto las tablas como los nombres de países, y que luego tengo que buscar una forma de unir todo en un solo <em>data frame</em>.</p>
 </div>
@@ -173,7 +173,7 @@ head(no_accesibles)</code></pre>
 ## 6 Turkmenistán &lt;df[,4] [1 × 4]&gt;</code></pre>
 <p>Pero ¿qué es esto? <code>no_accesibles</code> es un <em>data frame</em> que tiene otros <em>data frames</em> en su interior. El formato tibble imprime la columna <code>lugares</code> de esa manera compacta para que sea más fácil trabajar con este objeto. En la clase hice un dibujo así en la pizarra para explicar qué es lo que teníamos en este momento:</p>
 <p align="center">
-<img src="/posts/scraping-imagenes-no-accesibles_files/anidado.JPG" />
+<img src="/posts/imagenes-no-accesibles_files/anidado.JPG" style="width:60.0%" />
 </p>
 </div>
 <div id="la-magia-de-unnest" class="section level3">

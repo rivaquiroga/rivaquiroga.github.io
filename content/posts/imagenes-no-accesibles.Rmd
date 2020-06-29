@@ -62,7 +62,7 @@ En este caso solo queremos información de una página, así que no es necesario
 Algo que siempre me ha resultado útil al procesar datos es imaginarme cómo esperaría que se viera el resultado final. En este caso, cómo imagino el _data frame_ resultante luego de escrapear la página y limpiar y ordenar los datos. Lo que queremos es tener una fila por cada lugar no accesible y que el país sea una variable. Así que ese día en la clase dibujé algo así en la pizarra:
 
 <p align="center">
-![](/posts/imagenes-no-accesibles_files/idea.JPG)
+![](/posts/imagenes-no-accesibles_files/idea.JPG){width=60%}
 </p>
 
 Tener esta imagen inicial me guía al decidir cómo extraer y transformar los datos. Por ejemplo, me permite darme cuenta que necesito escrapear tanto las tablas como los nombres de países, y que luego tengo que buscar una forma de unir todo en un solo _data frame_.
@@ -125,6 +125,8 @@ wikipedia_html %>%
 ```
 Funciona, pero sería mejor si elimináramos `[editar]`. Para ello, agregaremos una función más a nuestro bloque de código anterior: `str_remove()`. Esta función nos permite remover elementos de una cadena de caracteres. En este caso, tenemos que "escapar" los corchetes `[` `]` usando barras invertidas para que los interprete de forma literal, de lo contrario, creerá que estamos utilizando los corchetes para agrupar caracteres dentro de la expresión regular. Guardaremos esta cadena de caracteres en un objeto al que llamaremos `paises`.
 
+
+
 ```{r}
 paises <- wikipedia_html %>%
   html_nodes("h4") %>%
@@ -181,7 +183,7 @@ head(no_accesibles)
 Pero ¿qué es esto? `no_accesibles` es un _data frame_ que tiene otros _data frames_ en su interior. El formato tibble imprime la columna `lugares` de esa manera compacta para que sea más fácil trabajar con este objeto. En la clase hice un dibujo así en la pizarra para explicar qué es lo que teníamos en este momento:
 
 <p align="center">
-![](/posts/scraping-imagenes-no-accesibles_files/anidado.JPG)
+![](/posts/imagenes-no-accesibles_files/anidado.JPG){width=60%}
 </p>
 
 ### La magia de `unnest()`
