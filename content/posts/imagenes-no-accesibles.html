@@ -2,7 +2,7 @@
 title: 'Imágenes satelitales no accesibles al público: un tutorial sobre web scraping
   + un mapa'
 author: Riva Quiroga
-date: '2020-06-30'
+date: '2020-06-28'
 slug: imagenes-satelitales-no-accesibles
 categories: []
 tags:
@@ -25,7 +25,7 @@ images: ~
 
 <p>El año pasado dicté un curso de introducción al análisis de datos con R para estudiantes de Periodismo. Dos estudiantes del curso, V. y F., me preguntaron un día si era posible extraer los datos que estaban en esta <a href="https://es.wikipedia.org/wiki/Anexo:Im%C3%A1genes_satelitales_no_accesibles_al_p%C3%BAblico">entrada de Wikipedia sobre imágenes satelitales que no son accesibles al público</a>. En ella hay una lista de países con zonas que aparecen borrosas o pixeladas en Google Maps. Para cada país se incluye una tabla con datos sobre esos lugares, como el nombre, la explicación y las coordenadas:</p>
 <p align="center">
-<img src="/posts/scraping-imagenes-no-accesibles_files/wikipedia.png" />
+<img src="/posts/imagenes-no-accesibles_files/wikipedia.png" />
 </p>
 <p>Cuando vi la página me pareció que se podría resolver de forma parecida a uno de los ejemplos de <em>web scraping</em> que habíamos visto en clases, así que decidí dedicar parte de la sesión a abordar este problema. Me pareció interesante mostrar en vivo y en directo cómo enfrentaría el desafío y las dificultades que van apareciendo. Y sobre todo, mostrar que fallar, estar mirando la documentación de las funciones y buscar en Google son parte central del proceso.</p>
 <p>En este post reconstruiré el paso a paso para extraer las tablas que aparecen en esa entrada de Wikipedia y visualizar los datos que ahí aparecen. Hay muchas páginas (de Wikipedia y otras) en que la información que queremos aparece repartida en más de una tabla. Así que el procedimiento que seguiremos acá podría a adaptarse a otros casos similares.</p>
@@ -44,7 +44,7 @@ images: ~
 <li>Mirar los términos de uso del sitio web. En algunos casos se explicita que no está autorizada la utilización de herramientas de extracción de datos. Aquí, como ejemplo, está lo que dicen las condiciones de uso de Amazon, que prohiben ese tipo de técnicas:</li>
 </ol>
 <p align="center">
-<img src="/posts/scraping-imagenes-no-accesibles_files/terminos-uso-amazon.png" />
+<img src="/posts/imagenes-no-accesibles_files/terminos-uso-amazon.png" />
 </p>
 <ol start="2" style="list-style-type: decimal">
 <li>Si vemos que los términos de uso nos dicen que es posible extraer datos (o si en los términos de uso no dice explícitamente que no podemos hacerlo), tenemos que revisar luego el archivo <code>robots.txt</code>. Encontraremos ahí información importante sobre cómo podemos interactuar con el sitio web. El paquete <a href="https://docs.ropensci.org/robotstxt/">{robotstxt}</a> incluye algunas funciones que permiten revisar este archivo. En el caso de Wikipedia, nos pide que nos portemos bien y no vayamos muy rápido (por ejemplo, si estuviésemos extrayendo datos de varias páginas a la vez).</li>
@@ -63,7 +63,7 @@ images: ~
 <h3>Antes de empezar: ¿cómo espero que se vean los datos al final del proceso? :pencil2:</h3>
 <p>Algo que siempre me ha resultado útil al procesar datos es imaginarme cómo esperaría que se viera el resultado final. En este caso, cómo imagino el <em>data frame</em> resultante luego de escrapear la página y limpiar y ordenar los datos. Lo que queremos es tener una fila por cada lugar no accesible y que el país sea una variable. Así que ese día en la clase dibujé algo así en la pizarra:</p>
 <p align="center">
-<img src="/posts/scraping-imagenes-no-accesibles_files/idea.JPG" />
+<img src="/posts/imagenes-no-accesibles_files/idea.JPG" />
 </p>
 <p>Tener esta imagen inicial me guía al decidir cómo extraer y transformar los datos. Por ejemplo, me permite darme cuenta que necesito escrapear tanto las tablas como los nombres de países, y que luego tengo que buscar una forma de unir todo en un solo <em>data frame</em>.</p>
 </div>
@@ -72,11 +72,11 @@ images: ~
 <p>Lo primero, entonces, es saber qué exactamente es lo tengo que escrapear de esa página de Wikipedia. <a href="https://selectorgadget.com/">Selector Gadget</a> es una extensión de Google Chrome que permite identificar las etiquetas html en un sitio web solo haciendo clic sobre el elemento que nos interesa.
 Al revisar, podemos ver que los nombres de los países están en <code>h4</code>:</p>
 <p align="center">
-<img src="/posts/scraping-imagenes-no-accesibles_files/div-h4.png" style="width:80.0%" />
+<img src="/posts/imagenes-no-accesibles_files/div-h4.png" style="width:80.0%" />
 </p>
 <p>Las tablas, como cabría esperar, están en <code>table</code>.</p>
 <p align="center">
-<img src="/posts/scraping-imagenes-no-accesibles_files/div-table.png" style="width:80.0%" />
+<img src="/posts/imagenes-no-accesibles_files/div-table.png" style="width:80.0%" />
 </p>
 <p>Ahora sí, vamos a R.</p>
 </div>
@@ -152,7 +152,7 @@ Como son pocos elementos, los podemos eliminar indicando su posición:</p>
 <pre><code>## [1] 19</code></pre>
 <p>Si miramos nuestro objeto con <code>View(tablas)</code>, podemos hacernos una mejor idea de lo que hay en su interior.</p>
 <p align="center">
-<img src="/posts/scraping-imagenes-no-accesibles_files/view_tablas.png" />
+<img src="/posts/imagenes-no-accesibles_files/view_tablas.png" />
 </p>
 </div>
 </div>
@@ -393,7 +393,7 @@ leaflet(no_accesibles) %&gt;%
 <h3>Enigma resuelto: los caracteres misteriosos</h3>
 <p>Cuando estaba escribiendo este post intenté nuevamente extraer latitud y longitud usando una expresión regular. Y nuevamente fracasé. Pero al menos descubrí qué era lo que pasaba. En algún momento copié y pegué esos valores fuera de un <em>chunk</em> de código y lo que vi fue esto:</p>
 <p align="center">
-<img src="/posts/scraping-imagenes-no-accesibles_files/caracteres-invisibles.png" />
+<img src="/posts/imagenes-no-accesibles_files/caracteres-invisibles.png" />
 </p>
 <p>¡Eso son los caracteres misteriosos!</p>
 </div>

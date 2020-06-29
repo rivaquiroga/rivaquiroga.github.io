@@ -2,7 +2,7 @@
 title: 'Imágenes satelitales no accesibles al público: un tutorial sobre web scraping
   + un mapa'
 author: Riva Quiroga
-date: '2020-06-30'
+date: '2020-06-28'
 slug: imagenes-satelitales-no-accesibles
 categories: []
 tags:
@@ -25,7 +25,7 @@ library(htmltools)
 El año pasado dicté un curso de introducción al análisis de datos con R para estudiantes de Periodismo. Dos estudiantes del curso, V. y F., me preguntaron un día si era posible extraer los datos que estaban en esta [entrada de Wikipedia sobre imágenes satelitales que no son accesibles al público](https://es.wikipedia.org/wiki/Anexo:Im%C3%A1genes_satelitales_no_accesibles_al_p%C3%BAblico). En ella hay una lista de países con zonas que aparecen borrosas o pixeladas en Google Maps. Para cada país se incluye una tabla con datos sobre esos lugares, como el nombre, la explicación y las coordenadas:
 
 <p align="center">
-![](/posts/scraping-imagenes-no-accesibles_files/wikipedia.png)
+![](/posts/imagenes-no-accesibles_files/wikipedia.png)
 </p>
 
 Cuando vi la página me pareció que se podría resolver de forma parecida a uno de los ejemplos de _web scraping_ que habíamos visto en clases, así que decidí dedicar parte de la sesión a abordar este problema. Me pareció interesante mostrar en vivo y en directo cómo enfrentaría el desafío y las dificultades que van apareciendo. Y sobre todo, mostrar que fallar, estar mirando la documentación de las funciones y buscar en Google son parte central del proceso.
@@ -47,7 +47,7 @@ Hay ciertas preguntas que tenemos que hacernos antes de "escrapear" un sitio web
 1. Mirar los términos de uso del sitio web. En algunos casos se explicita que no está autorizada la utilización de herramientas de extracción de datos. Aquí, como ejemplo, está lo que dicen las condiciones de uso de Amazon, que prohiben ese tipo de técnicas:
 
 <p align="center">
-![](/posts/scraping-imagenes-no-accesibles_files/terminos-uso-amazon.png)
+![](/posts/imagenes-no-accesibles_files/terminos-uso-amazon.png)
 </p>
 
 2. Si vemos que los términos de uso nos dicen que es posible extraer datos (o si en los términos de uso no dice explícitamente que no podemos hacerlo), tenemos que revisar luego el archivo `robots.txt`. Encontraremos ahí información importante sobre cómo podemos interactuar con el sitio web. El paquete [{robotstxt}](https://docs.ropensci.org/robotstxt/) incluye algunas funciones que permiten revisar este archivo. En el caso de Wikipedia, nos pide que nos portemos bien y no vayamos muy rápido (por ejemplo, si estuviésemos extrayendo datos de varias páginas a la vez). 
@@ -62,7 +62,7 @@ En este caso solo queremos información de una página, así que no es necesario
 Algo que siempre me ha resultado útil al procesar datos es imaginarme cómo esperaría que se viera el resultado final. En este caso, cómo imagino el _data frame_ resultante luego de escrapear la página y limpiar y ordenar los datos. Lo que queremos es tener una fila por cada lugar no accesible y que el país sea una variable. Así que ese día en la clase dibujé algo así en la pizarra:
 
 <p align="center">
-![](/posts/scraping-imagenes-no-accesibles_files/idea.JPG)
+![](/posts/imagenes-no-accesibles_files/idea.JPG)
 </p>
 
 Tener esta imagen inicial me guía al decidir cómo extraer y transformar los datos. Por ejemplo, me permite darme cuenta que necesito escrapear tanto las tablas como los nombres de países, y que luego tengo que buscar una forma de unir todo en un solo _data frame_.
@@ -73,13 +73,13 @@ Lo primero, entonces, es saber qué exactamente es lo tengo que escrapear de esa
 Al revisar, podemos ver que los nombres de los países están en `h4`:
 
 <p align="center">
-![](/posts/scraping-imagenes-no-accesibles_files/div-h4.png){width=80%}
+![](/posts/imagenes-no-accesibles_files/div-h4.png){width=80%}
 </p>
 
 Las tablas, como cabría esperar, están en `table`.
 
 <p align="center">
-![](/posts/scraping-imagenes-no-accesibles_files/div-table.png){width=80%}
+![](/posts/imagenes-no-accesibles_files/div-table.png){width=80%}
 </p>
 
 Ahora sí, vamos a R.
@@ -165,7 +165,7 @@ length(tablas)
 Si miramos nuestro objeto con `View(tablas)`, podemos hacernos una mejor idea de lo que hay en su interior.
 
 <p align="center">
-![](/posts/scraping-imagenes-no-accesibles_files/view_tablas.png)
+![](/posts/imagenes-no-accesibles_files/view_tablas.png)
 </p>
 
 ### Juntemos todo en un tibble
@@ -361,7 +361,7 @@ La opción por defecto de Leaflet es trabajar con los mapas de OpenStreetMap. Lo
 Cuando estaba escribiendo este post intenté nuevamente extraer latitud y longitud usando una expresión regular. Y nuevamente fracasé. Pero al menos descubrí qué era lo que pasaba. En algún momento copié y pegué esos valores fuera de un _chunk_ de código y lo que vi fue esto:
 
 <p align="center">
-![](/posts/scraping-imagenes-no-accesibles_files/caracteres-invisibles.png)
+![](/posts/imagenes-no-accesibles_files/caracteres-invisibles.png)
 </p>
 ¡Eso son los caracteres misteriosos!
 
