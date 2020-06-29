@@ -40,7 +40,7 @@ Algunas de las cosas que mostraremos:
 * cómo usar expresiones regulares para limpiar datos
 * cómo hacer un mapa con el paquete {leaflet}
 
-### ¿Podemos "escrapear" Wikipedia? :thinking_face:
+### ¿Podemos "escrapear" Wikipedia?
 
 Hay ciertas preguntas que tenemos que hacernos antes de "escrapear" un sitio web. Obviamente, hay preguntas técnicas: ¿es viable extraer la información que está ahí? ¿Qué paquetes necesito para hacerlo? Pero también hay una pregunta ética: ¿puedo hacerlo? Para responder esta última pregunta tenemos que hacer dos cosas:
 
@@ -366,7 +366,7 @@ Cuando estaba escribiendo este post intenté nuevamente extraer latitud y longit
 ¡Eso son los caracteres misteriosos!
 
 
-### Enigma sin resolver: Tantauco :face_with_raised_eyebrow:
+### Enigma sin resolver: Tantauco :unamused:
 
 En Sudamérica, el único lugar que aparece en esta lista es Tantauco, un parque nacional privado administrado por la Fundación Futuro, cuyo [directorio](http://www.fundacionfuturo.cl/nosotros/equipo/) está conformado por la familia del actual presidente, Sebastián Piñera. ¿Por qué hay una zona cuya imagen satelital no es accesible?¿Qué hay ahí que no podemos ver?
 
