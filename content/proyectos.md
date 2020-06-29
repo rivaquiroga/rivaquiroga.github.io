@@ -10,7 +10,7 @@ Algunos de los proyectos en los que estoy actualmente involucrada:
 * [LatinR](https://latin-r.com) (co-fundadora/chair)
 * [R para Ciencia de Datos](https://es.r4ds.hadley.nz/) (editora/traductora)
 * [paquete de R {datos}](https://cienciadedatos.github.io/datos/):package: (desarrolladora)
-* [#datosdemiéRcoles](https://github.com/cienciadedatos/datos-de-miercoles) (organizadora)
+* [#datosdemiéRcoles](https://github.com/cienciadedatos/datos-de-miercoles) y [#30díasdegráficos](https://twitter.com/R4DS_es/status/1259611323069071360) (organizadora)
 * Un doctorado en Lingüística (estudiante :blue_book:)
 
 ___________________________________________
@@ -24,5 +24,5 @@ Some of the projects in which I am currently involved:
 * [LatinR](https://latin-r.com) (co-founder/chair)
 * [R para Ciencia de Datos](https://es.r4ds.hadley.nz/) (editor/translator)
 * [{datos} R package](https://cienciadedatos.github.io/datos/):package: (developer)
-* [#datosdemiéRcoles](https://github.com/cienciadedatos/datos-de-miercoles) (organizer)
+* [#datosdemiéRcoles](https://github.com/cienciadedatos/datos-de-miercoles) y [#30díasdegráficos](https://twitter.com/R4DS_es/status/1259611323069071360) (organizer) 
 * A PhD in Linguistics (student :blue_book:)

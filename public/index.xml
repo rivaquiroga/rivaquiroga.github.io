@@ -6,10 +6,19 @@
     <description>Recent content on riva quiroga</description>
     <generator>Hugo -- gohugo.io</generator>
     <copyright>&lt;a href=&#34;https://creativecommons.org/licenses/by-nc/4.0/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;CC BY-NC 4.0&lt;/a&gt;</copyright>
-    <lastBuildDate>Sun, 03 May 2020 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 30 Jun 2020 00:00:00 +0000</lastBuildDate>
     
 	<atom:link href="/index.xml" rel="self" type="application/rss+xml" />
     
+    
+    <item>
+      <title>Imágenes satelitales no accesibles al público: un tutorial sobre web scraping &#43; un mapa</title>
+      <link>/post/2020/06/imagenes-satelitales-no-accesibles/</link>
+      <pubDate>Tue, 30 Jun 2020 00:00:00 +0000</pubDate>
+      
+      <guid>/post/2020/06/imagenes-satelitales-no-accesibles/</guid>
+      <description>El año pasado dicté un curso de introducción al análisis de datos con R para estudiantes de Periodismo. Dos estudiantes del curso, V. y F., me preguntaron un día si era posible extraer los datos que estaban en esta entrada de Wikipedia sobre imágenes satelitales que no son accesibles al público. En ella hay una lista de países con zonas que aparecen borrosas o pixeladas en Google Maps.</description>
+    </item>
     
     <item>
       <title>Lobby en el Senado. Parte 1: extracción de los registros de audiencias</title>
@@ -38,8 +47,8 @@ En esta segunda parte, revisaremos algunas estrategias para hacer búsquedas en 
       
       <guid>/proyectos/</guid>
       <description>proyectos Algunos de los proyectos en los que estoy actualmente involucrada:
- RLadies Santiago &amp;amp; Valparaíso (co-fundadora/organizadora) Programming Historian (editora) LatinR (co-fundadora/chair) R para Ciencia de Datos (editora/traductora) paquete de R {datos}📦 (desarrolladora) #datosdemiéRcoles (organizadora) Un doctorado en Lingüística (estudiante 📘)   projects Some of the projects in which I am currently involved:
- RLadies Santiago &amp;amp; Valparaíso (co-founder/organizer) Programming Historian (editor) LatinR (co-founder/chair) R para Ciencia de Datos (editor/translator) {datos} R package📦 (developer) #datosdemiéRcoles (organizer) A PhD in Linguistics (student 📘)  </description>
+ RLadies Santiago &amp;amp; Valparaíso (co-fundadora/organizadora) Programming Historian (editora) LatinR (co-fundadora/chair) R para Ciencia de Datos (editora/traductora) paquete de R {datos}📦 (desarrolladora) #datosdemiéRcoles y #30díasdegráficos (organizadora) Un doctorado en Lingüística (estudiante 📘)   projects Some of the projects in which I am currently involved:
+ RLadies Santiago &amp;amp; Valparaíso (co-founder/organizer) Programming Historian (editor) LatinR (co-founder/chair) R para Ciencia de Datos (editor/translator) {datos} R package📦 (developer) #datosdemiéRcoles y #30díasdegráficos (organizer) A PhD in Linguistics (student 📘)  </description>
     </item>
     
     <item>
@@ -67,7 +76,7 @@ I used to be a Spanish highschool teacher 🍎</description>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>/charlas/</guid>
-      <description>2020  &amp;ldquo;The development of {datos} package for the R4DS Spanish translation&amp;rdquo; | rstudio::conf 2020 | january  2019  &amp;ldquo;Reseña sobre la conferencia UseR! 2019&amp;rdquo; | RLadies Santiago | julio &amp;ldquo;Translating datasets using {datalang}: the development of {datos} package for the R4DS Spanish translation&amp;rdquo; | UserR!2019 | Toulouse, France | july &amp;ldquo;Como hacer R más accesible para la comunidad hispanoparlante: el desarrollo del paquete {datos}&amp;quot; | Grupo de Usuarios de R de Santiago | junio Iniciativas de la comunidad de R en Chile y Latinoamérica | Facultad de Ciencias Sociales, Universidad de Concepción | enero  2018  &amp;ldquo;Cómo hacer cosas con palabras: aprender a programar con un enfoque comunicativo&amp;rdquo; | StarsConf] | Santiago, Chile | noviembre | [video] &amp;ldquo;Visualización de patrones lingüísticos en discursos políticos&amp;rdquo; | VisDatos | Santiago, Chile | enero | [video] | [publicación]  </description>
+      <description>2020  &amp;ldquo;The development of {datos} package for the R4DS Spanish translation&amp;rdquo; | rstudio::conf 2020 | San Francisco, EE. UU. | enero  2019  &amp;ldquo;Translating datasets using {datalang}: the development of {datos} package for the R4DS Spanish translation&amp;rdquo; | UserR!2019 | Toulouse, France | july Iniciativas de la comunidad de R en Chile y Latinoamérica | Facultad de Ciencias Sociales, Universidad de Concepción | enero  2018  &amp;ldquo;Cómo hacer cosas con palabras: aprender a programar con un enfoque comunicativo&amp;rdquo; | StarsConf] | Santiago, Chile | noviembre | [video] &amp;ldquo;Visualización de patrones lingüísticos en discursos políticos&amp;rdquo; | VisDatos | Santiago, Chile | enero | [video] | [publicación]  </description>
     </item>
     
   </channel>
