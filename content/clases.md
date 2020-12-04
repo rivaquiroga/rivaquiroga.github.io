@@ -5,16 +5,20 @@ title: docencia / teaching
 ## 2020
 
 ## cursos y módulos
+* _Text Mining_ (Diplomado en Data Science, Facultad de Matemáticas UC)
+* _Programación en R para Periodistas_ (Carrera de Periodismo UDP)
+* _Habilidades Comunicativas para Estadísticos_ (Carrera de Estadística UC)
 * _Introducción al análisis y visualización de datos con R para Ciencias Sociales y Humanidades_ (Magíster en Investigación Social y Desarrollo, UdeC, temporada de verano) | marzo
 
 ## talleres / workshops
+* _Expresiones regulares para la limpieza y transformación de datos_. Taller realizado en el marco de [LatinR: conferencia latinoamericana sobre el uso de R en investigación y desarrollo](https://latin-r.com/) | octubre
 * _Análisis de Textos usando R_. Taller en línea de tres sesiones desarrollado en el marco de la "Maratón de Data Science" organizada por [DataUC](http://datascience.uc.cl/) | abril
 
 
 ## 2019
 
 ## cursos y módulos
-* _Text Mining_ (Diplomado en Data Science UC)
+* _Text Mining_ (Diplomado en Data Science, Facultad de Matemáticas UC)
 * _Visualización de Datos Textuales_ (Diplomado en Visualización de Datos UC)
 * _Habilidades Comunicativas para Estadísticos_ (Carrera de Estadística UC)
 * [_Programación en R para Periodistas_](https://r-periodismo2019.netlify.com/) (Carrera de Periodismo UDP)
