@@ -1572,7 +1572,7 @@ Para lograr esto, utilizaremos la función <code>separate_rows()</code> del paqu
 ## 5 Munoz, Victoria; Amigo Bravo, Claudia Andrea; Montecinos, Erika; Benado Verga…
 ## 6 Espinosa Ábalos, Cristian; TOLEDO MORENO, LUIS ALEJANDRO; Lagos, Patricio; FI…</code></pre>
 <p>Además de separar los nombres, los convertiremos a formato título, es decir, haremos que la inicial de cada palabra esté en mayúscula. ¿Por qué hacemos esto? Porque como estos son datos que se ingresan manualmente, nada asegura que todas las personas lo hagan utilizando el mismo criterio. A veces aparecen con mayúscula inicial, otras solo con MAYÚSCULAS y otras solo con minúsculas. Al utilizar la función <code>str_to_title()</code> nos aseguramos que todos los nombres queden escritos del mismo modo y así podamos sumarlos.
-⚠ADVERTENCIA⚠: esto no resuelve errores de tipeo. Tampoco que a unas veces las personas se hayan registrado con el primer apellido y otras con los dos.</p>
+⚠️ADVERTENCIA⚠️: esto no resuelve errores de tipeo. Tampoco que a unas veces las personas se hayan registrado con el primer apellido y otras con los dos.</p>
 <p>Exploremos quiénes son las cinco personas que han participado en más reuniones desde 2014:</p>
 <pre class="r"><code>reuniones %&gt;% 
   separate_rows(asistentes, sep = &quot;; &quot;) %&gt;% 

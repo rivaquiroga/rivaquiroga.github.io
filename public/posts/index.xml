@@ -64,7 +64,7 @@
 <p>En este caso solo queremos información de una página, así que no es necesario tomar precauciones sobre la velocidad de las peticiones. Pero si quisiéramos extraer información de varias páginas, tendríamos que tomar alguna precaución al respecto.</p>
 </div>
 <div id="antes-de-empezar-cómo-espero-que-se-vean-los-datos-al-final-del-proceso-pencil2" class="section level3">
-<h3>Antes de empezar: ¿cómo espero que se vean los datos al final del proceso? ✏</h3>
+<h3>Antes de empezar: ¿cómo espero que se vean los datos al final del proceso? ✏️</h3>
 <p>Algo que siempre me ha resultado útil al procesar datos es imaginarme cómo esperaría que se viera el resultado final. En este caso, cómo imagino el <em>data frame</em> resultante luego de escrapear la página y limpiar y ordenar los datos. Lo que queremos es tener una fila por cada lugar no accesible y que el país sea una variable. Así que ese día en la clase dibujé algo así en la pizarra:</p>
 <p align="center">
 <img src="/posts/imagenes-no-accesibles_files/idea.JPG" style="width:60.0%" />
@@ -209,7 +209,7 @@ names(no_accesibles)</code></pre>
 <pre><code>## [1] &quot;pais&quot;        &quot;coordenadas&quot; &quot;area_lugar&quot;  &quot;explicacion&quot; &quot;enlace&quot;</code></pre>
 </div>
 <div id="separar-columnas-scissors" class="section level2">
-<h2>Separar columnas ✂</h2>
+<h2>Separar columnas ✂️</h2>
 <p>Actualmente, la columa <code>coordenadas</code> tiene tres tipos de información distinta: las coordenadas en formato grados-minutos-segundos, la latitud-longitud y el nombre del lugar en inglés (o en su lengua original, en algunos casos).</p>
 <pre><code>## # A tibble: 67 x 1
 ##    coordenadas                                                                  
@@ -375,7 +375,7 @@ head(no_accesibles)</code></pre>
 <p>🎉</p>
 <p>Todo listo.</p>
 <div id="el-momento-emocionante-de-la-clase-el-mapa-world_map" class="section level3">
-<h3>El momento emocionante de la clase: el mapa 🗺</h3>
+<h3>El momento emocionante de la clase: el mapa 🗺️</h3>
 <p>Nunca había hecho un mapa en R. Así que hice lo que siempre hago cuando no sé hacer algo: buscar en Google. Tomé un ejemplo de la documentación del paquete {leaflet} que incluía la opción de <em>popup</em> para que apareciera el nombre del lugar al hacer clic, y lo adapté a nuestras variables. Para que apareciera tanto el nombre como la explicación, uní esas dos variables en una sola antes de crear el mapa.</p>
 <p>No sé cual es su experiencia vital con R, pero a mí las cosas nunca me funcionan la primera vez que las intento. Así que cuando ejecuté el código y todo funcionó, mi reacción fue:</p>
 <p align="center">
@@ -475,7 +475,7 @@ head(reuniones)</code></pre>
 Antes de analizarla, tenemos que hacer un par de arreglos.</p>
 </div>
 <div id="unificar-el-nombre-de-las-variables-pencil2" class="section level3">
-<h3>Unificar el nombre de las variables ✏</h3>
+<h3>Unificar el nombre de las variables ✏️</h3>
 <p>Si miramos la tabla anterior, veremos que no hay consistencia en el uso de mayúsculas y minúsculas en los nombres de las variables. Además, algunas de ellas tienen espacios en el nombre, lo que nos forzaría a rodearlas de tildes graves cuando queramos mencionarlas en nuestro código (así: <code>`Sujeto pasivo`</code>).</p>
 <p>Para resolver esto, usaremos la función <code>clean_names()</code> del paquete {janitor} que, como su nombre lo indica, sirve precisamente para limpiar nombres. La opción por defecto es <em>snake case</em>, es decir, todo en minúsculas y las palabras separadas por un guión bajo (así: <code>sujeto_pasivo</code>). Rescribiremos nuestro objeto y luego chequearemos que quedó todo bien con la función <code>names()</code>, que imprime los nombres de las variables de un set de datos.</p>
 <pre class="r"><code>reuniones &lt;- clean_names(reuniones)
@@ -485,7 +485,7 @@ names(reuniones)</code></pre>
 <p>¡Listo!</p>
 </div>
 <div id="separar-las-variables-de-la-segunda-columna-scissors" class="section level3">
-<h3>Separar las variables de la segunda columna ✂</h3>
+<h3>Separar las variables de la segunda columna ✂️</h3>
 <p>La segunda columna de nuestro <em>data frame</em> tiene tres variables juntas: la fecha de la reunión, su duración en minutos y el lugar en que se llevó a cabo. Tal como está no nos sirve de mucho. Por ejemplo, no podemos filtrar con facilidad por fecha, ni tampoco podemos explorar la duración de las reuniones.</p>
 <p>Para resolver todo esto, lo primero que tendríamos que hacer es separar las variables, para que cada una tenga su propia columna. Para ello, podemos utilizar la función <code>separate()</code> del paquete {tidyr}. En esta función tenemos que indicar la columna que queremos separar, cómo queremos que se llamen las columnas nuevas y cuál es el patrón que separa los datos correspondientes a cada variable. Afortunadamente, hay un patrón. En principio podría parecernos que solo hay un espacio entre cada uno de estos datos (lo que no sería útil, porque no sería un patrón exclusivo para separar cada variable). Sin embargo, si miramos con atención, veremos que son dos espacios:</p>
 <p><img src="/posts/scraping-audiencias-senado-parte-1.es_files/dos-espacios.JPG" /></p>
@@ -506,7 +506,7 @@ names(reuniones)</code></pre>
 ##  9 Coloma Correa… 2020-… 15 Min.  Oficin… &quot;El Centr… SILVA ARANE… Centro de Est…
 ## 10 Bianchi Chele… 2020-… 30 Min.  piso 9… &quot;artículo… Guzmán ponc… Asociacion de…
 ## # … with 3,371 more rows</code></pre>
-<p>¡Funciona! Sin embargo, obtuvimos una ⚠advertencia⚠:</p>
+<p>¡Funciona! Sin embargo, obtuvimos una ⚠️advertencia⚠️:</p>
 <pre><code>## Warning: Expected 3 pieces. Additional pieces discarded in 48 rows [56, 63, 74,
 ## 87, 224, 234, 242, 464, 474, 502, 529, 553, 580, 642, 651, 721, 765, 775, 875,
 ## 893, ...].</code></pre>
@@ -2066,7 +2066,7 @@ Para lograr esto, utilizaremos la función <code>separate_rows()</code> del paqu
 ## 5 Munoz, Victoria; Amigo Bravo, Claudia Andrea; Montecinos, Erika; Benado Verga…
 ## 6 Espinosa Ábalos, Cristian; TOLEDO MORENO, LUIS ALEJANDRO; Lagos, Patricio; FI…</code></pre>
 <p>Además de separar los nombres, los convertiremos a formato título, es decir, haremos que la inicial de cada palabra esté en mayúscula. ¿Por qué hacemos esto? Porque como estos son datos que se ingresan manualmente, nada asegura que todas las personas lo hagan utilizando el mismo criterio. A veces aparecen con mayúscula inicial, otras solo con MAYÚSCULAS y otras solo con minúsculas. Al utilizar la función <code>str_to_title()</code> nos aseguramos que todos los nombres queden escritos del mismo modo y así podamos sumarlos.
-⚠ADVERTENCIA⚠: esto no resuelve errores de tipeo. Tampoco que a unas veces las personas se hayan registrado con el primer apellido y otras con los dos.</p>
+⚠️ADVERTENCIA⚠️: esto no resuelve errores de tipeo. Tampoco que a unas veces las personas se hayan registrado con el primer apellido y otras con los dos.</p>
 <p>Exploremos quiénes son las cinco personas que han participado en más reuniones desde 2014:</p>
 <pre class="r"><code>reuniones %&gt;% 
   separate_rows(asistentes, sep = &quot;; &quot;) %&gt;% 

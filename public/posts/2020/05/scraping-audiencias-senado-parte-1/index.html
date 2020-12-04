@@ -184,7 +184,7 @@ head(reuniones)</code></pre>
 Antes de analizarla, tenemos que hacer un par de arreglos.</p>
 </div>
 <div id="unificar-el-nombre-de-las-variables-pencil2" class="section level3">
-<h3>Unificar el nombre de las variables ✏</h3>
+<h3>Unificar el nombre de las variables ✏️</h3>
 <p>Si miramos la tabla anterior, veremos que no hay consistencia en el uso de mayúsculas y minúsculas en los nombres de las variables. Además, algunas de ellas tienen espacios en el nombre, lo que nos forzaría a rodearlas de tildes graves cuando queramos mencionarlas en nuestro código (así: <code>`Sujeto pasivo`</code>).</p>
 <p>Para resolver esto, usaremos la función <code>clean_names()</code> del paquete {janitor} que, como su nombre lo indica, sirve precisamente para limpiar nombres. La opción por defecto es <em>snake case</em>, es decir, todo en minúsculas y las palabras separadas por un guión bajo (así: <code>sujeto_pasivo</code>). Rescribiremos nuestro objeto y luego chequearemos que quedó todo bien con la función <code>names()</code>, que imprime los nombres de las variables de un set de datos.</p>
 <pre class="r"><code>reuniones &lt;- clean_names(reuniones)
@@ -194,7 +194,7 @@ names(reuniones)</code></pre>
 <p>¡Listo!</p>
 </div>
 <div id="separar-las-variables-de-la-segunda-columna-scissors" class="section level3">
-<h3>Separar las variables de la segunda columna ✂</h3>
+<h3>Separar las variables de la segunda columna ✂️</h3>
 <p>La segunda columna de nuestro <em>data frame</em> tiene tres variables juntas: la fecha de la reunión, su duración en minutos y el lugar en que se llevó a cabo. Tal como está no nos sirve de mucho. Por ejemplo, no podemos filtrar con facilidad por fecha, ni tampoco podemos explorar la duración de las reuniones.</p>
 <p>Para resolver todo esto, lo primero que tendríamos que hacer es separar las variables, para que cada una tenga su propia columna. Para ello, podemos utilizar la función <code>separate()</code> del paquete {tidyr}. En esta función tenemos que indicar la columna que queremos separar, cómo queremos que se llamen las columnas nuevas y cuál es el patrón que separa los datos correspondientes a cada variable. Afortunadamente, hay un patrón. En principio podría parecernos que solo hay un espacio entre cada uno de estos datos (lo que no sería útil, porque no sería un patrón exclusivo para separar cada variable). Sin embargo, si miramos con atención, veremos que son dos espacios:</p>
 <p><img src="/posts/scraping-audiencias-senado-parte-1.es_files/dos-espacios.JPG" /></p>
@@ -215,7 +215,7 @@ names(reuniones)</code></pre>
 ##  9 Coloma Correa… 2020-… 15 Min.  Oficin… &quot;El Centr… SILVA ARANE… Centro de Est…
 ## 10 Bianchi Chele… 2020-… 30 Min.  piso 9… &quot;artículo… Guzmán ponc… Asociacion de…
 ## # … with 3,371 more rows</code></pre>
-<p>¡Funciona! Sin embargo, obtuvimos una ⚠advertencia⚠:</p>
+<p>¡Funciona! Sin embargo, obtuvimos una ⚠️advertencia⚠️:</p>
 <pre><code>## Warning: Expected 3 pieces. Additional pieces discarded in 48 rows [56, 63, 74,
 ## 87, 224, 234, 242, 464, 474, 502, 529, 553, 580, 642, 651, 721, 765, 775, 875,
 ## 893, ...].</code></pre>

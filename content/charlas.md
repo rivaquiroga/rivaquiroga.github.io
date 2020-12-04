@@ -3,6 +3,7 @@ title: presentaciones / talks
 ---
 
 ## 2020
+* "Aprender a programar viniendo de cualquier parte" | [WIDS: Women in Data Science UC](https://midas.mat.uc.cl/wids/) | octubre
 * "The development of {datos} package for the R4DS Spanish translation" | [**rstudio::conf 2020**](https://rstudio.com/speakers/riva-quiroga/) | San Francisco, EE. UU. | enero
 
 

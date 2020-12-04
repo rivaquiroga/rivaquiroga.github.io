@@ -172,7 +172,7 @@
 <p>En este caso solo queremos información de una página, así que no es necesario tomar precauciones sobre la velocidad de las peticiones. Pero si quisiéramos extraer información de varias páginas, tendríamos que tomar alguna precaución al respecto.</p>
 </div>
 <div id="antes-de-empezar-cómo-espero-que-se-vean-los-datos-al-final-del-proceso-pencil2" class="section level3">
-<h3>Antes de empezar: ¿cómo espero que se vean los datos al final del proceso? ✏</h3>
+<h3>Antes de empezar: ¿cómo espero que se vean los datos al final del proceso? ✏️</h3>
 <p>Algo que siempre me ha resultado útil al procesar datos es imaginarme cómo esperaría que se viera el resultado final. En este caso, cómo imagino el <em>data frame</em> resultante luego de escrapear la página y limpiar y ordenar los datos. Lo que queremos es tener una fila por cada lugar no accesible y que el país sea una variable. Así que ese día en la clase dibujé algo así en la pizarra:</p>
 <p align="center">
 <img src="/posts/imagenes-no-accesibles_files/idea.JPG" style="width:60.0%" />
@@ -317,7 +317,7 @@ names(no_accesibles)</code></pre>
 <pre><code>## [1] &quot;pais&quot;        &quot;coordenadas&quot; &quot;area_lugar&quot;  &quot;explicacion&quot; &quot;enlace&quot;</code></pre>
 </div>
 <div id="separar-columnas-scissors" class="section level2">
-<h2>Separar columnas ✂</h2>
+<h2>Separar columnas ✂️</h2>
 <p>Actualmente, la columa <code>coordenadas</code> tiene tres tipos de información distinta: las coordenadas en formato grados-minutos-segundos, la latitud-longitud y el nombre del lugar en inglés (o en su lengua original, en algunos casos).</p>
 <pre><code>## # A tibble: 67 x 1
 ##    coordenadas                                                                  
@@ -483,7 +483,7 @@ head(no_accesibles)</code></pre>
 <p>🎉</p>
 <p>Todo listo.</p>
 <div id="el-momento-emocionante-de-la-clase-el-mapa-world_map" class="section level3">
-<h3>El momento emocionante de la clase: el mapa 🗺</h3>
+<h3>El momento emocionante de la clase: el mapa 🗺️</h3>
 <p>Nunca había hecho un mapa en R. Así que hice lo que siempre hago cuando no sé hacer algo: buscar en Google. Tomé un ejemplo de la documentación del paquete {leaflet} que incluía la opción de <em>popup</em> para que apareciera el nombre del lugar al hacer clic, y lo adapté a nuestras variables. Para que apareciera tanto el nombre como la explicación, uní esas dos variables en una sola antes de crear el mapa.</p>
 <p>No sé cual es su experiencia vital con R, pero a mí las cosas nunca me funcionan la primera vez que las intento. Así que cuando ejecuté el código y todo funcionó, mi reacción fue:</p>
 <p align="center">
