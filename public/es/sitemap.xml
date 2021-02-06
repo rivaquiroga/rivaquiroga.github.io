@@ -3,100 +3,100 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   
   <url>
-    <loc>/tags/datos-espaciales/</loc>
+    <loc>https://rivaquiroga.cl/tags/datos-espaciales/</loc>
     <lastmod>2020-06-29T00:00:00+00:00</lastmod>
   </url>
   
   <url>
-    <loc>/posts/2020/06/imagenes-satelitales-no-accesibles/</loc>
+    <loc>https://rivaquiroga.cl/posts/2020/06/imagenes-satelitales-no-accesibles/</loc>
     <lastmod>2020-06-29T00:00:00+00:00</lastmod>
   </url>
   
   <url>
-    <loc>/posts/</loc>
+    <loc>https://rivaquiroga.cl/posts/</loc>
     <lastmod>2020-06-29T00:00:00+00:00</lastmod>
   </url>
   
   <url>
-    <loc>/</loc>
-    <lastmod>2020-06-29T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="/en/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="es"
-                href="/"
-                />
-  </url>
-  
-  <url>
-    <loc>/tags/</loc>
+    <loc>https://rivaquiroga.cl/</loc>
     <lastmod>2020-06-29T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/en/tags/"
+                href="https://rivaquiroga.cl/en/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="es"
-                href="/tags/"
+                href="https://rivaquiroga.cl/"
                 />
   </url>
   
   <url>
-    <loc>/tags/web-scraping/</loc>
+    <loc>https://rivaquiroga.cl/tags/</loc>
+    <lastmod>2020-06-29T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://rivaquiroga.cl/en/tags/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="es"
+                href="https://rivaquiroga.cl/tags/"
+                />
+  </url>
+  
+  <url>
+    <loc>https://rivaquiroga.cl/tags/web-scraping/</loc>
     <lastmod>2020-06-29T00:00:00+00:00</lastmod>
   </url>
   
   <url>
-    <loc>/categories/</loc>
+    <loc>https://rivaquiroga.cl/categories/</loc>
     <lastmod>2020-05-03T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="/en/categories/"
+                href="https://rivaquiroga.cl/en/categories/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="es"
-                href="/categories/"
+                href="https://rivaquiroga.cl/categories/"
                 />
   </url>
   
   <url>
-    <loc>/posts/2020/05/scraping-audiencias-senado-parte-1/</loc>
+    <loc>https://rivaquiroga.cl/posts/2020/05/scraping-audiencias-senado-parte-1/</loc>
     <lastmod>2020-05-03T00:00:00+00:00</lastmod>
   </url>
   
   <url>
-    <loc>/posts/2020/05/scraping-audiencias-senado-parte-2/</loc>
+    <loc>https://rivaquiroga.cl/posts/2020/05/scraping-audiencias-senado-parte-2/</loc>
     <lastmod>2020-05-03T00:00:00+00:00</lastmod>
   </url>
   
   <url>
-    <loc>/categories/r/</loc>
+    <loc>https://rivaquiroga.cl/categories/r/</loc>
     <lastmod>2020-05-03T00:00:00+00:00</lastmod>
   </url>
   
   <url>
-    <loc>/proyectos/</loc>
+    <loc>https://rivaquiroga.cl/proyectos/</loc>
     <lastmod>2019-09-07T00:00:00+00:00</lastmod>
   </url>
   
   <url>
-    <loc>/acerca/</loc>
+    <loc>https://rivaquiroga.cl/acerca/</loc>
   </url>
   
   <url>
-    <loc>/clases/</loc>
+    <loc>https://rivaquiroga.cl/clases/</loc>
   </url>
   
   <url>
-    <loc>/charlas/</loc>
+    <loc>https://rivaquiroga.cl/charlas/</loc>
   </url>
   
 </urlset>
