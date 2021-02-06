@@ -19,10 +19,10 @@ ___________________________________________
 
 Some of the projects in which I am currently involved:
 
-* [RLadies Santiago](https://meetup.com/rladies-scl) [& Valparaíso](https://meetup.com/rladies-scl) (co-founder/organizer)
 * [Programming Historian](https://programminghistorian.org/) (editor)
+* [RLadies Santiago](https://meetup.com/rladies-scl) [& Valparaíso](https://meetup.com/rladies-scl) (co-founder/organizer)
 * [LatinR](https://latin-r.com) (co-founder/chair)
 * [R para Ciencia de Datos](https://es.r4ds.hadley.nz/) (editor/translator)
-* [{datos} R package](https://cienciadedatos.github.io/datos/):package: (developer)
+* [{datos}](https://cienciadedatos.github.io/datos/) & [{guaguas}](https://github.com/rivaquiroga/guaguas) R packages :package: (developer)
 * [#datosdemiéRcoles](https://github.com/cienciadedatos/datos-de-miercoles) y [#30díasdegráficos](https://twitter.com/R4DS_es/status/1259611323069071360) (organizer) 
 * A PhD in Linguistics (student :blue_book:)

@@ -10,7 +10,7 @@
     content="El año pasado dicté un curso de introducción al análisis de datos con R para estudiantes de Periodismo. Dos estudiantes del curso, V. y F., me preguntaron un día si era posible extraer los datos que estaban en esta entrada de Wikipedia sobre imágenes satelitales que no son accesibles al público. En ella hay una lista de países con zonas que aparecen borrosas o pixeladas en Google Maps." />
 <meta name="keywords" content="" />
 <meta name="robots" content="noodp" />
-<link rel="canonical" href="/posts/2020/06/imagenes-satelitales-no-accesibles/" />
+<link rel="canonical" href="https://rivaquiroga.cl/posts/2020/06/imagenes-satelitales-no-accesibles/" />
 
 
 <title>
@@ -26,27 +26,28 @@
 
 
 
-<link rel="stylesheet" href="/main.min.9332f157fb6d9aad6647a409da5f8b25d7796d7190afb0450b0dce4021e4694d.css">
+<link rel="stylesheet" href="https://rivaquiroga.cl/main.min.9332f157fb6d9aad6647a409da5f8b25d7796d7190afb0450b0dce4021e4694d.css">
 
 
 
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#252627">
-<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="https://rivaquiroga.cl/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://rivaquiroga.cl/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://rivaquiroga.cl/favicon-16x16.png">
+<link rel="manifest" href="https://rivaquiroga.cl/site.webmanifest">
+<link rel="mask-icon" href="https://rivaquiroga.cl/safari-pinned-tab.svg" color="#252627">
+<link rel="shortcut icon" href="https://rivaquiroga.cl/favicon.ico">
 <meta name="theme-color" content="#252627"><meta itemprop="name" content="Imágenes satelitales no accesibles al público: un tutorial sobre web scraping &#43; un mapa">
 <meta itemprop="description" content="El año pasado dicté un curso de introducción al análisis de datos con R para estudiantes de Periodismo. Dos estudiantes del curso, V. y F., me preguntaron un día si era posible extraer los datos que estaban en esta entrada de Wikipedia sobre imágenes satelitales que no son accesibles al público. En ella hay una lista de países con zonas que aparecen borrosas o pixeladas en Google Maps.">
-<meta itemprop="datePublished" content="2020-06-29T00:00:00&#43;00:00" />
-<meta itemprop="dateModified" content="2020-06-29T00:00:00&#43;00:00" />
+<meta itemprop="datePublished" content="2020-06-29T00:00:00+00:00" />
+<meta itemprop="dateModified" content="2020-06-29T00:00:00+00:00" />
 <meta itemprop="wordCount" content="5356">
-<meta itemprop="image" content="/"/>
+<meta itemprop="image" content="https://rivaquiroga.cl/"/>
 
 
 
-<meta itemprop="keywords" content="web scraping,datos espaciales," /><meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="/"/>
+<meta itemprop="keywords" content="web scraping,datos espaciales," />
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://rivaquiroga.cl/"/>
 
 <meta name="twitter:title" content="Imágenes satelitales no accesibles al público: un tutorial sobre web scraping &#43; un mapa"/>
 <meta name="twitter:description" content="El año pasado dicté un curso de introducción al análisis de datos con R para estudiantes de Periodismo. Dos estudiantes del curso, V. y F., me preguntaron un día si era posible extraer los datos que estaban en esta entrada de Wikipedia sobre imágenes satelitales que no son accesibles al público. En ella hay una lista de países con zonas que aparecen borrosas o pixeladas en Google Maps."/>
@@ -68,7 +69,7 @@
         <div class="container">
             <header class="header">
     <span class="header__inner">
-        <a href="/" style="text-decoration: none;">
+        <a href="https://rivaquiroga.cl/" style="text-decoration: none;">
     <div class="logo">
         
             <span class="logo__mark">></span>
@@ -82,7 +83,7 @@
         <span class="header__right">
             
                 <nav class="menu">
-    <ul class="menu__inner"><li><a href="/posts/">blog</a></li><li><a href="/proyectos/">proyectos/projects</a></li><li><a href="/clases/">docencia/teaching</a></li><li><a href="/charlas/">charlas/talks</a></li><li><a href="/acerca/">acerca de/about</a></li>
+    <ul class="menu__inner"><li><a href="https://rivaquiroga.cl/posts/">blog</a></li><li><a href="https://rivaquiroga.cl/proyectos/">proyectos/projects</a></li><li><a href="https://rivaquiroga.cl/clases/">docencia/teaching</a></li><li><a href="https://rivaquiroga.cl/charlas/">charlas/talks</a></li><li><a href="https://rivaquiroga.cl/acerca/">acerca de/about</a></li>
     </ul>
 </nav>
 
@@ -118,26 +119,26 @@
         </div>
 
         <article>
-            <h1 class="post-title"><a href="/posts/2020/06/imagenes-satelitales-no-accesibles/">Imágenes satelitales no accesibles al público: un tutorial sobre web scraping + un mapa</a></h1>
+            <h1 class="post-title"><a href="https://rivaquiroga.cl/posts/2020/06/imagenes-satelitales-no-accesibles/">Imágenes satelitales no accesibles al público: un tutorial sobre web scraping + un mapa</a></h1>
 
             
 
             <div class="post-content">
                 
-<script src="/rmarkdown-libs/htmlwidgets/htmlwidgets.js"></script>
-<script src="/rmarkdown-libs/jquery/jquery.min.js"></script>
-<link href="/rmarkdown-libs/leaflet/leaflet.css" rel="stylesheet" />
-<script src="/rmarkdown-libs/leaflet/leaflet.js"></script>
-<link href="/rmarkdown-libs/leafletfix/leafletfix.css" rel="stylesheet" />
-<script src="/rmarkdown-libs/Proj4Leaflet/proj4-compressed.js"></script>
-<script src="/rmarkdown-libs/Proj4Leaflet/proj4leaflet.js"></script>
-<link href="/rmarkdown-libs/rstudio_leaflet/rstudio_leaflet.css" rel="stylesheet" />
-<script src="/rmarkdown-libs/leaflet-binding/leaflet.js"></script>
+<script src="https://rivaquiroga.cl/rmarkdown-libs/htmlwidgets/htmlwidgets.js"></script>
+<script src="https://rivaquiroga.cl/rmarkdown-libs/jquery/jquery.min.js"></script>
+<link href="https://rivaquiroga.cl/rmarkdown-libs/leaflet/leaflet.css" rel="stylesheet" />
+<script src="https://rivaquiroga.cl/rmarkdown-libs/leaflet/leaflet.js"></script>
+<link href="https://rivaquiroga.cl/rmarkdown-libs/leafletfix/leafletfix.css" rel="stylesheet" />
+<script src="https://rivaquiroga.cl/rmarkdown-libs/Proj4Leaflet/proj4-compressed.js"></script>
+<script src="https://rivaquiroga.cl/rmarkdown-libs/Proj4Leaflet/proj4leaflet.js"></script>
+<link href="https://rivaquiroga.cl/rmarkdown-libs/rstudio_leaflet/rstudio_leaflet.css" rel="stylesheet" />
+<script src="https://rivaquiroga.cl/rmarkdown-libs/leaflet-binding/leaflet.js"></script>
 
 
 <p>El año pasado dicté un curso de introducción al análisis de datos con R para estudiantes de Periodismo. Dos estudiantes del curso, V. y F., me preguntaron un día si era posible extraer los datos que estaban en esta <a href="https://es.wikipedia.org/wiki/Anexo:Im%C3%A1genes_satelitales_no_accesibles_al_p%C3%BAblico">entrada de Wikipedia sobre imágenes satelitales que no son accesibles al público</a>. En ella hay una lista de países con zonas que aparecen borrosas o pixeladas en Google Maps. Para cada país se incluye una tabla con datos sobre esos lugares, como el nombre, la explicación y las coordenadas:</p>
 <p align="center">
-<img src="/posts/imagenes-no-accesibles_files/wikipedia.png" />
+<img src="https://rivaquiroga.cl/posts/imagenes-no-accesibles_files/wikipedia.png" />
 </p>
 <p>Cuando vi la página me pareció que se podría resolver de forma parecida a uno de los ejemplos de <em>web scraping</em> que habíamos visto en clases, así que decidí dedicar parte de la sesión a abordar este problema. Me pareció interesante mostrar en vivo y en directo cómo enfrentaría el desafío y las dificultades que van apareciendo. Y sobre todo, mostrar que fallar, estar mirando la documentación de las funciones y buscar en Google son parte central del proceso.</p>
 <p>En este post reconstruiré el paso a paso para extraer las tablas que aparecen en esa entrada de Wikipedia y visualizar los datos que ahí aparecen. Hay muchas páginas (de Wikipedia y otras) en que la información que queremos aparece repartida en más de una tabla. Así que el procedimiento que seguiremos acá podría adaptarse a otros casos similares.</p>
@@ -156,7 +157,7 @@
 <li>Mirar los términos de uso del sitio web. En algunos casos se explicita que no está autorizada la utilización de herramientas de extracción de datos. Aquí, como ejemplo, está lo que dicen las condiciones de uso de Amazon, que prohiben ese tipo de técnicas:</li>
 </ol>
 <p align="center">
-<img src="/posts/imagenes-no-accesibles_files/terminos-uso-amazon.png" />
+<img src="https://rivaquiroga.cl/posts/imagenes-no-accesibles_files/terminos-uso-amazon.png" />
 </p>
 <ol start="2" style="list-style-type: decimal">
 <li>Si vemos que los términos de uso nos dicen que es posible extraer datos (o si en los términos de uso no dice explícitamente que no podemos hacerlo), tenemos que revisar luego el archivo <code>robots.txt</code>. Encontraremos ahí información importante sobre cómo podemos interactuar con el sitio web. El paquete <a href="https://docs.ropensci.org/robotstxt/">{robotstxt}</a> incluye algunas funciones que permiten revisar este archivo. En el caso de Wikipedia, nos pide que nos portemos bien y no vayamos muy rápido (por ejemplo, si estuviésemos extrayendo datos de varias páginas a la vez).</li>
@@ -175,7 +176,7 @@
 <h3>Antes de empezar: ¿cómo espero que se vean los datos al final del proceso? ✏️</h3>
 <p>Algo que siempre me ha resultado útil al procesar datos es imaginarme cómo esperaría que se viera el resultado final. En este caso, cómo imagino el <em>data frame</em> resultante luego de escrapear la página y limpiar y ordenar los datos. Lo que queremos es tener una fila por cada lugar no accesible y que el país sea una variable. Así que ese día en la clase dibujé algo así en la pizarra:</p>
 <p align="center">
-<img src="/posts/imagenes-no-accesibles_files/idea.JPG" style="width:60.0%" />
+<img src="https://rivaquiroga.cl/posts/imagenes-no-accesibles_files/idea.JPG" style="width:60.0%" />
 </p>
 <p>Tener esta imagen inicial me guía al decidir cómo extraer y transformar los datos. Por ejemplo, me permite darme cuenta que necesito escrapear tanto las tablas como los nombres de países, y que luego tengo que buscar una forma de unir todo en un solo <em>data frame</em>.</p>
 </div>
@@ -184,11 +185,11 @@
 <p>Lo primero, entonces, es saber qué exactamente es lo tengo que escrapear de esa página de Wikipedia. <a href="https://selectorgadget.com/">Selector Gadget</a> es una extensión de Google Chrome que permite identificar las etiquetas html en un sitio web solo haciendo clic sobre el elemento que nos interesa.
 Al revisar, podemos ver que los nombres de los países están en <code>h4</code>:</p>
 <p align="center">
-<img src="/posts/imagenes-no-accesibles_files/div-h4.png" style="width:80.0%" />
+<img src="https://rivaquiroga.cl/posts/imagenes-no-accesibles_files/div-h4.png" style="width:80.0%" />
 </p>
 <p>Las tablas, como cabría esperar, están en <code>table</code>.</p>
 <p align="center">
-<img src="/posts/imagenes-no-accesibles_files/div-table.png" style="width:80.0%" />
+<img src="https://rivaquiroga.cl/posts/imagenes-no-accesibles_files/div-table.png" style="width:80.0%" />
 </p>
 <p>Ahora sí, vamos a R.</p>
 </div>
@@ -264,7 +265,7 @@ Como son pocos elementos, los podemos eliminar indicando su posición:</p>
 <pre><code>## [1] 19</code></pre>
 <p>Si miramos nuestro objeto con <code>View(tablas)</code>, podemos hacernos una mejor idea de lo que hay en su interior.</p>
 <p align="center">
-<img src="/posts/imagenes-no-accesibles_files/view_tablas.png" />
+<img src="https://rivaquiroga.cl/posts/imagenes-no-accesibles_files/view_tablas.png" />
 </p>
 </div>
 </div>
@@ -285,7 +286,7 @@ head(no_accesibles)</code></pre>
 ## 6 Turkmenistán &lt;df[,4] [1 × 4]&gt;</code></pre>
 <p>Pero ¿qué es esto? <code>no_accesibles</code> es un <em>data frame</em> que tiene otros <em>data frames</em> en su interior. El formato tibble imprime la columna <code>lugares</code> de esa manera compacta para que sea más fácil trabajar con este objeto. En la clase hice un dibujo así en la pizarra para explicar qué es lo que teníamos en este momento:</p>
 <p align="center">
-<img src="/posts/imagenes-no-accesibles_files/anidado.JPG" style="width:60.0%" />
+<img src="https://rivaquiroga.cl/posts/imagenes-no-accesibles_files/anidado.JPG" style="width:60.0%" />
 </p>
 </div>
 <div id="la-magia-de-unnest" class="section level3">
@@ -504,7 +505,7 @@ leaflet(no_accesibles) %&gt;%
 <h3>Enigma resuelto: los caracteres misteriosos</h3>
 <p>Cuando estaba escribiendo este post intenté nuevamente extraer latitud y longitud usando una expresión regular. Y nuevamente fracasé. Pero al menos descubrí qué era lo que pasaba. En algún momento copié y pegué esos valores fuera de un <em>chunk</em> de código y lo que vi fue esto:</p>
 <p align="center">
-<img src="/posts/imagenes-no-accesibles_files/caracteres-invisibles.png" />
+<img src="https://rivaquiroga.cl/posts/imagenes-no-accesibles_files/caracteres-invisibles.png" />
 </p>
 <p>¡Eso son los caracteres misteriosos!</p>
 </div>
@@ -523,7 +524,7 @@ leaflet(no_accesibles) %&gt;%
 
         <div class="post-info">
                 <p>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-tag meta-icon"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7" y2="7"></line></svg><span class="tag"><a href="/tags/web-scraping">web scraping</a></span><span class="tag"><a href="/tags/datos-espaciales">datos espaciales</a></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-tag meta-icon"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7" y2="7"></line></svg><span class="tag"><a href="https://rivaquiroga.cl/tags/web-scraping">web scraping</a></span><span class="tag"><a href="https://rivaquiroga.cl/tags/datos-espaciales">datos espaciales</a></span>
                 </p>
 
             <p><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>5356 Palabras</p>
@@ -543,7 +544,7 @@ leaflet(no_accesibles) %&gt;%
 
                     
                         <span class="button next">
-                            <a href="/posts/2020/05/scraping-audiencias-senado-parte-1/">
+                            <a href="https://rivaquiroga.cl/posts/2020/05/scraping-audiencias-senado-parte-1/">
                                 <span class="button__text">Lobby en el Senado. Parte 1: extracción de los registros de audiencias</span>
                                 <span class="button__icon">→</span>
                             </a>
@@ -562,12 +563,12 @@ leaflet(no_accesibles) %&gt;%
                 <footer class="footer">
     <div class="footer__inner">
         <div class="footer__content">
-            <span style="font-size:0.6rem;">&copy; 2020</span>
+            <span style="font-size:0.6rem;">&copy; 2021</span>
             
-                <span><a href="/">Riva Quiroga</a></span>
+                <span><a href="https://rivaquiroga.cl/">Riva Quiroga</a></span>
             
             <span><a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></span>
-            <span> <a href="/posts/index.xml" target="_blank" title="rss"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-rss"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg></a></span>
+            <span> <a href="https://rivaquiroga.cl/posts/index.xml" target="_blank" title="rss"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-rss"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg></a></span>
         </div>
     </div>
     <div class="footer__inner">
@@ -591,7 +592,7 @@ leaflet(no_accesibles) %&gt;%
 
 
 
-<script type="text/javascript" src="/bundle.min.4c3fb12a087ceed4a52cb5d57068a9795c7069617a01ca70f788052ad66e1791779e6c72686e1dc0ca13dc03b0203204b6566bb0dd1ee80de2b7ff4d8fe53db2.js" integrity="sha512-TD&#43;xKgh87tSlLLXVcGipeVxwaWF6Acpw94gFKtZuF5F3nmxyaG4dwMoT3AOwIDIEtlZrsN0e6A3it/9Nj&#43;U9sg=="></script>
+<script type="text/javascript" src="https://rivaquiroga.cl/bundle.min.4c3fb12a087ceed4a52cb5d57068a9795c7069617a01ca70f788052ad66e1791779e6c72686e1dc0ca13dc03b0203204b6566bb0dd1ee80de2b7ff4d8fe53db2.js" integrity="sha512-TD&#43;xKgh87tSlLLXVcGipeVxwaWF6Acpw94gFKtZuF5F3nmxyaG4dwMoT3AOwIDIEtlZrsN0e6A3it/9Nj&#43;U9sg=="></script>
     <script>
         (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
         (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
