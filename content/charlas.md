@@ -3,6 +3,7 @@ title: presentaciones / talks
 ---
 
 ## 2021
+* ["Multilingual Publishing in Digital Humanities"](https://mediacentral.ucl.ac.uk/Play/59506) | The Digital Humanities Long View Seminar -  UCL Centre for Digital Humanities & Center for Spatial and Textual Analysis at Stanford University | marzo 
 * "How to do things with words: Learning to program with a 'communicative approach'" | [**rstudio::global(2021)**](https://rstudio.com/resources/rstudioglobal-2021/how-to-do-things-with-words-learning-to-program-in-r-with-a-communicative-approach/) | enero
 
 ## 2020
