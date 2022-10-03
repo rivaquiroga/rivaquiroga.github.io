@@ -1,131 +1,5 @@
 [
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "**riva**",
-    "section": "",
-    "text": "RIVA QUIROGA"
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "teaching",
-    "section": "",
-    "text": "At Professional Certificate Programs\n Data Science Specialization (2018 - current) Maths Faculty, Catholic University of Chile Courses: Introduction to R Programming, Text Mining\nData Visualization Specialization (2018 - current) Design Faculty, Catholic University of Chile Course: Text Visualization & Digital Humanities\n\n\n At Graduate Level\n Master in Data Journalism and Visualization (2021 - current) Alcalá de Henares University, Spanish R Programming Workshop\nMaster in Information Processing and Management (2021) Engineer Department, Catholic University of Chile Courses: Natural Language Processing, Information Retrieval\nPh.D. in Education (2019 - current) Faculty of Education, Catholic University of Chile Introduction to R Programming Workshop\n\n\n At Undergraduate Level\nStatistics Degree (2019 - current) Statistics Department, Catholic University of Chile Communication Skills for Statisticians\nSociology Degree (2022) Sociology Department, University of Concepción, Chile Introduction to Data Processing and Visualization using R\nJournalism Degree (2019 - 2020) Communications Faculty, Universidad Diego Portales, Chile R Programming for Journalists\n\n\n Workshops at R Conferences\nEffective Visualizations with ggplot2: beyond defaults useR! 2022\nRegular expressions for data cleaning and transformation (2020) LatinR: Latin American conference about the use of R in Research and Development\nText Mining ConectaR\n\n\n Workshop at RLadies events\n“Web scraping using {rvest}” I have run this workshop for RLadies Berlin (in-person), RLadies Dublin (online), RLadies Johannesburg (online), RLadies Tunis (online) & RLadies Santiago (online)\n“Data visualization with {ggplot2} y {gganimate}” RLadies Valparaíso\nExtracting tables from a PDF"
-  },
-  {
-    "objectID": "about.html#at-professional-certifications",
-    "href": "about.html#at-professional-certifications",
-    "title": "teaching",
-    "section": "At Professional Certifications",
-    "text": "At Professional Certifications\n\nData Science Specialization\nMaths Faculty, Catholic University of Chile\nCourses: Introduccion to R Programming, Text Mining\n\n\nData Visualization Specialization\nDesign Faculty, Catholic University of Chile Text Visualization & Digital Humanities"
-  },
-  {
-    "objectID": "about.html#at-graduate-level",
-    "href": "about.html#at-graduate-level",
-    "title": "teaching",
-    "section": "At Graduate Level",
-    "text": "At Graduate Level\nR Programming Module, Master in Data Journalism and Visualization, Universidad Alcalá de Henares, España\nNatural Language Processing, Master in Information Processing and Management, Engineer Department, Catholic University of Chile"
-  },
-  {
-    "objectID": "about.html#at-undegraduate-level",
-    "href": "about.html#at-undegraduate-level",
-    "title": "teaching",
-    "section": "At Undegraduate Level",
-    "text": "At Undegraduate Level\nCommunication Skills for Statisticians, Statistics Department, Catholic University of Chile\nIntroduction to Data Processing and Visualization using R, Sociology Department, University of Concepción, Chile."
-  },
-  {
-    "objectID": "about.html#workshops-at-mayor-r-conferences",
-    "href": "about.html#workshops-at-mayor-r-conferences",
-    "title": "teaching",
-    "section": "Workshops at mayor R Conferences",
-    "text": "Workshops at mayor R Conferences\nExpresiones regulares para la limpieza y transformación de datos (“Regular expressions for data cleaning and transformation”). Workshop for LatinR: Latin American conference about the use of R in Research and Development"
-  },
-  {
-    "objectID": "about.html#workshops-at-r-conferences",
-    "href": "about.html#workshops-at-r-conferences",
-    "title": "teaching",
-    "section": "Workshops at R Conferences",
-    "text": "Workshops at R Conferences\nggplot para useR\nExpresiones regulares para la limpieza y transformación de datos (“Regular expressions for data cleaning and transformation”). Workshop for LatinR: Latin American conference about the use of R in Research and Development\nTextMining para ConectaR"
-  },
-  {
-    "objectID": "talks.html",
-    "href": "talks.html",
-    "title": "talks",
-    "section": "",
-    "text": "‘Visualizing Patterns of Stability and Change: An Analysis of the Presidential Messages in Chile (1832-2021)’\n\n\nAssociation of Computers and Humanities Conference 2021\n\n\n\nEnglish\n\n\ndataviz\n\n\nR\n\n\ndigital humanities\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Multilingual Publishing in Digital Humanities’\n\n\nThe Digital Humanities Long View Seminar\n\n\n\nenglish\n\n\ndigital humanities\n\n\nopen publishing\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Beyond Word Clouds: Visualizing the Linguistic Patterns of Political Speeches’\n\n\nOutlierConf 2021\n\n\n\nenglish\n\n\ndataviz\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘How to do things with words: learning to program from a communicative approach’\n\n\nrstudio::global(2021)\n\n\n\nenglish\n\n\nr\n\n\nteaching\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Aprender a programar viniendo de cualquier parte’\n\n\nWomen in Data Science Santiago @UC\n\n\n\nSpanish\n\n\nR\n\n\ncommunities\n\n\nprogramming\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Communities of Practice in Latin America: R and Friends’\n\n\nuseR!2020\n\n\n\nenglish\n\n\nr\n\n\ncommunities\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘The development of {datos} package for the R4DS Spanish translation’\n\n\nrstudio::conf(2020)\n\n\n\nEnglish\n\n\nR\n\n\npackage development\n\n\ncommunity\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTranslating datasets using {datalang}\n\n\nuseR!2019\n\n\n\nenglish\n\n\nr\n\n\npackage development\n\n\ncommunities\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Cómo hacer cosas con palabras: aprender a programar con un enfoque comunicativo’\n\n\nStarsConf 2018\n\n\n\nspanish\n\n\nprogramming\n\n\nteaching\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Visualización de patrones lingüísticos en discursos políticos’\n\n\nVISDatos 2018\n\n\n\nspanish\n\n\ndataviz\n\n\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "talks.html#section-1",
-    "href": "talks.html#section-1",
-    "title": "talks",
-    "section": "2020",
-    "text": "2020\n\n“Aprender a programar viniendo de cualquier parte” | WIDS: Women in Data Science UC | octubre\n“The development of {datos} package for the R4DS Spanish translation” | rstudio::conf 2020 | San Francisco, EE. UU. | enero"
-  },
-  {
-    "objectID": "talks.html#section-2",
-    "href": "talks.html#section-2",
-    "title": "talks",
-    "section": "2019",
-    "text": "2019\n\n“Translating datasets using {datalang}: the development of {datos} package for the R4DS Spanish translation” | UserR!2019 | Toulouse, France | july\nIniciativas de la comunidad de R en Chile y Latinoamérica | Facultad de Ciencias Sociales, Universidad de Concepción | enero"
-  },
-  {
-    "objectID": "talks.html#section-3",
-    "href": "talks.html#section-3",
-    "title": "talks",
-    "section": "2018",
-    "text": "2018\n\n“Cómo hacer cosas con palabras: aprender a programar con un enfoque comunicativo” | StarsConf] | Santiago, Chile | noviembre | [video]\n“Visualización de patrones lingüísticos en discursos políticos” | VisDatos | Santiago, Chile | enero | [video] | [publicación]"
-  },
-  {
-    "objectID": "charlas-talks.html",
-    "href": "charlas-talks.html",
-    "title": "charlas/talks",
-    "section": "",
-    "text": "‘Feminismo de Datos en Chile’ | Panelista del seminario sobre feminismo de datos en Chile, organizado por el Observatorio de Datos y Estadísticas de Género e Interseccionalidades.| https://www.instagram.com/p/CYRVUKXuHfT/"
-  },
-  {
-    "objectID": "charlas-talks.html#section-1",
-    "href": "charlas-talks.html#section-1",
-    "title": "charlas/talks",
-    "section": "2021",
-    "text": "2021\n\nVisualizing Patterns of Stability and Change: An Analysis of the Presidential Messages in Chile (1832-2021) | The Association for Computers and the Humanities\n“Multilingual Publishing in Digital Humanities” | The Digital Humanities Long View Seminar - UCL Centre for Digital Humanities & Center for Spatial and Textual Analysis at Stanford University | marzo\n“How to do things with words: Learning to program with a ‘communicative approach’” | rstudio::global(2021) | enero"
-  },
-  {
-    "objectID": "charlas-talks.html#section-2",
-    "href": "charlas-talks.html#section-2",
-    "title": "charlas/talks",
-    "section": "2020",
-    "text": "2020\n\n“Aprender a programar viniendo de cualquier parte” | WIDS: Women in Data Science UC | octubre\n“The development of {datos} package for the R4DS Spanish translation” | rstudio::conf 2020 | San Francisco, EE. UU. | enero"
-  },
-  {
-    "objectID": "charlas-talks.html#section-3",
-    "href": "charlas-talks.html#section-3",
-    "title": "charlas/talks",
-    "section": "2019",
-    "text": "2019\n\n“Translating datasets using {datalang}: the development of {datos} package for the R4DS Spanish translation” | UserR!2019 | Toulouse, France | july\nIniciativas de la comunidad de R en Chile y Latinoamérica | Facultad de Ciencias Sociales, Universidad de Concepción | enero"
-  },
-  {
-    "objectID": "charlas-talks.html#section-4",
-    "href": "charlas-talks.html#section-4",
-    "title": "charlas/talks",
-    "section": "2018",
-    "text": "2018\n\n“Cómo hacer cosas con palabras: aprender a programar con un enfoque comunicativo” | StarsConf] | Santiago, Chile | noviembre | [video]\n“Visualización de patrones lingüísticos en discursos políticos” | VisDatos | Santiago, Chile | enero | [video] | [publicación]"
-  },
-  {
-    "objectID": "charlas-talks.html#section",
-    "href": "charlas-talks.html#section",
-    "title": "charlas/talks",
-    "section": "2022",
-    "text": "2022\n‘Feminismo de Datos en Chile’ | Panelista del seminario sobre feminismo de datos en Chile, organizado por el Observatorio de Datos y Estadísticas de Género e Interseccionalidades.| https://www.instagram.com/p/CYRVUKXuHfT/"
-  },
-  {
-    "objectID": "proyectos.html",
-    "href": "proyectos.html",
-    "title": "proyectos",
-    "section": "",
-    "text": "Software Sustainability Institute\n\n\n\n\n\n\n\n\n\n\n\n\n\nProgramming Historian\n\n\n\n\n\n\n\n\n\n\n\n\n\nRLadies\n\n\n\n\n\n\n\n\n\n\n\n\n\nLatinR\n\n\n\n\n\n\n\n\n\n\n\n\n\n{guaguas}\n\n\n\n\n\n\n\n\n\n\n\n\n\nTraducción de R4DS, {datos} & {dados}\n\n\n\n\n\n\n\nNo matching items"
-  },
-  {
     "objectID": "en/projects.html",
     "href": "en/projects.html",
     "title": "projects",
@@ -138,370 +12,6 @@
     "title": "talks",
     "section": "",
     "text": "‘Multilingual Publishing in Digital Humanities’\n\n\nThe Digital Humanities Long View Seminar 2021\n\n\n\nenglish\n\n\ndigital humanities\n\n\nopen publishing\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Beyond Word Clouds: Visualizing the Linguistic Patterns of Political Speeches’\n\n\nOutlierConf 2021\n\n\n\nenglish\n\n\ndataviz\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘How to do things with words: learning to program from a communicative approach’\n\n\nrstudio::global(2021)\n\n\n\nenglish\n\n\nr\n\n\nteaching\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Aprender a programar viniendo de cualquier parte’\n\n\nWomen in Data Science Santiago @UC 2020\n\n\n\nSpanish\n\n\nR\n\n\ncommunities\n\n\nprogramming\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Communities of Practice in Latin America: R and Friends’\n\n\nuseR!2020\n\n\n\nenglish\n\n\nr\n\n\ncommunities\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘The development of {datos} package for the R4DS Spanish translation’\n\n\nrstudio::conf(2020)\n\n\n\nenglish\n\n\nr\n\n\npackage development\n\n\ncommunities\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTranslating datasets using {datalang}\n\n\nuseR!2019\n\n\n\nenglish\n\n\nr\n\n\npackage development\n\n\ncommunities\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Cómo hacer cosas con palabras: aprender a programar con un enfoque comunicativo’\n\n\nStarsConf 2018\n\n\n\nspanish\n\n\nprogramming\n\n\nteaching\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Visualización de patrones lingüísticos en discursos políticos’\n\n\nVISDatos 2018\n\n\n\nspanish\n\n\ndataviz\n\n\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "en/talks.html#section-1",
-    "href": "en/talks.html#section-1",
-    "title": "talks",
-    "section": "2020",
-    "text": "2020\n\n“Aprender a programar viniendo de cualquier parte” | WIDS: Women in Data Science UC | octubre\n“The development of {datos} package for the R4DS Spanish translation” | rstudio::conf 2020 | San Francisco, EE. UU. | enero"
-  },
-  {
-    "objectID": "en/talks.html#section-2",
-    "href": "en/talks.html#section-2",
-    "title": "talks",
-    "section": "2019",
-    "text": "2019\n\n“Translating datasets using {datalang}: the development of {datos} package for the R4DS Spanish translation” | UserR!2019 | Toulouse, France | july\nIniciativas de la comunidad de R en Chile y Latinoamérica | Facultad de Ciencias Sociales, Universidad de Concepción | enero"
-  },
-  {
-    "objectID": "en/talks.html#section-3",
-    "href": "en/talks.html#section-3",
-    "title": "talks",
-    "section": "2018",
-    "text": "2018\n\n“Cómo hacer cosas con palabras: aprender a programar con un enfoque comunicativo” | StarsConf] | Santiago, Chile | noviembre | [video]\n“Visualización de patrones lingüísticos en discursos políticos” | VisDatos | Santiago, Chile | enero | [video] | [publicación]"
-  },
-  {
-    "objectID": "en/teaching.html",
-    "href": "en/teaching.html",
-    "title": "teaching",
-    "section": "",
-    "text": "At Professional Certificate Programs\n Data Science Specialization (2018 - current) Faculty of Mathematics, Catholic University of Chile Courses: Introduction to R Programming, Text Mining\nData Visualization Specialization (2018 - current) School of Design, Catholic University of Chile Course: Text Visualization & Digital Humanities\n\n\n At Undergraduate Level\n Statistics Degree (2019 - current) Faculty of Mathematics, Catholic University of Chile Course: Communication Skills for Statisticians\nSociology Degree (2022) Faculty of Social Sciences, University of Concepción, Chile Course: Introduction to Data Processing and Visualization using R\nJournalism Degree (2019 - 2020) Faculty of Communications, Universidad Diego Portales, Chile Course: R Programming for Journalists\n\n\n At Graduate Level\n Master in Data Journalism and Visualization (2021 - current) Alcalá de Henares University, Spain Workshop: R Programming\nMaster in Information Processing and Management (2021) Faculty of Engineering, Catholic University of Chile Courses: Natural Language Processing, Information Retrieval\nPh.D. in Education (2019 - current) Faculty of Education, Catholic University of Chile Workshop: Introduction to R Programming\n\n\n Tutorials at R Conferences\n Effective Visualizations with ggplot2: beyond defaults useR! 2022\nRegular expressions for data cleaning and transformation (2020) LatinR 2020\nText Mining ConectaR\n\n\n Workshops for the R Community\n How to prepare a proposal for an R conference or meetup.  RLadies Chile + LatinR\nWeb scraping using {rvest}  I have run this workshop for RLadies Berlin (in-person), RLadies Dublin (online), RLadies Johannesburg (online), RLadies Tunis (online) & RLadies Santiago (online)\nText Mininig A three-session workshop offered by Data Science UC for the Spanish-speaking R Community.\nData visualization with {ggplot2} y {gganimate}  RLadies Valparaíso\nExtracting tables from a PDF RLadies Santiago"
-  },
-  {
-    "objectID": "charlas.html",
-    "href": "charlas.html",
-    "title": "charlas/talks",
-    "section": "",
-    "text": "‘Feminismo de Datos en Chile’ | Panelista del seminario sobre feminismo de datos en Chile, organizado por el Observatorio de Datos y Estadísticas de Género e Interseccionalidades.| https://www.instagram.com/p/CYRVUKXuHfT/"
-  },
-  {
-    "objectID": "charlas.html#section-1",
-    "href": "charlas.html#section-1",
-    "title": "charlas/talks",
-    "section": "2021",
-    "text": "2021\n\nVisualizing Patterns of Stability and Change: An Analysis of the Presidential Messages in Chile (1832-2021) | The Association for Computers and the Humanities\n“Multilingual Publishing in Digital Humanities” | The Digital Humanities Long View Seminar - UCL Centre for Digital Humanities & Center for Spatial and Textual Analysis at Stanford University | marzo\n“How to do things with words: Learning to program with a ‘communicative approach’” | rstudio::global(2021) | enero"
-  },
-  {
-    "objectID": "charlas.html#section-2",
-    "href": "charlas.html#section-2",
-    "title": "charlas/talks",
-    "section": "2020",
-    "text": "2020\n\n“Aprender a programar viniendo de cualquier parte” | WIDS: Women in Data Science UC | octubre\n“The development of {datos} package for the R4DS Spanish translation” | rstudio::conf 2020 | San Francisco, EE. UU. | enero"
-  },
-  {
-    "objectID": "charlas.html#section-3",
-    "href": "charlas.html#section-3",
-    "title": "charlas/talks",
-    "section": "2019",
-    "text": "2019\n\n“Translating datasets using {datalang}: the development of {datos} package for the R4DS Spanish translation” | UserR!2019 | Toulouse, France | july\nIniciativas de la comunidad de R en Chile y Latinoamérica | Facultad de Ciencias Sociales, Universidad de Concepción | enero"
-  },
-  {
-    "objectID": "charlas.html#section-4",
-    "href": "charlas.html#section-4",
-    "title": "charlas/talks",
-    "section": "2018",
-    "text": "2018\n\n“Cómo hacer cosas con palabras: aprender a programar con un enfoque comunicativo” | StarsConf] | Santiago, Chile | noviembre | [video]\n“Visualización de patrones lingüísticos en discursos políticos” | VisDatos | Santiago, Chile | enero | [video] | [publicación]"
-  },
-  {
-    "objectID": "en/talks.html#section",
-    "href": "en/talks.html#section",
-    "title": "talks",
-    "section": "2021",
-    "text": "2021\n\nDigital Humanities Long View Seminar\nOutlier Conf\n“How to do things with words: Learning to program with a ‘communicative approach’” | rstudio::global(2021) | enero"
-  },
-  {
-    "objectID": "projects.html",
-    "href": "projects.html",
-    "title": "projects",
-    "section": "",
-    "text": "Software Sustainability Institute\n\n\n\n\n\n\n\n\n\n\n\n\n\nProgramming Historian\n\n\n\n\n\n\n\n\n\n\n\n\n\nRLadies\n\n\n\n\n\n\n\n\n\n\n\n\n\nLatinR\n\n\n\n\n\n\n\n\n\n\n\n\n\n{guaguas}\n\n\n\n\n\n\n\n\n\n\n\n\n\nR4DS translation, {datos} & {dados}\n\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "talks.html#section",
-    "href": "talks.html#section",
-    "title": "talks",
-    "section": "2021",
-    "text": "2021\n\nDigital Humanities Long View Seminar"
-  },
-  {
-    "objectID": "teaching.html",
-    "href": "teaching.html",
-    "title": "teaching",
-    "section": "",
-    "text": "At Professional Certificate Programs\n Data Science Specialization (2018 - current) Faculty of Mathematics, Catholic University of Chile Courses: Introduction to R Programming, Text Mining\nData Visualization Specialization (2018 - current) School of Design, Catholic University of Chile Course: Text Visualization & Digital Humanities\n\n\n At Undergraduate Level\n Statistics Degree (2019 - current) Faculty of Mathematics, Catholic University of Chile Course: Communication Skills for Statisticians\nSociology Degree (2022) Faculty of Social Sciences, University of Concepción, Chile Course: Introduction to Data Processing and Visualization using R\nJournalism Degree (2019 - 2020) Faculty of Communications, Universidad Diego Portales, Chile Course: R Programming for Journalists\n\n\n At Graduate Level\n Master in Data Journalism and Visualization (2021 - current) Alcalá de Henares University, Spain Workshop: R Programming\nMaster in Information Processing and Management (2021) Faculty of Engineering, Catholic University of Chile Courses: Natural Language Processing, Information Retrieval\nPh.D. in Education (2019 - current) Faculty of Education, Catholic University of Chile Workshop: Introduction to R Programming\n\n\n Tutorials at R Conferences\n Effective Visualizations with ggplot2: beyond defaults useR! 2022\nRegular expressions for data cleaning and transformation (2020) LatinR 2020\nText Mining ConectaR\n\n\n Workshops for the R Community\n How to prepare a proposal for an R conference or meetup.  RLadies Chile + LatinR\nWeb scraping using {rvest}  I have run this workshop for RLadies Berlin (in-person), RLadies Dublin (online), RLadies Johannesburg (online), RLadies Tunis (online) & RLadies Santiago (online)\nText Mininig A three-session workshop offered by Data Science UC for the Spanish-speaking R Community.\nData visualization with {ggplot2} y {gganimate}  RLadies Valparaíso\nExtracting tables from a PDF RLadies Santiago"
-  },
-  {
-    "objectID": "talks/2021-outlier-conf.html",
-    "href": "talks/2021-outlier-conf.html",
-    "title": "‘Beyond Word Clouds: Visualizing the Linguistic Patterns of Political Speeches’",
-    "section": "",
-    "text": "Talk given at the first edition of Outlier, the conference organized by the Data Visualization Society."
-  },
-  {
-    "objectID": "talks/2018-starsconf.html",
-    "href": "talks/2018-starsconf.html",
-    "title": "‘Cómo hacer cosas con palabras: aprender a programar con un enfoque comunicativo’",
-    "section": "",
-    "text": "Talk given at the 2018 edition of StarsConf."
-  },
-  {
-    "objectID": "talks/2020-wids-santiago.html",
-    "href": "talks/2020-wids-santiago.html",
-    "title": "‘Aprender a programar viniendo de cualquier parte’",
-    "section": "",
-    "text": "Say something about the talk!"
-  },
-  {
-    "objectID": "talks/2019-user.html",
-    "href": "talks/2019-user.html",
-    "title": "Translating datasets using {datalang}",
-    "section": "",
-    "text": "Say something about the talk!"
-  },
-  {
-    "objectID": "talks/2020-user.html",
-    "href": "talks/2020-user.html",
-    "title": "‘Communities of Practice in Latin America: R and Friends’",
-    "section": "",
-    "text": "This panel discusses the rapid growth of the R user community in Latin America (LatAm), including many communities of practice in the R ecosystem and beyond. I had the opportunity to participate along with so many awesome people!"
-  },
-  {
-    "objectID": "talks/2021-ach.html",
-    "href": "talks/2021-ach.html",
-    "title": "‘Visualizing Patterns of Stability and Change: An Analysis of the Presidential Messages in Chile (1832-2021)’",
-    "section": "",
-    "text": "In this talk, I presented some results of my Ph.D. project. The talks were not recorded ."
-  },
-  {
-    "objectID": "talks/2018-visdatos.html",
-    "href": "talks/2018-visdatos.html",
-    "title": "‘Visualización de patrones lingüísticos en discursos políticos’",
-    "section": "",
-    "text": "‘Visualizing linguistic patterns in political speeches’ is a talk given in Spanish at the First Data Visualization Seminar (VISDatos), organized by the Faculty of Design of the Catholic University of Chile."
-  },
-  {
-    "objectID": "talks/2021-long-view-seminar.html",
-    "href": "talks/2021-long-view-seminar.html",
-    "title": "‘Multilingual Publishing in Digital Humanities’",
-    "section": "",
-    "text": "This talk was part of The Digital Humanities Long View Seminar, organized by the UCL Centre for Digital Humanities and the Center for Spatial and Textual Analysis at Stanford University. The talk was highlighted in The Stanford Daily."
-  },
-  {
-    "objectID": "talks/2020-rstudio-conf.html",
-    "href": "talks/2020-rstudio-conf.html",
-    "title": "‘The development of {datos} package for the R4DS Spanish translation’",
-    "section": "",
-    "text": "A was an invited speaker at 2020 edition of rstudio::conf."
-  },
-  {
-    "objectID": "talks/2021-rstudio-global.html",
-    "href": "talks/2021-rstudio-global.html",
-    "title": "‘How to do things with words: learning to program from a communicative approach’",
-    "section": "",
-    "text": "https://www.rstudio.com/resources/rstudioglobal-2021/how-to-do-things-with-words-learning-to-program-in-r-with-a-communicative-approach/"
-  },
-  {
-    "objectID": "projects/programming-historian.html",
-    "href": "projects/programming-historian.html",
-    "title": "Programming Historian",
-    "section": "",
-    "text": "Programming Historian is an award-winning project that publishes multilingual, novice-friendly, peer-reviewed open tutorials that help humanists learn a wide range of digital tools, techniques, and workflows to facilitate research and teaching. I am an editor at Programming Historian and a Trustee at ProgHist Ltd., the charity that administers Programming Historian activities."
-  },
-  {
-    "objectID": "projects/software-sustainability-institute.html",
-    "href": "projects/software-sustainability-institute.html",
-    "title": "Software Sustainability Institute",
-    "section": "",
-    "text": "The Software Sustainability Institute cultivates better, more sustainable, research software to enable world-class research. I am a Fellow of the 2022 cohort and part of the first group of international fellows."
-  },
-  {
-    "objectID": "projects/rladies.html",
-    "href": "projects/rladies.html",
-    "title": "RLadies",
-    "section": "",
-    "text": "I am the co-founder and co-organizer of RLadies Santiago and RLadies Valparaíso. I am also part of the Global Team, where I monitor the Community Slack activity and help onboard new chapter organizers. Here you can read an interview I gave for the R Consortium blog about the RLadies community in Chile."
-  },
-  {
-    "objectID": "projects/latin-r.html",
-    "href": "projects/latin-r.html",
-    "title": "LatinR",
-    "section": "",
-    "text": "On October 25, 2017, an announcement was made by Heather Turner on the R User Group (RUG) Organizers Slack: the R Foundation Conference Committee was interested in the emergence of academic-focused R events in regions not currently covered by useR! In less than a week, we had organized our first videoconference to start thinking about how to face the challenge. This quick response was not the result of mere luck, but the consequence of a year in which the R community — through its local RUGs and social media presence— grew stronger in South America. By mid November everything was set up: a name, a place, a date, and a motivated international organizing committee. The first edition took place in Buenos Aires, Argentina (2018) and the second in Santiago de Chile, Chile (2018). Since 2020 we have run LatinR as a virtual event."
-  },
-  {
-    "objectID": "projects/datos-dados.html",
-    "href": "projects/datos-dados.html",
-    "title": "R4DS translation, {datos} & {dados}",
-    "section": "",
-    "text": "The {datos} package provides the Spanish translation of the data sets used in the book ‘R for Data Science’ by Hadley Wickham & Garrett Grolemund. The datasets are translated on the fly, thanks to R + YAML  magic. In 2021 we developed a Portuguese version, called {dados}. I am one of the authors and the maintainer of both packages."
-  },
-  {
-    "objectID": "projects/guaguas.html",
-    "href": "projects/guaguas.html",
-    "title": "{guaguas}",
-    "section": "",
-    "text": "In July 2021, I posted this Twitter thread with some visualizations that gave me 15 minutes of fame. I ended up being interviewed on TV and in a newspaper."
-  },
-  {
-    "objectID": "proyectos/programming-historian.html",
-    "href": "proyectos/programming-historian.html",
-    "title": "Programming Historian",
-    "section": "",
-    "text": "Programming Historian is an award-winning project that publishes multilingual, novice-friendly, peer-reviewed open tutorials that help humanists learn a wide range of digital tools, techniques, and workflows to facilitate research and teaching. I am an editor at Programming Historian and a Trustee at ProgHist Ltd., the charity that administers Programming Historian activities."
-  },
-  {
-    "objectID": "proyectos/guaguas.html",
-    "href": "proyectos/guaguas.html",
-    "title": "{guaguas}",
-    "section": "",
-    "text": "En julio de 2021 publiqué este hilo en Twitter que analizaba los datos del paquete, y que me dio 15 minutos de fama. Aparecí en la televisión y en un periódico."
-  },
-  {
-    "objectID": "proyectos/rladies.html",
-    "href": "proyectos/rladies.html",
-    "title": "RLadies",
-    "section": "",
-    "text": "I am the co-founder and co-organizer of RLadies Santiago and RLadies Valparaíso. I am also part of the Global Team, where I monitor the Community Slack activity and help onboard new chapter organizers. Here you can read an interview I gave for the R Consortium blog about the RLadies community in Chile."
-  },
-  {
-    "objectID": "proyectos/datos-dados.html",
-    "href": "proyectos/datos-dados.html",
-    "title": "Traducción de R4DS, {datos} & {dados}",
-    "section": "",
-    "text": "El paquete {datos} ofrece la traducción de los set de datos que se utilizan en el libro “R para Ciencia de Datos” de Hadley Wickham & Garrett Grolemund. Los datos son traducidos en el momento grancias a la magia de R y el formato YAML . En 2021 desarrollamos la versión en portugués, llamada {dados}. En ambos casos soy una de las autoras y quien mantiene actualmente los paquetes."
-  },
-  {
-    "objectID": "proyectos/software-sustainability-institute.html",
-    "href": "proyectos/software-sustainability-institute.html",
-    "title": "Software Sustainability Institute",
-    "section": "",
-    "text": "The Software Sustainability Institute cultivates better, more sustainable, research software to enable world-class research. I am a Fellow of the 2022 cohort and part of the first group of international fellows."
-  },
-  {
-    "objectID": "proyectos/latin-r.html",
-    "href": "proyectos/latin-r.html",
-    "title": "LatinR",
-    "section": "",
-    "text": "On October 25, 2017, an announcement was made by Heather Turner on the R User Group (RUG) Organizers Slack: the R Foundation Conference Committee was interested in the emergence of academic-focused R events in regions not currently covered by useR! In less than a week, we had organized our first videoconference to start thinking about how to face the challenge. This quick response was not the result of mere luck, but the consequence of a year in which the R community — through its local RUGs and social media presence— grew stronger in South America. By mid November everything was set up: a name, a place, a date, and a motivated international organizing committee. The first edition took place in Buenos Aires, Argentina (2018) and the second in Santiago de Chile, Chile (2018). Since 2020 we have run LatinR as a virtual event."
-  },
-  {
-    "objectID": "charlas/2020-wids-santiago.html",
-    "href": "charlas/2020-wids-santiago.html",
-    "title": "‘Aprender a programar viniendo de cualquier parte’",
-    "section": "",
-    "text": "Say something about the talk!"
-  },
-  {
-    "objectID": "charlas/2019-user.html",
-    "href": "charlas/2019-user.html",
-    "title": "Translating datasets using {datalang}",
-    "section": "",
-    "text": "Say something about the talk!"
-  },
-  {
-    "objectID": "charlas/2020-user.html",
-    "href": "charlas/2020-user.html",
-    "title": "‘Communities of Practice in Latin America: R and Friends’",
-    "section": "",
-    "text": "This panel discusses the rapid growth of the R user community in Latin America (LatAm), including many communities of practice in the R ecosystem and beyond. I had the opportunity to participate along with so many awesome people!"
-  },
-  {
-    "objectID": "charlas/2021-rstudio-global.html",
-    "href": "charlas/2021-rstudio-global.html",
-    "title": "‘How to do things with words: learning to program from a communicative approach’",
-    "section": "",
-    "text": "https://www.rstudio.com/resources/rstudioglobal-2021/how-to-do-things-with-words-learning-to-program-in-r-with-a-communicative-approach/"
-  },
-  {
-    "objectID": "charlas/2018-starsconf.html",
-    "href": "charlas/2018-starsconf.html",
-    "title": "‘Cómo hacer cosas con palabras: aprender a programar con un enfoque comunicativo’",
-    "section": "",
-    "text": "Talk given at the 2018 edition of StarsConf."
-  },
-  {
-    "objectID": "charlas/2021-ach.html",
-    "href": "charlas/2021-ach.html",
-    "title": "‘Visualizing Patterns of Stability and Change: An Analysis of the Presidential Messages in Chile (1832-2021)’",
-    "section": "",
-    "text": "In this talk, I presented some results of my Ph.D. project. The talks were not recorded ."
-  },
-  {
-    "objectID": "charlas/2018-visdatos.html",
-    "href": "charlas/2018-visdatos.html",
-    "title": "‘Visualización de patrones lingüísticos en discursos políticos’",
-    "section": "",
-    "text": "‘Visualizing linguistic patterns in political speeches’ is a talk given in Spanish at the First Data Visualization Seminar (VISDatos), organized by the Faculty of Design of the Catholic University of Chile."
-  },
-  {
-    "objectID": "charlas/2021-long-view-seminar.html",
-    "href": "charlas/2021-long-view-seminar.html",
-    "title": "‘Multilingual Publishing in Digital Humanities’",
-    "section": "",
-    "text": "This talk was part of The Digital Humanities Long View Seminar, organized by the UCL Centre for Digital Humanities and the Center for Spatial and Textual Analysis at Stanford University. The talk was highlighted in The Stanford Daily."
-  },
-  {
-    "objectID": "charlas/2020-rstudio-conf.html",
-    "href": "charlas/2020-rstudio-conf.html",
-    "title": "‘The development of {datos} package for the R4DS Spanish translation’",
-    "section": "",
-    "text": "A was an invited speaker at 2020 edition of rstudio::conf."
-  },
-  {
-    "objectID": "charlas/2021-outlier-conf.html",
-    "href": "charlas/2021-outlier-conf.html",
-    "title": "‘Beyond Word Clouds: Visualizing the Linguistic Patterns of Political Speeches’",
-    "section": "",
-    "text": "Talk given at the first edition of Outlier, the conference organized by the Data Visualization Society."
-  },
-  {
-    "objectID": "docencia.html",
-    "href": "docencia.html",
-    "title": "docencia",
-    "section": "",
-    "text": "Diplomados\n Diplomado en Data Science (2018 - actualidad) Facultad de Matemáticas, Universidad Católica de Chile Cursos: Introducción a la programación en R, Minería de textos\nDiplomado en Visualización de Datos (2018 - actualidad) Escuela de Diseño, Universidad Católica de Chile Curso: Visualización de texots y Humanidades Digitales\n\n\n Carreras de pregrado\n Estadística (2019 - current) Facultad de Matemáticas, Universidad Católica de Chile Curso: Habilidades Comunicativas para Estadística\nSociología (2022) Facultad de Ciencias Sociales, Universidad de Concepción, Chile Curso: Introducción al procesamiento y visualización de datos con R\nPeriodismo (2019 - 2020) Facultad de Comunicación y Letras, Universidad Diego Portales, Chile Curso: Programación en R para Periodistas\n\n\n Programas de posgrado\n Master Periodismo y Visualización de Datos (2021 - current) Universidad Alcalá de Henares, España Taller: Programación en R\nMagíster en Procesamiento y Gestión de la Información (2021) Facultad de Ingeniería, Universidad Católica de Chile Cursos: Procesamiento del Lenguaje Natural, Recuperación de Información\nDoctorado en Educación (2019 - current) Facultad de Educación, Universidad Católica de Chile Taller: Introducción al análisis de datos con R\n\n\n Talleres en conferencias de R\n Visualizaciones efectivas con ggplot2: más allá de las opciones por defecto useR! 2022\nExpresiones regulares para la limpiezsa y transformación de datos (2020) LatinR 2020\nText Mining ConectaR\n\n\n Talleres en eventos de la comunidad de R\n Cómo preparar una propuesta de presentación para una conferencia o meetup sobre R.  RLadies Chile + LatinR\nWeb scraping usando {rvest}  He realizado versiones de este taller para distintos capítulos de RLadies: RLadies Berlin (en persona), RLadies Dublin (online), RLadies Johannesburg (online), RLadies Tunis (online) & RLadies Santiago (online)\nText Mininig Taller de tres sesiones ofrecido por DataUC para la comunidad hispanoparlante de R.\nVisualización de datos con {ggplot2} y {gganimate}  RLadies Valparaíso\nExtracción de tablas desde un PDF RLadies Santiago\nY varios otros talleres más que alargarían mucho esta lista."
-  },
-  {
-    "objectID": "posts/scraping-audiencias-senado-parte-1.html",
-    "href": "posts/scraping-audiencias-senado-parte-1.html",
-    "title": "Lobby en el Senado. Parte 1: extracción de los registros de audiencias",
-    "section": "",
-    "text": "Actualmente, cuando accedemos a la página de audiencias nos encontramos con una sola tabla que contiene todos los registros de reuniones desde 2014 a la fecha. Si queremos encontrar algo, solo podemos hacerlo con la opción de buscar de nuestro navegador. No es posible filtrar por senador/a para ver todas sus reuniones. Tampoco es posible buscar patrones complejos (por ejemplo, varias palabras al mismo tiempo) y menos explorar quiénes han solicitado más reuniones .\n\nEl objetivo de este tutorial es mostrar paso a paso cómo convetir esa tabla en un set de datos analizable en R. Es un ejemplo sencillo de web scraping porque solo trabajaremos con un elemento del sitio web. El principal desafío será limpiar los datos para poder utilizarlos.\nEn esta primera parte mostraremos el proceso de obtención y limpieza de los datos. En la segunda, exploraremos dos aspectos: veremos cómo hacer búsquedas por palabras clave en el contenido de las reuniones y averiguaremos quiénes solicitan más audiencias, con qué senadores/as se han reunido y los intereses de quién representan.\nAlgunas de las cosas que mostraremos cómo hacer a lo largo de esta primera parte:\n\nescrapear datos que se encuentran en una tabla usando el paquete {rvest}\nseparar variables que se encuentran dentro de una misma columna usando el paquete {tidyr}\ncrear nombres de archivos que incluyan la fecha en que se crearon usando los paquetes {lubridate} y {glue}.\n\n\nLos paquetes que utilizaremos \n\ninstall.packages(\"tidyverse\")\ninstall.packages(\"janitor\")\n\n\nlibrary(rvest) \nlibrary(dplyr)\nlibrary(janitor) \nlibrary(tidyr) \nlibrary(lubridate)\nlibrary(stringr)\nlibrary(glue)\nlibrary(readr)\n\n\n\nImportar los datos \nLo primero que tenemos que hacer es leer los datos desde el sitio web del Senado1. Con la función read_html() importaremos todo el código html de la página de audiencias y lo guardaremos en un objeto de R al que llamaremos reuniones_html.\n\nreuniones_html <- read_html(\"https://www.senado.cl/appsenado/index.php?mo=lobby&ac=GetReuniones\")\n\nPara poder extraer la información de la tabla necesitamos saber cuál es su etiqueta html. Usualmente las tablas tienen la etiqueta table, pero lo vamos a corroborar utilizando Selector Gadget. Con esta extensión de Google Chrome podemos hacer clic sobre un elemento de la página para ver su etiqueta:\n Ahora, extraeremos la información de la etiqueta html que nos interesa y la guardaremos en un objeto al que llamaremos reuniones. Para seleccionar la etiqueta usamos la función html_elements() y luego con html_table() indicamos que queremos leer la tabla como tal (es decir, que queremos mantener ese formato):\n\nreuniones <- reuniones_html %>% \n  html_elements(\"table\") %>% \n  html_table()\n\nEn nuestro ambiente global (Global Environment) tenemos ahora el objeto reuniones, que corresponde a una lista de 2 elementos. Si lo revisamos usando View(reuniones), veremos que el primero de ellos corresponde a la tabla pequeña que está encima de la tabla con las audiencias. La tabla que realmente nos interesa es la segunda ([[2]])2.\n\nLo que haremos a continuación será quedarnos solo con el segundo elemento de la lista (es decir, reuniones[[2]]) y convertir esta tabla en un tibble, un tipo especial de data frame. Convertirlo a un tibble no es un paso obligatorio, pero tiene ventajas como, por ejemplo, la forma en que se imprime en la consola. Si quieres conocer más detalles sobre los tibbles, puedes revisar el capítulo correspondiente de “R para Ciencia de Datos”\nReescribiremos entonces nuestro objeto para guardar estos cambios:\n\nreuniones <- tibble(reuniones[[2]])\n\nhead(reuniones)\n\n# A tibble: 6 × 5\n  `Sujeto pasivo`                   Fecha - Duración -…¹ materia Asist…² Repre…³\n  <chr>                             <chr>                <chr>   <chr>   <chr>  \n1 Pugh Olavarría, Kenneth           2020-11-19  30 Min.… Ley de… Clemen… Asocac…\n2 Huenchumilla Jaramillo, Francisco 2020-03-26  30 Min.… Suspen… Gallo … Centro…\n3 Huenchumilla Jaramillo, Francisco 2020-03-26  30 Min.… Se sus… Rimbau… MEL - …\n4 Huenchumilla Jaramillo, Francisco 2020-03-23  30 Min.… Suspen… Reinos… Sindic…\n5 Huenchumilla Jaramillo, Francisco 2020-03-23  30 Min.… Audien… Munoz,… VisibL…\n6 Huenchumilla Jaramillo, Francisco 2020-03-23  30 Min.… Por co… Espino… Federa…\n# … with abbreviated variable names ¹​`Fecha - Duración - Lugar`, ²​Asistentes,\n#   ³​Representado\n\n\n¡Listo! Tenemos toda la tabla en nuestro computador :) Antes de analizarla, tenemos que hacer un par de arreglos.\n\n\nUnificar el nombre de las variables \nSi miramos la tabla anterior, veremos que no hay consistencia en el uso de mayúsculas y minúsculas en los nombres de las variables. Además, algunas de ellas tienen espacios en el nombre, lo que nos forzaría a rodearlas de tildes graves cuando queramos mencionarlas en nuestro código (así: `Sujeto pasivo`).\nPara resolver esto, usaremos la función clean_names() del paquete {janitor} que, como su nombre lo indica, sirve precisamente para limpiar nombres. La opción por defecto es snake case, es decir, todo en minúsculas y las palabras separadas por un guión bajo (así: sujeto_pasivo). Rescribiremos nuestro objeto y luego chequearemos que quedó todo bien con la función names(), que imprime los nombres de las variables de un set de datos.\n\nreuniones <- clean_names(reuniones)\nnames(reuniones)\n\n[1] \"sujeto_pasivo\"        \"fecha_duracion_lugar\" \"materia\"             \n[4] \"asistentes\"           \"representado\"        \n\n\n¡Listo!\n\n\nSeparar las variables de la segunda columna \nLa segunda columna de nuestro data frame tiene tres variables juntas: la fecha de la reunión, su duración en minutos y el lugar en que se llevó a cabo. Tal como está no nos sirve de mucho. Por ejemplo, no podemos filtrar con facilidad por fecha, ni tampoco podemos explorar la duración de las reuniones.\nPara resolver todo esto, lo primero que tendríamos que hacer es separar las variables, para que cada una tenga su propia columna. Para ello, podemos utilizar la función separate() del paquete {tidyr}. En esta función tenemos que indicar la columna que queremos separar, cómo queremos que se llamen las columnas nuevas y cuál es el patrón que separa los datos correspondientes a cada variable. Afortunadamente, hay un patrón. En principio podría parecernos que solo hay un espacio entre cada uno de estos datos (lo que no sería útil, porque no sería un patrón exclusivo para separar cada variable). Sin embargo, si miramos con atención, veremos que son dos espacios:\n\nProbemos, entonces, separar las columnas con ese patrón:\n\nreuniones %>% \n  separate(col = fecha_duracion_lugar, \n           into = c(\"fecha\", \"duracion\", \"lugar\"), \n           sep = \"  \")\n\n# A tibble: 3,381 × 7\n   sujeto_pasivo                     fecha durac…¹ lugar materia asist…² repre…³\n   <chr>                             <chr> <chr>   <chr> <chr>   <chr>   <chr>  \n 1 Pugh Olavarría, Kenneth           2020… 30 Min. ofic… \"Ley d… Clemen… Asocac…\n 2 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Suspe… Gallo … Centro…\n 3 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Se su… Rimbau… MEL - …\n 4 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Suspe… Reinos… Sindic…\n 5 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Audie… Munoz,… VisibL…\n 6 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Por c… Espino… Federa…\n 7 Pugh Olavarría, Kenneth           2020… 30 Min. Arge… \"Reuni… Sallor… Facebo…\n 8 Galilea Vial, Rodrigo             2020… 20 Min. Ofic… \"Alcan… Bssabe… DIDI M…\n 9 Coloma Correa, Juan Antonio       2020… 15 Min. Ofic… \"El Ce… SILVA … Centro…\n10 Bianchi Chelech, Carlos           2020… 30 Min. piso… \"artíc… Guzmán… Asocia…\n# … with 3,371 more rows, and abbreviated variable names ¹​duracion,\n#   ²​asistentes, ³​representado\n\n\n¡Funciona! Sin embargo, obtuvimos una  advertencia :\n\n\nWarning: Expected 3 pieces. Additional pieces discarded in 48 rows [56, 63, 74,\n87, 224, 234, 242, 464, 474, 502, 529, 553, 580, 642, 651, 721, 765, 775, 875,\n893, ...].\n\n\nExpected 3 pieces. Additional pieces discarded in 48 rows. R esperaba poder dividir nuestra columna en tres, es decir, encontrar dos veces en cada celda nuestro patrón de dos espacios; sin embargo, en 48 ocasiones volvió a encontrar otros dos espacios. En esos casos, separó una cuarta columna y la descartó. ¿De dónde salieron esos espacios extra? Probablemente, errores de tipeo al ingresar los datos. ¿Cómo podemos resolverlo? La función separate() tiene un argumento adicional: extra. Con extra le indicamos qué queremos que haga en caso de que al dividir según nuestro patrón encuentre más piezas de las esperadas. La opción que usaremos será \"merge\": queremos que fusione todo en la última columna. Es decir, que luego de separar fecha y duración, todo lo que quede lo deje como parte de la columna lugar:\n\nreuniones %>% \n  separate(col = fecha_duracion_lugar, \n           into = c(\"fecha\", \"duracion\", \"lugar\"), \n           sep = \"  \", \n           extra = \"merge\")\n\n# A tibble: 3,381 × 7\n   sujeto_pasivo                     fecha durac…¹ lugar materia asist…² repre…³\n   <chr>                             <chr> <chr>   <chr> <chr>   <chr>   <chr>  \n 1 Pugh Olavarría, Kenneth           2020… 30 Min. ofic… \"Ley d… Clemen… Asocac…\n 2 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Suspe… Gallo … Centro…\n 3 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Se su… Rimbau… MEL - …\n 4 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Suspe… Reinos… Sindic…\n 5 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Audie… Munoz,… VisibL…\n 6 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Por c… Espino… Federa…\n 7 Pugh Olavarría, Kenneth           2020… 30 Min. Arge… \"Reuni… Sallor… Facebo…\n 8 Galilea Vial, Rodrigo             2020… 20 Min. Ofic… \"Alcan… Bssabe… DIDI M…\n 9 Coloma Correa, Juan Antonio       2020… 15 Min. Ofic… \"El Ce… SILVA … Centro…\n10 Bianchi Chelech, Carlos           2020… 30 Min. piso… \"artíc… Guzmán… Asocia…\n# … with 3,371 more rows, and abbreviated variable names ¹​duracion,\n#   ²​asistentes, ³​representado\n\n\nAhora sí funciona tal como esperábamos :)\nReescribiremos nuestro objeto para guardar los cambios:\n\nreuniones <- reuniones %>% \n  separate(col = fecha_duracion_lugar, \n           into = c(\"fecha\", \"duracion\", \"lugar\"), \n           sep = \"  \", \n           extra = \"merge\")\n\n\n\nLa fecha como fecha \nPor fin tenemos la variable fecha como una columna independiente. Sin embargo, actualmente es de tipo caracter.\n\nstr(reuniones)\n\ntibble [3,381 × 7] (S3: tbl_df/tbl/data.frame)\n $ sujeto_pasivo: chr [1:3381] \"Pugh Olavarría, Kenneth\" \"Huenchumilla Jaramillo, Francisco\" \"Huenchumilla Jaramillo, Francisco\" \"Huenchumilla Jaramillo, Francisco\" ...\n $ fecha        : chr [1:3381] \"2020-11-19\" \"2020-03-26\" \"2020-03-26\" \"2020-03-23\" ...\n $ duracion     : chr [1:3381] \"30 Min.\" \"30 Min.\" \"30 Min.\" \"30 Min.\" ...\n $ lugar        : chr [1:3381] \"oficina valparaiso\" \"Congreso Nacional - Morande 441\" \"Congreso Nacional - Morande 441\" \"Congreso Nacional - Morande 441\" ...\n $ materia      : chr [1:3381] \"Ley de financiamiento estrategia de las FFAA\" \"Suspende reunión, por contingencia sanitaria que enfrenta el país relacionada al Covid-19\" \"Se suspende, por contingencia sanitaria que enfrenta el país relacionada al Covid-19\" \"Suspende reunión, por contingencia sanitaria que enfrenta el país relacionada al Covid-19\" ...\n $ asistentes   : chr [1:3381] \"Clement, Arturo; Picón Gutiérrez, Francisco Roberto; Del Solar Agüero, Felipe; Valdes Saavedra, José Joaquin Valdes\" \"Gallo Delgado, Fatima Patricia; Puelle, María Jimena\" \"Rimbaud, Axel\" \"Reinoso Cifuentes, Mauricio; Bustos Munizaga, Maggie; Bielefeldt Herrería, Sebastián\" ...\n $ representado : chr [1:3381] \"Asocacion de la Industria del Salmón de Chile AG\" \"Centro de Estudios de Conflicto y Cohesión Social (COES)\" \"MEL - Movimiento contra el Exceso de velocidad Letal\" \"Sindicato Número 2 Empresa Conservador de Bienes Raíces de Santiago\" ...\n\n\nLa transformaremos en una variables de tipo fecha () usando la función as_date() del paquete {lubridate}.\n\nreuniones <- reuniones %>% \n  mutate(fecha = as_date(fecha))\n\n\n\nLa duración como variable numérica \nLa variable duración también es de tipo caracter. No podemos convertirla aún en numérica con as.numeric(), ya que el hecho de que además del número de minutos diga Min. haría que todos los valores queden como NA. Por lo tanto, primero tenemos que eliminar todo lo que no sea la cantidad de minutos. Para eso, vamos a utilizar la función str_remove() del paquete {stringr} para remover \" Min.\".\n\nreuniones %>% \n  mutate(duracion = str_remove(duracion, \" Min.\"), \n         duracion = as.numeric(duracion))\n\n# A tibble: 3,381 × 7\n   sujeto_pasivo                fecha      durac…¹ lugar materia asist…² repre…³\n   <chr>                        <date>       <dbl> <chr> <chr>   <chr>   <chr>  \n 1 Pugh Olavarría, Kenneth      2020-11-19      30 ofic… \"Ley d… Clemen… Asocac…\n 2 Huenchumilla Jaramillo, Fra… 2020-03-26      30 Cong… \"Suspe… Gallo … Centro…\n 3 Huenchumilla Jaramillo, Fra… 2020-03-26      30 Cong… \"Se su… Rimbau… MEL - …\n 4 Huenchumilla Jaramillo, Fra… 2020-03-23      30 Cong… \"Suspe… Reinos… Sindic…\n 5 Huenchumilla Jaramillo, Fra… 2020-03-23      30 Cong… \"Audie… Munoz,… VisibL…\n 6 Huenchumilla Jaramillo, Fra… 2020-03-23      30 Cong… \"Por c… Espino… Federa…\n 7 Pugh Olavarría, Kenneth      2020-03-13      30 Arge… \"Reuni… Sallor… Facebo…\n 8 Galilea Vial, Rodrigo        2020-03-11      20 Ofic… \"Alcan… Bssabe… DIDI M…\n 9 Coloma Correa, Juan Antonio  2020-03-11      15 Ofic… \"El Ce… SILVA … Centro…\n10 Bianchi Chelech, Carlos      2020-03-11      30 piso… \"artíc… Guzmán… Asocia…\n# … with 3,371 more rows, and abbreviated variable names ¹​duracion,\n#   ²​asistentes, ³​representado\n\n\nComo el resultado es el esperado, reescribiremos el objeto para guardar los cambios.\n\nreuniones <- reuniones %>% \n  mutate(duracion = str_remove(duracion, \" Min.\"), \n         duracion = as.numeric(duracion))\n\n¡Listo! Nuestros datos ya están lo suficientemente limpios y ordenados como para poder analizarlos.\n\n\nGuardar los datos \nAhora que tenemos la tabla de audiencias en un solo data frame ordenado, podríamos querer guardar nuestro objeto como archivo .csv. Hay dos cosas que tenemos que considerar:\n\nNo podemos guardar el archivo usando como delimitador comas o puntos y comas, ya que algunas columnas contienen esos signos de puntuación.\nEstos datos cambian con el tiempo, así que sería importante que el nombre del archivo tuviera la fecha de extracción.\n\nPara resolver el primer punto, usaremos como delimitador una barra |. Es un signo que no aparece en ninguna columna. Para resolver el segundo, crearemos un objeto que contenga la fecha de hoy con la función today() del paquete {lubridate}. Luego, usaremos el paquete {glue} para componer nuestro nombre de archivo:\n\nhoy <- today()\nwrite_delim(reuniones, glue(\"reuniones_senadores_{hoy}.csv\"), delim = \"|\")\n\nComo hoy es “2020-05-03”, el archivo creado tiene como nombre: reuniones_senadores_2020-05-03.csv. Si lo guardara mañana, el nombre cambiaría.\n\n\nSegunda parte: temas de las reuniones y principales lobistas \nEn la segunda parte de este tutorial:\n\nrevisaremos cómo hacer búsquedas por palabras clave en el contenido de las reuniones\naveriguaremos quiénes solicitan más audiencias, con qué senadores/as se han reunido y los intereses de quién representan.\n\nAmbas cosas implicarán trabajar con expresiones regulares y funciones del paquete {stringr}.\n\n\n\n\n\nNotas\n\n\nLo primero-primero que debería hacer es seguir ciertas normas de “etiqueta” y averiguar si tengo autorización para escrapear la página. Sin embargo, desde mi punto de vista (que puedes o no compartir), estos son datos de interés público y están disponibles en un sitio web que es público, por lo que no considero que sea necesario “pedir permiso”. En otro post más adelante mostraré cómo ser cortés a la hora de escrapear contenido.↩︎\nCuando tenemos más de un elemento con la misma etiqueta, como en este caso, podemos seleccionarlo por la posición cuando leemos la etiqueta. El código que tendríamos que haber utilizado es:\nreuniones_html %>% \n  html_elements(\"table:nth-child(2)\") %>% \n  html_table()\nPara este post preferí mostrar el procedimiento que uno haría cuando recién empieza a aplicar este tipo de técnicas.↩︎"
-  },
-  {
-    "objectID": "blog.html",
-    "href": "blog.html",
-    "title": "blog",
-    "section": "",
-    "text": "Aquí hay tutoriales, pero sobre todo apuntes de cosas que creo que volveré a usar en el futuro.\nTutorials and how-to guides (but mostly code snippets and notes about things I will probably need in the future).\n\n\n\n\n  \n\n\n\n\nCómo compartir documentos de Quarto en formato html\n\n\n\n\n\n\n\nen español\n\n\nquarto\n\n\nr\n\n\npython\n\n\ngit-guthub\n\n\n \n\n\n\n\nSep 29, 2022\n\n\n\n\n\n\n  \n\n\n\n\nReconocimiento óptico de caracteres (OCR) con pytesseract\n\n\n\n\n\n\n\nen español\n\n\npython\n\n\nocr\n\n\n \n\n\n\n\nAug 20, 2021\n\n\n\n\n\n\n  \n\n\n\n\nLobby en el Senado. Parte 2: exploración de los registros de audiencias\n\n\n\n\n\n\n\nen español\n\n\nr\n\n\nweb scraping\n\n\n \n\n\n\n\nJun 3, 2020\n\n\n\n\n\n\n  \n\n\n\n\nLobby en el Senado. Parte 1: extracción de los registros de audiencias\n\n\n\n\n\n\n\nen español\n\n\nr\n\n\nweb scraping\n\n\n \n\n\n\n\nMay 3, 2020\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "posts/scraping-audiencias-senado-parte-2.html",
-    "href": "posts/scraping-audiencias-senado-parte-2.html",
-    "title": "Lobby en el Senado. Parte 2: exploración de los registros de audiencias",
-    "section": "",
-    "text": "En la primera parte de este tutorial, vimos cómo utilizar la tećnica conocida como web scraping para extraer información de la página de lobby del Senado de Chile. Usando R, importamos la tabla con el registro de las reuniones que sostiene cada senador/a y la transformamos para que quedara lista para el análisis.\nEn esta segunda parte, revisaremos algunas estrategias para hacer búsquedas en el contenido de las reuniones. También, averiguaremos quiénes solicitan más audiencias, los intereses de quiénes representan y con qué senadores/as se han reunido.\nEl objetivo principal será mostrar cómo hacer búsquedas en nuestros datos usando expresiones regulares y funciones del paquete {stringr}. También veremos cómo separar observaciones que están en una misma fila usando el paquete {tidyr}."
-  },
-  {
-    "objectID": "posts/scraping-audiencias-senado-parte-2.html#conclusiones",
-    "href": "posts/scraping-audiencias-senado-parte-2.html#conclusiones",
-    "title": "Lobby en el Senado. Parte 2: exploración de los registros de audiencias",
-    "section": "Conclusiones",
-    "text": "Conclusiones\nEn este tutorial en dos partes mostramos el paso a paso para escrapear una tabla de un sitio web y limpiar los datos para que sean analizables. Nos enfocamos en la página de audiencias del Senado, ya que se trata de un tema de relevancia pública y en el que es importante que los datos estén fácilmente accesibles.\nUno de los principales problemas que enfrentamos fue que, como se trata de datos ingresados manualmente, hay muchas incosistencias, lo que nos obliga a crear patrones de búsqueda complejos que puedan lidiar con eso. Como ejemplo adicional a lo ya visto, miremos la duración de las reuniones:\n\n\n\n\n\n¿Realmente hay senadores/as que sostienen reuniones de 600 minutos? Claramente se trataría de un problema de ingreso de los datos .\nEn un próximo tutorial sobre web scraping veremos qué hacer cuando la información de interés está en más de una página y repartida en distintas etiquetas. Por el momento, si quieres replicar el análisis que hicimos acá, todo el código está disponible en :computer:este proyecto en rstudio.cloud."
-  },
-  {
-    "objectID": "posts/ocr-con-pytesseract.html",
-    "href": "posts/ocr-con-pytesseract.html",
-    "title": "Reconocimiento óptico de caracteres (OCR) con pytesseract",
-    "section": "",
-    "text": "En este caso, la imagen corresponde a la primera página del libro “Historia de la enseñanza en Chile” de Amanda Labarca, quien fuese la primera mujer en ser profesora titular de la Universidad de Chile.\nA continuación se presenta el paso a paso para hacer este procesamiento:\n\n1. Instalar tesseract \nEl primer paso es instalar tesseract a través del terminal/línea de comandos, indicando que nos interesa el modelo para español (spa)\nsudo apt install tesseract-ocr-spa\nPara chequear que todo quedó bien, podemos ejecutar el siguiente comando, que nos indicará las lenguas en que tesseract está disponible:\ntesseract --list-langs\nSi no has utilizado tesseract antes, deberías ver algo así:\nList of available languages (3):\nspa\neng\nosd\n\n\n2. Instalar pytesseract y pillow \nAhora, instalaremos pytesseract, la librería que nos permitirá utilizar tesseract desde python. También instalaremos pillow, que en este caso nos servirá para importar la imagen que procesaremos.\npip install pytesseract\npip install pillow\n\n\n3. Procesar la imagen \nAhora que tenemos todo instalado, ya podemos procesar nuestra imagen, que se llama amanda-labarca.png:\nimport pytesseract\nfrom PIL import Image\n\namandalabarca = pytesseract.image_to_string(Image.open(\"amanda-labarca.png\"), lang = \"spa\")\nListo! Revisemos cómo quedó.\nprint(amandalabarca)\n\nAL LECTOR\n\nNo sin timidez empecé a redactar las páginas de\neste libro. Aunque a la enseñanza chilena he dedi-\ncado los más activos años de mi existencia y durante\nlos últimos tres he tenido a mi cargo el seminario\nde investigación de sus problemas en el Instituto\nPedagógico de la Universidad de Chile, no me juzgo\ncapacitada para emprender la obra de historiarla.\nFué la necesidad la que me impulsó a hacerlo. Re-\nqueríamos mis alumnos y yo una síntesis sistemática\ny completa de los esfuerzos chilenos en esta rama\nde la cultura, para darnos cuenta del por qué de algu-\nnos problemas actuales. Y me di a la tarea de pre-\npararla.\n\nSeguramente, este ensayo mío va a ; adoleter de\nvacíos y de involuntarias omisiones. Tan prolijos co-\nmo hemos sido los chilenos para conservar los docu-\nmentos de nuestro desarrollo civil y militar, tan\nexactos para referirlos en minuciosas crónicas, en\nmateria de educación, incluso del siglo XIX y del\n*presente, no existen recopilaciones completas. El\nMinisterio de Instrucción Pública ha dejado de\npublicar sus Memorias. Las otras reparticiones eje-\ncutivas que mantienen escuelas especiales, principal-\nmente el antiguo Ministerio de Industria y Obras\nPúblicas, el de Guerra y Marina (hoy Defensa), el\nde Agricultura, el de Justicia, etc., no han publicado\nen series permanentes los detalles de su labor didác-\ntica. Marca una excepción la Universidad de Chile,\n\n\nPróximos pasos \nObviamente, el resultado obtenido no está listo para poder ser utilizado. Al menos tendríamos que resolver el problema de los saltos de línea, sobre todo en los casos en que las palabras quedaron cortadas con un guión. Dependiendo del nivel de precisión que requiramos en nuestro análisis, también tendríamos que revisar los casos en que el procesamiento no fue perfecto, como al inicio del segundo párrafo, en que “adolecer” quedó como “adoleter”."
-  },
-  {
-    "objectID": "es/proyectos.html",
-    "href": "es/proyectos.html",
-    "title": "proyectos",
-    "section": "",
-    "text": "Software Sustainability Institute\n\n\n\n\n\n\n\n\n\n\n\n\n\nProgramming Historian\n\n\n\n\n\n\n\n\n\n\n\n\n\nLatinR\n\n\n\n\n\n\n\n\n\n\n\n\n\nRLadies\n\n\n\n\n\n\n\n\n\n\n\n\n\nTraducción de R4DS, {datos} & {dados}\n\n\n\n\n\n\n\n\n\n\n\n\n\n{guaguas}\n\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "en/projects/programming-historian.html",
@@ -546,6 +56,13 @@
     "text": "On October 25, 2017, an announcement was made by Heather Turner on the R User Group (RUG) Organizers Slack: the R Foundation Conference Committee was interested in the emergence of academic-focused R events in regions not currently covered by useR! In less than a week, we had organized our first videoconference to start thinking about how to face the challenge. This quick response was not the result of mere luck, but the consequence of a year in which the R community — through its local RUGs and social media presence— grew stronger in South America. By mid November everything was set up: a name, a place, a date, and a motivated international organizing committee. The first edition took place in Buenos Aires, Argentina (2018) and the second in Santiago de Chile, Chile (2018). Since 2020 we have run LatinR as a virtual event."
   },
   {
+    "objectID": "en/teaching.html",
+    "href": "en/teaching.html",
+    "title": "teaching",
+    "section": "",
+    "text": "At Professional Certificate Programs\n Data Science Specialization (2018 - current) Faculty of Mathematics, Catholic University of Chile Courses: Introduction to R Programming, Text Mining\nData Visualization Specialization (2018 - current) School of Design, Catholic University of Chile Course: Text Visualization & Digital Humanities\n\n\n At Undergraduate Level\n Statistics Degree (2019 - current) Faculty of Mathematics, Catholic University of Chile Course: Communication Skills for Statisticians\nSociology Degree (2022) Faculty of Social Sciences, University of Concepción, Chile Course: Introduction to Data Processing and Visualization using R\nJournalism Degree (2019 - 2020) Faculty of Communications, Universidad Diego Portales, Chile Course: R Programming for Journalists\n\n\n At Graduate Level\n Master in Data Journalism and Visualization (2021 - current) Alcalá de Henares University, Spain Workshop: R Programming\nMaster in Information Processing and Management (2021) Faculty of Engineering, Catholic University of Chile Courses: Natural Language Processing, Information Retrieval\nPh.D. in Education (2019 - current) Faculty of Education, Catholic University of Chile Workshop: Introduction to R Programming\n\n\n Tutorials at R Conferences\n Effective Visualizations with ggplot2: beyond defaults useR! 2022\nRegular expressions for data cleaning and transformation (2020) LatinR 2020\nText Mining ConectaR\n\n\n Workshops for the R Community\n How to prepare a proposal for an R conference or meetup.  RLadies Chile + LatinR\nWeb scraping using {rvest}  I have run this workshop for RLadies Berlin (in-person), RLadies Dublin (online), RLadies Johannesburg (online), RLadies Tunis (online) & RLadies Santiago (online)\nText Mininig A three-session workshop offered by Data Science UC for the Spanish-speaking R Community.\nData visualization with {ggplot2} y {gganimate}  RLadies Valparaíso\nExtracting tables from a PDF RLadies Santiago"
+  },
+  {
     "objectID": "en/talks/2020-wids-santiago.html",
     "href": "en/talks/2020-wids-santiago.html",
     "title": "‘Aprender a programar viniendo de cualquier parte’",
@@ -579,13 +96,6 @@
     "title": "‘Cómo hacer cosas con palabras: aprender a programar con un enfoque comunicativo’",
     "section": "",
     "text": "Talk given at the 2018 edition of StarsConf."
-  },
-  {
-    "objectID": "en/talks/2021-ach.html",
-    "href": "en/talks/2021-ach.html",
-    "title": "‘Visualizing Patterns of Stability and Change: An Analysis of the Presidential Messages in Chile (1832-2021)’",
-    "section": "",
-    "text": "In this talk, I presented some results of my Ph.D. project. The talks were not recorded ."
   },
   {
     "objectID": "en/talks/2018-visdatos.html",
@@ -656,6 +166,13 @@
     "title": "LatinR",
     "section": "",
     "text": "Soy co-fundadora y co-organizadora de LatinR, la Conferencia Latinoamericana sobre Uso de R en Investigación y Desarrollo. La primera edición presencial se realizó en Buenos Aires, Argentina (2018) y la segunda en Santiago de Chile en 2019. Desde 2020 LatinR se lleva a cabo en modalidad online."
+  },
+  {
+    "objectID": "es/proyectos.html",
+    "href": "es/proyectos.html",
+    "title": "proyectos",
+    "section": "",
+    "text": "Software Sustainability Institute\n\n\n\n\n\n\n\n\n\n\n\n\n\nProgramming Historian\n\n\n\n\n\n\n\n\n\n\n\n\n\nLatinR\n\n\n\n\n\n\n\n\n\n\n\n\n\nRLadies\n\n\n\n\n\n\n\n\n\n\n\n\n\nTraducción de R4DS, {datos} & {dados}\n\n\n\n\n\n\n\n\n\n\n\n\n\n{guaguas}\n\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "es/charlas.html",
@@ -742,10 +259,52 @@
     "text": "Diplomados\n Diplomado en Data Science (2018 - actualidad) Facultad de Matemáticas, Universidad Católica de Chile Cursos: Introducción a la programación en R, Minería de textos\nDiplomado en Visualización de Datos (2018 - actualidad) Escuela de Diseño, Universidad Católica de Chile Curso: Visualización de texots y Humanidades Digitales\n\n\n Carreras de pregrado\n Estadística (2019 - current) Facultad de Matemáticas, Universidad Católica de Chile Curso: Habilidades Comunicativas para Estadística\nSociología (2022) Facultad de Ciencias Sociales, Universidad de Concepción, Chile Curso: Introducción al procesamiento y visualización de datos con R\nPeriodismo (2019 - 2020) Facultad de Comunicación y Letras, Universidad Diego Portales, Chile Curso: Programación en R para Periodistas\n\n\n Programas de posgrado\n Master Periodismo y Visualización de Datos (2021 - current) Universidad Alcalá de Henares, España Taller: Programación en R\nMagíster en Procesamiento y Gestión de la Información (2021) Facultad de Ingeniería, Universidad Católica de Chile Cursos: Procesamiento del Lenguaje Natural, Recuperación de Información\nDoctorado en Educación (2019 - current) Facultad de Educación, Universidad Católica de Chile Taller: Introducción al análisis de datos con R\n\n\n Talleres en conferencias de R\n Visualizaciones efectivas con ggplot2: más allá de las opciones por defecto useR! 2022\nExpresiones regulares para la limpiezsa y transformación de datos (2020) LatinR 2020\nText Mining ConectaR\n\n\n Talleres en eventos de la comunidad de R\n Cómo preparar una propuesta de presentación para una conferencia o meetup sobre R.  RLadies Chile + LatinR\nWeb scraping usando {rvest}  He realizado versiones de este taller para distintos capítulos de RLadies: RLadies Berlin (en persona), RLadies Dublin (online), RLadies Johannesburg (online), RLadies Tunis (online) & RLadies Santiago (online)\nText Mininig Taller de tres sesiones ofrecido por DataUC para la comunidad hispanoparlante de R.\nVisualización de datos con {ggplot2} y {gganimate}  RLadies Valparaíso\nExtracción de tablas desde un PDF RLadies Santiago\nY varios otros talleres más que alargarían mucho esta lista."
   },
   {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "riva quiroga",
+    "section": "",
+    "text": "RIVA QUIROGA"
+  },
+  {
+    "objectID": "blog.html",
+    "href": "blog.html",
+    "title": "blog",
+    "section": "",
+    "text": "Aquí hay tutoriales, pero sobre todo apuntes de cosas que creo que volveré a usar en el futuro.\nTutorials and how-to guides (but mostly code snippets and notes about things I will probably need in the future).\n\n\n\n\n  \n\n\n\n\nCómo compartir documentos de Quarto en formato html\n\n\n\n\n\n\n\nen español\n\n\nquarto\n\n\nr\n\n\npython\n\n\ngit-guthub\n\n\n \n\n\n\n\nSep 29, 2022\n\n\n\n\n\n\n  \n\n\n\n\nReconocimiento óptico de caracteres (OCR) con pytesseract\n\n\n\n\n\n\n\nen español\n\n\npython\n\n\nocr\n\n\n \n\n\n\n\nAug 20, 2021\n\n\n\n\n\n\n  \n\n\n\n\nLobby en el Senado. Parte 2: exploración de los registros de audiencias\n\n\n\n\n\n\n\nen español\n\n\nr\n\n\nweb scraping\n\n\n \n\n\n\n\nJun 3, 2020\n\n\n\n\n\n\n  \n\n\n\n\nLobby en el Senado. Parte 1: extracción de los registros de audiencias\n\n\n\n\n\n\n\nen español\n\n\nr\n\n\nweb scraping\n\n\n \n\n\n\n\nMay 3, 2020\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "posts/scraping-audiencias-senado-parte-1.html",
+    "href": "posts/scraping-audiencias-senado-parte-1.html",
+    "title": "Lobby en el Senado. Parte 1: extracción de los registros de audiencias",
+    "section": "",
+    "text": "Actualmente, cuando accedemos a la página de audiencias nos encontramos con una sola tabla que contiene todos los registros de reuniones desde 2014 a la fecha. Si queremos encontrar algo, solo podemos hacerlo con la opción de buscar de nuestro navegador. No es posible filtrar por senador/a para ver todas sus reuniones. Tampoco es posible buscar patrones complejos (por ejemplo, varias palabras al mismo tiempo) y menos explorar quiénes han solicitado más reuniones .\n\nEl objetivo de este tutorial es mostrar paso a paso cómo convetir esa tabla en un set de datos analizable en R. Es un ejemplo sencillo de web scraping porque solo trabajaremos con un elemento del sitio web. El principal desafío será limpiar los datos para poder utilizarlos.\nEn esta primera parte mostraremos el proceso de obtención y limpieza de los datos. En la segunda, exploraremos dos aspectos: veremos cómo hacer búsquedas por palabras clave en el contenido de las reuniones y averiguaremos quiénes solicitan más audiencias, con qué senadores/as se han reunido y los intereses de quién representan.\nAlgunas de las cosas que mostraremos cómo hacer a lo largo de esta primera parte:\n\nescrapear datos que se encuentran en una tabla usando el paquete {rvest}\nseparar variables que se encuentran dentro de una misma columna usando el paquete {tidyr}\ncrear nombres de archivos que incluyan la fecha en que se crearon usando los paquetes {lubridate} y {glue}.\n\n\nLos paquetes que utilizaremos \n\ninstall.packages(\"tidyverse\")\ninstall.packages(\"janitor\")\n\n\nlibrary(rvest) \nlibrary(dplyr)\nlibrary(janitor) \nlibrary(tidyr) \nlibrary(lubridate)\nlibrary(stringr)\nlibrary(glue)\nlibrary(readr)\n\n\n\nImportar los datos \nLo primero que tenemos que hacer es leer los datos desde el sitio web del Senado1. Con la función read_html() importaremos todo el código html de la página de audiencias y lo guardaremos en un objeto de R al que llamaremos reuniones_html.\n\nreuniones_html <- read_html(\"https://www.senado.cl/appsenado/index.php?mo=lobby&ac=GetReuniones\")\n\nPara poder extraer la información de la tabla necesitamos saber cuál es su etiqueta html. Usualmente las tablas tienen la etiqueta table, pero lo vamos a corroborar utilizando Selector Gadget. Con esta extensión de Google Chrome podemos hacer clic sobre un elemento de la página para ver su etiqueta:\n Ahora, extraeremos la información de la etiqueta html que nos interesa y la guardaremos en un objeto al que llamaremos reuniones. Para seleccionar la etiqueta usamos la función html_elements() y luego con html_table() indicamos que queremos leer la tabla como tal (es decir, que queremos mantener ese formato):\n\nreuniones <- reuniones_html %>% \n  html_elements(\"table\") %>% \n  html_table()\n\nEn nuestro ambiente global (Global Environment) tenemos ahora el objeto reuniones, que corresponde a una lista de 2 elementos. Si lo revisamos usando View(reuniones), veremos que el primero de ellos corresponde a la tabla pequeña que está encima de la tabla con las audiencias. La tabla que realmente nos interesa es la segunda ([[2]])2.\n\nLo que haremos a continuación será quedarnos solo con el segundo elemento de la lista (es decir, reuniones[[2]]) y convertir esta tabla en un tibble, un tipo especial de data frame. Convertirlo a un tibble no es un paso obligatorio, pero tiene ventajas como, por ejemplo, la forma en que se imprime en la consola. Si quieres conocer más detalles sobre los tibbles, puedes revisar el capítulo correspondiente de “R para Ciencia de Datos”\nReescribiremos entonces nuestro objeto para guardar estos cambios:\n\nreuniones <- tibble(reuniones[[2]])\n\nhead(reuniones)\n\n# A tibble: 6 × 5\n  `Sujeto pasivo`                   Fecha - Duración -…¹ materia Asist…² Repre…³\n  <chr>                             <chr>                <chr>   <chr>   <chr>  \n1 Pugh Olavarría, Kenneth           2020-11-19  30 Min.… Ley de… Clemen… Asocac…\n2 Huenchumilla Jaramillo, Francisco 2020-03-26  30 Min.… Suspen… Gallo … Centro…\n3 Huenchumilla Jaramillo, Francisco 2020-03-26  30 Min.… Se sus… Rimbau… MEL - …\n4 Huenchumilla Jaramillo, Francisco 2020-03-23  30 Min.… Suspen… Reinos… Sindic…\n5 Huenchumilla Jaramillo, Francisco 2020-03-23  30 Min.… Audien… Munoz,… VisibL…\n6 Huenchumilla Jaramillo, Francisco 2020-03-23  30 Min.… Por co… Espino… Federa…\n# … with abbreviated variable names ¹​`Fecha - Duración - Lugar`, ²​Asistentes,\n#   ³​Representado\n\n\n¡Listo! Tenemos toda la tabla en nuestro computador :) Antes de analizarla, tenemos que hacer un par de arreglos.\n\n\nUnificar el nombre de las variables \nSi miramos la tabla anterior, veremos que no hay consistencia en el uso de mayúsculas y minúsculas en los nombres de las variables. Además, algunas de ellas tienen espacios en el nombre, lo que nos forzaría a rodearlas de tildes graves cuando queramos mencionarlas en nuestro código (así: `Sujeto pasivo`).\nPara resolver esto, usaremos la función clean_names() del paquete {janitor} que, como su nombre lo indica, sirve precisamente para limpiar nombres. La opción por defecto es snake case, es decir, todo en minúsculas y las palabras separadas por un guión bajo (así: sujeto_pasivo). Rescribiremos nuestro objeto y luego chequearemos que quedó todo bien con la función names(), que imprime los nombres de las variables de un set de datos.\n\nreuniones <- clean_names(reuniones)\nnames(reuniones)\n\n[1] \"sujeto_pasivo\"        \"fecha_duracion_lugar\" \"materia\"             \n[4] \"asistentes\"           \"representado\"        \n\n\n¡Listo!\n\n\nSeparar las variables de la segunda columna \nLa segunda columna de nuestro data frame tiene tres variables juntas: la fecha de la reunión, su duración en minutos y el lugar en que se llevó a cabo. Tal como está no nos sirve de mucho. Por ejemplo, no podemos filtrar con facilidad por fecha, ni tampoco podemos explorar la duración de las reuniones.\nPara resolver todo esto, lo primero que tendríamos que hacer es separar las variables, para que cada una tenga su propia columna. Para ello, podemos utilizar la función separate() del paquete {tidyr}. En esta función tenemos que indicar la columna que queremos separar, cómo queremos que se llamen las columnas nuevas y cuál es el patrón que separa los datos correspondientes a cada variable. Afortunadamente, hay un patrón. En principio podría parecernos que solo hay un espacio entre cada uno de estos datos (lo que no sería útil, porque no sería un patrón exclusivo para separar cada variable). Sin embargo, si miramos con atención, veremos que son dos espacios:\n\nProbemos, entonces, separar las columnas con ese patrón:\n\nreuniones %>% \n  separate(col = fecha_duracion_lugar, \n           into = c(\"fecha\", \"duracion\", \"lugar\"), \n           sep = \"  \")\n\n# A tibble: 3,381 × 7\n   sujeto_pasivo                     fecha durac…¹ lugar materia asist…² repre…³\n   <chr>                             <chr> <chr>   <chr> <chr>   <chr>   <chr>  \n 1 Pugh Olavarría, Kenneth           2020… 30 Min. ofic… \"Ley d… Clemen… Asocac…\n 2 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Suspe… Gallo … Centro…\n 3 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Se su… Rimbau… MEL - …\n 4 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Suspe… Reinos… Sindic…\n 5 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Audie… Munoz,… VisibL…\n 6 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Por c… Espino… Federa…\n 7 Pugh Olavarría, Kenneth           2020… 30 Min. Arge… \"Reuni… Sallor… Facebo…\n 8 Galilea Vial, Rodrigo             2020… 20 Min. Ofic… \"Alcan… Bssabe… DIDI M…\n 9 Coloma Correa, Juan Antonio       2020… 15 Min. Ofic… \"El Ce… SILVA … Centro…\n10 Bianchi Chelech, Carlos           2020… 30 Min. piso… \"artíc… Guzmán… Asocia…\n# … with 3,371 more rows, and abbreviated variable names ¹​duracion,\n#   ²​asistentes, ³​representado\n\n\n¡Funciona! Sin embargo, obtuvimos una  advertencia :\n\n\nWarning: Expected 3 pieces. Additional pieces discarded in 48 rows [56, 63, 74,\n87, 224, 234, 242, 464, 474, 502, 529, 553, 580, 642, 651, 721, 765, 775, 875,\n893, ...].\n\n\nExpected 3 pieces. Additional pieces discarded in 48 rows. R esperaba poder dividir nuestra columna en tres, es decir, encontrar dos veces en cada celda nuestro patrón de dos espacios; sin embargo, en 48 ocasiones volvió a encontrar otros dos espacios. En esos casos, separó una cuarta columna y la descartó. ¿De dónde salieron esos espacios extra? Probablemente, errores de tipeo al ingresar los datos. ¿Cómo podemos resolverlo? La función separate() tiene un argumento adicional: extra. Con extra le indicamos qué queremos que haga en caso de que al dividir según nuestro patrón encuentre más piezas de las esperadas. La opción que usaremos será \"merge\": queremos que fusione todo en la última columna. Es decir, que luego de separar fecha y duración, todo lo que quede lo deje como parte de la columna lugar:\n\nreuniones %>% \n  separate(col = fecha_duracion_lugar, \n           into = c(\"fecha\", \"duracion\", \"lugar\"), \n           sep = \"  \", \n           extra = \"merge\")\n\n# A tibble: 3,381 × 7\n   sujeto_pasivo                     fecha durac…¹ lugar materia asist…² repre…³\n   <chr>                             <chr> <chr>   <chr> <chr>   <chr>   <chr>  \n 1 Pugh Olavarría, Kenneth           2020… 30 Min. ofic… \"Ley d… Clemen… Asocac…\n 2 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Suspe… Gallo … Centro…\n 3 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Se su… Rimbau… MEL - …\n 4 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Suspe… Reinos… Sindic…\n 5 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Audie… Munoz,… VisibL…\n 6 Huenchumilla Jaramillo, Francisco 2020… 30 Min. Cong… \"Por c… Espino… Federa…\n 7 Pugh Olavarría, Kenneth           2020… 30 Min. Arge… \"Reuni… Sallor… Facebo…\n 8 Galilea Vial, Rodrigo             2020… 20 Min. Ofic… \"Alcan… Bssabe… DIDI M…\n 9 Coloma Correa, Juan Antonio       2020… 15 Min. Ofic… \"El Ce… SILVA … Centro…\n10 Bianchi Chelech, Carlos           2020… 30 Min. piso… \"artíc… Guzmán… Asocia…\n# … with 3,371 more rows, and abbreviated variable names ¹​duracion,\n#   ²​asistentes, ³​representado\n\n\nAhora sí funciona tal como esperábamos :)\nReescribiremos nuestro objeto para guardar los cambios:\n\nreuniones <- reuniones %>% \n  separate(col = fecha_duracion_lugar, \n           into = c(\"fecha\", \"duracion\", \"lugar\"), \n           sep = \"  \", \n           extra = \"merge\")\n\n\n\nLa fecha como fecha \nPor fin tenemos la variable fecha como una columna independiente. Sin embargo, actualmente es de tipo caracter.\n\nstr(reuniones)\n\ntibble [3,381 × 7] (S3: tbl_df/tbl/data.frame)\n $ sujeto_pasivo: chr [1:3381] \"Pugh Olavarría, Kenneth\" \"Huenchumilla Jaramillo, Francisco\" \"Huenchumilla Jaramillo, Francisco\" \"Huenchumilla Jaramillo, Francisco\" ...\n $ fecha        : chr [1:3381] \"2020-11-19\" \"2020-03-26\" \"2020-03-26\" \"2020-03-23\" ...\n $ duracion     : chr [1:3381] \"30 Min.\" \"30 Min.\" \"30 Min.\" \"30 Min.\" ...\n $ lugar        : chr [1:3381] \"oficina valparaiso\" \"Congreso Nacional - Morande 441\" \"Congreso Nacional - Morande 441\" \"Congreso Nacional - Morande 441\" ...\n $ materia      : chr [1:3381] \"Ley de financiamiento estrategia de las FFAA\" \"Suspende reunión, por contingencia sanitaria que enfrenta el país relacionada al Covid-19\" \"Se suspende, por contingencia sanitaria que enfrenta el país relacionada al Covid-19\" \"Suspende reunión, por contingencia sanitaria que enfrenta el país relacionada al Covid-19\" ...\n $ asistentes   : chr [1:3381] \"Clement, Arturo; Picón Gutiérrez, Francisco Roberto; Del Solar Agüero, Felipe; Valdes Saavedra, José Joaquin Valdes\" \"Gallo Delgado, Fatima Patricia; Puelle, María Jimena\" \"Rimbaud, Axel\" \"Reinoso Cifuentes, Mauricio; Bustos Munizaga, Maggie; Bielefeldt Herrería, Sebastián\" ...\n $ representado : chr [1:3381] \"Asocacion de la Industria del Salmón de Chile AG\" \"Centro de Estudios de Conflicto y Cohesión Social (COES)\" \"MEL - Movimiento contra el Exceso de velocidad Letal\" \"Sindicato Número 2 Empresa Conservador de Bienes Raíces de Santiago\" ...\n\n\nLa transformaremos en una variables de tipo fecha () usando la función as_date() del paquete {lubridate}.\n\nreuniones <- reuniones %>% \n  mutate(fecha = as_date(fecha))\n\n\n\nLa duración como variable numérica \nLa variable duración también es de tipo caracter. No podemos convertirla aún en numérica con as.numeric(), ya que el hecho de que además del número de minutos diga Min. haría que todos los valores queden como NA. Por lo tanto, primero tenemos que eliminar todo lo que no sea la cantidad de minutos. Para eso, vamos a utilizar la función str_remove() del paquete {stringr} para remover \" Min.\".\n\nreuniones %>% \n  mutate(duracion = str_remove(duracion, \" Min.\"), \n         duracion = as.numeric(duracion))\n\n# A tibble: 3,381 × 7\n   sujeto_pasivo                fecha      durac…¹ lugar materia asist…² repre…³\n   <chr>                        <date>       <dbl> <chr> <chr>   <chr>   <chr>  \n 1 Pugh Olavarría, Kenneth      2020-11-19      30 ofic… \"Ley d… Clemen… Asocac…\n 2 Huenchumilla Jaramillo, Fra… 2020-03-26      30 Cong… \"Suspe… Gallo … Centro…\n 3 Huenchumilla Jaramillo, Fra… 2020-03-26      30 Cong… \"Se su… Rimbau… MEL - …\n 4 Huenchumilla Jaramillo, Fra… 2020-03-23      30 Cong… \"Suspe… Reinos… Sindic…\n 5 Huenchumilla Jaramillo, Fra… 2020-03-23      30 Cong… \"Audie… Munoz,… VisibL…\n 6 Huenchumilla Jaramillo, Fra… 2020-03-23      30 Cong… \"Por c… Espino… Federa…\n 7 Pugh Olavarría, Kenneth      2020-03-13      30 Arge… \"Reuni… Sallor… Facebo…\n 8 Galilea Vial, Rodrigo        2020-03-11      20 Ofic… \"Alcan… Bssabe… DIDI M…\n 9 Coloma Correa, Juan Antonio  2020-03-11      15 Ofic… \"El Ce… SILVA … Centro…\n10 Bianchi Chelech, Carlos      2020-03-11      30 piso… \"artíc… Guzmán… Asocia…\n# … with 3,371 more rows, and abbreviated variable names ¹​duracion,\n#   ²​asistentes, ³​representado\n\n\nComo el resultado es el esperado, reescribiremos el objeto para guardar los cambios.\n\nreuniones <- reuniones %>% \n  mutate(duracion = str_remove(duracion, \" Min.\"), \n         duracion = as.numeric(duracion))\n\n¡Listo! Nuestros datos ya están lo suficientemente limpios y ordenados como para poder analizarlos.\n\n\nGuardar los datos \nAhora que tenemos la tabla de audiencias en un solo data frame ordenado, podríamos querer guardar nuestro objeto como archivo .csv. Hay dos cosas que tenemos que considerar:\n\nNo podemos guardar el archivo usando como delimitador comas o puntos y comas, ya que algunas columnas contienen esos signos de puntuación.\nEstos datos cambian con el tiempo, así que sería importante que el nombre del archivo tuviera la fecha de extracción.\n\nPara resolver el primer punto, usaremos como delimitador una barra |. Es un signo que no aparece en ninguna columna. Para resolver el segundo, crearemos un objeto que contenga la fecha de hoy con la función today() del paquete {lubridate}. Luego, usaremos el paquete {glue} para componer nuestro nombre de archivo:\n\nhoy <- today()\nwrite_delim(reuniones, glue(\"reuniones_senadores_{hoy}.csv\"), delim = \"|\")\n\nComo hoy es “2020-05-03”, el archivo creado tiene como nombre: reuniones_senadores_2020-05-03.csv. Si lo guardara mañana, el nombre cambiaría.\n\n\nSegunda parte: temas de las reuniones y principales lobistas \nEn la segunda parte de este tutorial:\n\nrevisaremos cómo hacer búsquedas por palabras clave en el contenido de las reuniones\naveriguaremos quiénes solicitan más audiencias, con qué senadores/as se han reunido y los intereses de quién representan.\n\nAmbas cosas implicarán trabajar con expresiones regulares y funciones del paquete {stringr}.\n\n\n\n\n\nNotas\n\n\nLo primero-primero que debería hacer es seguir ciertas normas de “etiqueta” y averiguar si tengo autorización para escrapear la página. Sin embargo, desde mi punto de vista (que puedes o no compartir), estos son datos de interés público y están disponibles en un sitio web que es público, por lo que no considero que sea necesario “pedir permiso”. En otro post más adelante mostraré cómo ser cortés a la hora de escrapear contenido.↩︎\nCuando tenemos más de un elemento con la misma etiqueta, como en este caso, podemos seleccionarlo por la posición cuando leemos la etiqueta. El código que tendríamos que haber utilizado es:\nreuniones_html %>% \n  html_elements(\"table:nth-child(2)\") %>% \n  html_table()\nPara este post preferí mostrar el procedimiento que uno haría cuando recién empieza a aplicar este tipo de técnicas.↩︎"
+  },
+  {
     "objectID": "posts/compartir-documentos-quarto-html.html",
     "href": "posts/compartir-documentos-quarto-html.html",
     "title": "Cómo compartir documentos de Quarto en formato html",
     "section": "",
     "text": "Quarto: tres formas de compartir un documento en html from Riva Quiroga on Vimeo."
+  },
+  {
+    "objectID": "posts/scraping-audiencias-senado-parte-2.html",
+    "href": "posts/scraping-audiencias-senado-parte-2.html",
+    "title": "Lobby en el Senado. Parte 2: exploración de los registros de audiencias",
+    "section": "",
+    "text": "En la primera parte de este tutorial, vimos cómo utilizar la tećnica conocida como web scraping para extraer información de la página de lobby del Senado de Chile. Usando R, importamos la tabla con el registro de las reuniones que sostiene cada senador/a y la transformamos para que quedara lista para el análisis.\nEn esta segunda parte, revisaremos algunas estrategias para hacer búsquedas en el contenido de las reuniones. También, averiguaremos quiénes solicitan más audiencias, los intereses de quiénes representan y con qué senadores/as se han reunido.\nEl objetivo principal será mostrar cómo hacer búsquedas en nuestros datos usando expresiones regulares y funciones del paquete {stringr}. También veremos cómo separar observaciones que están en una misma fila usando el paquete {tidyr}."
+  },
+  {
+    "objectID": "posts/scraping-audiencias-senado-parte-2.html#conclusiones",
+    "href": "posts/scraping-audiencias-senado-parte-2.html#conclusiones",
+    "title": "Lobby en el Senado. Parte 2: exploración de los registros de audiencias",
+    "section": "Conclusiones",
+    "text": "Conclusiones\nEn este tutorial en dos partes mostramos el paso a paso para escrapear una tabla de un sitio web y limpiar los datos para que sean analizables. Nos enfocamos en la página de audiencias del Senado, ya que se trata de un tema de relevancia pública y en el que es importante que los datos estén fácilmente accesibles.\nUno de los principales problemas que enfrentamos fue que, como se trata de datos ingresados manualmente, hay muchas incosistencias, lo que nos obliga a crear patrones de búsqueda complejos que puedan lidiar con eso. Como ejemplo adicional a lo ya visto, miremos la duración de las reuniones:\n\n\n\n\n\n¿Realmente hay senadores/as que sostienen reuniones de 600 minutos? Claramente se trataría de un problema de ingreso de los datos .\nEn un próximo tutorial sobre web scraping veremos qué hacer cuando la información de interés está en más de una página y repartida en distintas etiquetas. Por el momento, si quieres replicar el análisis que hicimos acá, todo el código está disponible en :computer:este proyecto en rstudio.cloud."
+  },
+  {
+    "objectID": "posts/ocr-con-pytesseract.html",
+    "href": "posts/ocr-con-pytesseract.html",
+    "title": "Reconocimiento óptico de caracteres (OCR) con pytesseract",
+    "section": "",
+    "text": "En este caso, la imagen corresponde a la primera página del libro “Historia de la enseñanza en Chile” de Amanda Labarca, quien fuese la primera mujer en ser profesora titular de la Universidad de Chile.\nA continuación se presenta el paso a paso para hacer este procesamiento:\n\n1. Instalar tesseract \nEl primer paso es instalar tesseract a través del terminal/línea de comandos, indicando que nos interesa el modelo para español (spa)\nsudo apt install tesseract-ocr-spa\nPara chequear que todo quedó bien, podemos ejecutar el siguiente comando, que nos indicará las lenguas en que tesseract está disponible:\ntesseract --list-langs\nSi no has utilizado tesseract antes, deberías ver algo así:\nList of available languages (3):\nspa\neng\nosd\n\n\n2. Instalar pytesseract y pillow \nAhora, instalaremos pytesseract, la librería que nos permitirá utilizar tesseract desde python. También instalaremos pillow, que en este caso nos servirá para importar la imagen que procesaremos.\npip install pytesseract\npip install pillow\n\n\n3. Procesar la imagen \nAhora que tenemos todo instalado, ya podemos procesar nuestra imagen, que se llama amanda-labarca.png:\nimport pytesseract\nfrom PIL import Image\n\namandalabarca = pytesseract.image_to_string(Image.open(\"amanda-labarca.png\"), lang = \"spa\")\nListo! Revisemos cómo quedó.\nprint(amandalabarca)\n\nAL LECTOR\n\nNo sin timidez empecé a redactar las páginas de\neste libro. Aunque a la enseñanza chilena he dedi-\ncado los más activos años de mi existencia y durante\nlos últimos tres he tenido a mi cargo el seminario\nde investigación de sus problemas en el Instituto\nPedagógico de la Universidad de Chile, no me juzgo\ncapacitada para emprender la obra de historiarla.\nFué la necesidad la que me impulsó a hacerlo. Re-\nqueríamos mis alumnos y yo una síntesis sistemática\ny completa de los esfuerzos chilenos en esta rama\nde la cultura, para darnos cuenta del por qué de algu-\nnos problemas actuales. Y me di a la tarea de pre-\npararla.\n\nSeguramente, este ensayo mío va a ; adoleter de\nvacíos y de involuntarias omisiones. Tan prolijos co-\nmo hemos sido los chilenos para conservar los docu-\nmentos de nuestro desarrollo civil y militar, tan\nexactos para referirlos en minuciosas crónicas, en\nmateria de educación, incluso del siglo XIX y del\n*presente, no existen recopilaciones completas. El\nMinisterio de Instrucción Pública ha dejado de\npublicar sus Memorias. Las otras reparticiones eje-\ncutivas que mantienen escuelas especiales, principal-\nmente el antiguo Ministerio de Industria y Obras\nPúblicas, el de Guerra y Marina (hoy Defensa), el\nde Agricultura, el de Justicia, etc., no han publicado\nen series permanentes los detalles de su labor didác-\ntica. Marca una excepción la Universidad de Chile,\n\n\nPróximos pasos \nObviamente, el resultado obtenido no está listo para poder ser utilizado. Al menos tendríamos que resolver el problema de los saltos de línea, sobre todo en los casos en que las palabras quedaron cortadas con un guión. Dependiendo del nivel de precisión que requiramos en nuestro análisis, también tendríamos que revisar los casos en que el procesamiento no fue perfecto, como al inicio del segundo párrafo, en que “adolecer” quedó como “adoleter”."
   }
 ]

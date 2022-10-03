@@ -9,6 +9,15 @@ $font-family-serif: 'Cutive', serif;
 $font-family: 'Righteous', cursive;
 
 
+
+$turquesa: #00BDAE !default;
+$lila: #ABB9FD !default;
+$grisclaro: #F1ECEC !default;
+
+
+$primary:       #00BDAE !default;
+$secondary:     #ABB9FD !default;
+
 /*-- scss:rules --*/
 
 .about-title {
@@ -28,4 +37,9 @@ $font-family: 'Righteous', cursive;
 .derecha {
   text-align: right;
 }
+
+.navbar-title {
+  font-weight: bold;
+}
+
 

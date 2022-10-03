@@ -1,5 +1,16 @@
 [
   {
+    "listing": "/en/projects.html",
+    "items": [
+      "/en/projects/software-sustainability-institute.html",
+      "/en/projects/programming-historian.html",
+      "/en/projects/rladies.html",
+      "/en/projects/latin-r.html",
+      "/en/projects/guaguas.html",
+      "/en/projects/datos-dados.html"
+    ]
+  },
+  {
     "listing": "/en/talks.html",
     "items": [
       "/en/talks/2021-long-view-seminar.html",
@@ -14,52 +25,6 @@
     ]
   },
   {
-    "listing": "/talks.html",
-    "items": [
-      "/talks/2021-ach.html",
-      "/talks/2021-long-view-seminar.html",
-      "/talks/2021-outlier-conf.html",
-      "/talks/2021-rstudio-global.html",
-      "/talks/2020-wids-santiago.html",
-      "/talks/2020-user.html",
-      "/talks/2020-rstudio-conf.html",
-      "/talks/2019-user.html",
-      "/talks/2018-starsconf.html",
-      "/talks/2018-visdatos.html"
-    ]
-  },
-  {
-    "listing": "/projects.html",
-    "items": [
-      "/projects/software-sustainability-institute.html",
-      "/projects/programming-historian.html",
-      "/projects/rladies.html",
-      "/projects/latin-r.html",
-      "/projects/guaguas.html",
-      "/projects/datos-dados.html"
-    ]
-  },
-  {
-    "listing": "/proyectos.html",
-    "items": [
-      "/proyectos/software-sustainability-institute.html",
-      "/proyectos/programming-historian.html",
-      "/proyectos/rladies.html",
-      "/proyectos/latin-r.html",
-      "/proyectos/guaguas.html",
-      "/proyectos/datos-dados.html"
-    ]
-  },
-  {
-    "listing": "/blog.html",
-    "items": [
-      "/posts/compartir-documentos-quarto-html.html",
-      "/posts/ocr-con-pytesseract.html",
-      "/posts/scraping-audiencias-senado-parte-2.html",
-      "/posts/scraping-audiencias-senado-parte-1.html"
-    ]
-  },
-  {
     "listing": "/es/proyectos.html",
     "items": [
       "/es/proyectos/software-sustainability-institute.html",
@@ -68,17 +33,6 @@
       "/es/proyectos/rladies.html",
       "/es/proyectos/datos-dados.html",
       "/es/proyectos/guaguas.html"
-    ]
-  },
-  {
-    "listing": "/en/projects.html",
-    "items": [
-      "/en/projects/software-sustainability-institute.html",
-      "/en/projects/programming-historian.html",
-      "/en/projects/rladies.html",
-      "/en/projects/latin-r.html",
-      "/en/projects/guaguas.html",
-      "/en/projects/datos-dados.html"
     ]
   },
   {
@@ -94,6 +48,15 @@
       "/es/charlas/2019-user.html",
       "/es/charlas/2018-starsconf.html",
       "/es/charlas/2018-visdatos.html"
+    ]
+  },
+  {
+    "listing": "/blog.html",
+    "items": [
+      "/posts/compartir-documentos-quarto-html.html",
+      "/posts/ocr-con-pytesseract.html",
+      "/posts/scraping-audiencias-senado-parte-2.html",
+      "/posts/scraping-audiencias-senado-parte-1.html"
     ]
   }
 ]
