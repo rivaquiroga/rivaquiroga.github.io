@@ -1,0 +1,7 @@
+---
+title: "Programming Historian"
+categories: ["digital humanities", "programming", "teaching", "communities"]
+image: "ph.jpeg"
+---
+
+[Programming Historian](https://programminghistorian.org/) is an [award-winning](https://programminghistorian.org/en/about#awards) project that publishes multilingual, novice-friendly, peer-reviewed open tutorials that help humanists learn a wide range of digital tools, computational techniques, and workflows to facilitate research and teaching. I am an editor at Programming Historian and a Trustee at ProgHist Ltd., the charity that administers Programming Historian activities. 

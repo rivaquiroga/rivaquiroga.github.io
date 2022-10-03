@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="$lang$" xml:lang="$lang$"$if(dir)$ dir="$dir$"$endif$>
+<script src="https://cdn.jsdelivr.net/npm/typeit@7.0.4/dist/typeit.min.js"></script>
+
+<head>
+
+$metadata.html()$
+
+<style>
+$styles.html()$
+</style>
+
+<!-- htmldependencies:E3FAD763 -->
+$for(header-includes)$
+$header-includes$
+$endfor$
+
+$if(math)$
+  $math$
+$endif$
+
+$for(css)$
+<link rel="stylesheet" href="$scss$" />
+$endfor$
+</head>
+
+<body>
+
+$for(include-before)$
+$include-before$
+$endfor$
+
+$if(title)$
+$title-block.html()$
+$endif$
+
+
+$body$
+
+<script>
+  new TypeIt(".multipleStrings", {
+    strings: ["¡Hello! My name is Riva", "¡Hola! Me llamo Riva", "I love to analyze data", "and make plots", "Me gusta analizar datos", "y hacer gráficos"],
+    breakLines: false,
+    loop: true,
+    speed: 70
+  }).go();
+</script>
+
+$for(include-after)$
+$include-after$
+$endfor$
+
+</body>
+
+</html>

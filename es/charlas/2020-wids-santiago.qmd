@@ -1,0 +1,12 @@
+---
+title: "'Aprender a programar viniendo de cualquier parte'"
+subtitle: "**Women in Data Science Santiago @UC**"
+categories: ["español", "r", "programación", "comunidades"]
+image: "2020-wids.png"
+date: "2020-10-18"
+---
+
+En 2020 participé como una de las conferencistas principales de "Woman in Data Science Santiago \@UC" (WiDS) organizado por MiDAS UC. 
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/Mj5TIuoMeFo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+

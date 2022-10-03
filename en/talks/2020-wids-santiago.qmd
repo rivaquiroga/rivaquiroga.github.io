@@ -1,0 +1,10 @@
+---
+title: "'Aprender a programar viniendo de cualquier parte'"
+subtitle: "**Women in Data Science Santiago @UC 2020**"
+categories: ["Spanish", "R", "communities", "programming"]
+description: "A short description"
+image: "2020-wids.png"
+date: "2020-10-18"
+---
+
+Say something about the talk! 

@@ -1,0 +1,12 @@
+---
+title: "Translating datasets using {datalang}"
+subtitle: "**useR!2019**"
+categories: ["english", "r", "package development", "communities"]
+description: "A short description"
+image: "2019-user.png"
+date: "2019-07-12"
+---
+
+Talk for the 2019 edition of the useR! conference, held in Toulouse, France. The presentation addresses how we developed the {data} package, which is part of the collaborative Spanish translation of the book "R for Data Science".
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/yvS1pKScLUw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

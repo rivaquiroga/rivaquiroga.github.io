@@ -1,0 +1,12 @@
+---
+title: "'Communities of Practice in Latin America: R and Friends'"
+subtitle: "**useR!2020**"
+categories: ["inglés", "r", "comunidades"]
+image: "2020-user.png"
+date: "2020-07-15"
+---
+
+En este panel se abordó el rápido crecimiento de la comunidad de R en Latinoamérica, que incluye comunidades de práctica del ecosistema de R y más allá. Tuve la oportunidad de participar y compartir con un montón de gente bacán. 
+
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/gtRntU2J3Cg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

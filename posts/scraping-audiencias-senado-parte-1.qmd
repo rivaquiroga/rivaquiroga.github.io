@@ -1,0 +1,220 @@
+---
+title: "Lobby en el Senado. Parte 1: extracción de los registros de audiencias" 
+date: "2020-05-03"
+author: "Riva Quiroga"
+freeze: auto
+categories: ["en español", "r", "web scraping"]
+lang: es
+---
+
+
+En este tutorial vamos a utilizar la tećnica conocida como _web scraping_ para extraer información de la página de lobby del Senado de Chile. Específicamente, veremos cómo extraer con R la tabla en que aparece el registro de las reuniones que sostiene cada senador/a y cómo transformarla para que quede en un formato analizable.
+
+Actualmente, cuando accedemos a [la página de audiencias](https://www.senado.cl/appsenado/index.php?mo=lobby&ac=GetReuniones) nos encontramos con una sola tabla que contiene todos los registros de reuniones desde 2014 a la fecha. Si queremos encontrar algo, solo podemos hacerlo con la opción de buscar de nuestro navegador. No es posible filtrar por senador/a para ver todas sus reuniones. Tampoco es posible buscar patrones complejos (por ejemplo, varias palabras al mismo tiempo) y menos explorar quiénes han solicitado más reuniones {{< fa face-meh-blank >}}. 
+
+![](/posts/images/pagina-audiencias-senado.png){}
+
+El objetivo de este tutorial es mostrar paso a paso cómo convetir esa tabla en un set de datos analizable en R. Es un ejemplo sencillo de _web scraping_ porque solo trabajaremos con un elemento del sitio web. El principal desafío será limpiar los datos para poder utilizarlos. 
+
+En esta primera parte mostraremos el proceso de obtención y limpieza de los datos. [En la segunda](), exploraremos dos aspectos: veremos cómo hacer búsquedas por palabras clave en el contenido de las reuniones y averiguaremos quiénes solicitan más audiencias, con qué senadores/as se han reunido y los intereses de quién representan.
+
+Algunas de las cosas que mostraremos cómo hacer a lo largo de esta primera parte:
+
+* escrapear datos que se encuentran en una tabla usando el paquete {rvest}
+* separar variables que se encuentran dentro de una misma columna usando el paquete {tidyr}
+* crear nombres de archivos que incluyan la fecha en que se crearon usando los paquetes {lubridate} y {glue}.
+
+
+### Los paquetes que utilizaremos {{< fa box-open >}}
+
+```{r, eval = FALSE}
+install.packages("tidyverse")
+install.packages("janitor")
+```
+
+```{r message = FALSE}
+library(rvest) 
+library(dplyr)
+library(janitor) 
+library(tidyr) 
+library(lubridate)
+library(stringr)
+library(glue)
+library(readr)
+```
+
+
+### Importar los datos {{< fa download >}}
+
+Lo primero que tenemos que hacer es leer los datos desde el sitio web del Senado[^1]. Con la función `read_html()` importaremos todo el código html de la página de audiencias y lo guardaremos en un objeto de R al que llamaremos `reuniones_html`.
+
+```{r, eval = FALSE}
+reuniones_html <- read_html("https://www.senado.cl/appsenado/index.php?mo=lobby&ac=GetReuniones")
+
+```
+
+```{r, include = FALSE}
+
+reuniones_html <- read_html(here::here("posts", "data", "reuniones_html.xml"))
+
+```
+
+Para poder extraer la información de la tabla necesitamos saber cuál es su etiqueta html. Usualmente las tablas tienen la etiqueta `table`, pero lo vamos a corroborar utilizando [Selector Gadget](https://chrome.google.com/webstore/detail/selectorgadget/mhjhnkcfbdhnjickkkdbjoemdmbfginb). Con esta extensión de Google Chrome podemos hacer clic sobre un elemento de la página para ver su etiqueta:
+
+![](/posts/images/selector-gadget.JPG)
+Ahora, extraeremos la información de la etiqueta html que nos interesa y la guardaremos en un objeto al que llamaremos `reuniones`. Para seleccionar la etiqueta usamos la función `html_elements()` y luego con `html_table()` indicamos que queremos leer la tabla como tal (es decir, que queremos mantener ese formato):
+
+```{r}
+reuniones <- reuniones_html %>% 
+  html_elements("table") %>% 
+  html_table()
+```
+
+En nuestro ambiente global (_Global Environment_) tenemos ahora el objeto `reuniones`, que corresponde a una lista de 2 elementos. Si lo revisamos usando `View(reuniones)`, veremos que el primero de ellos corresponde a la tabla pequeña que está encima de la tabla con las audiencias. La tabla que realmente nos interesa es la segunda (`[[2]]`)[^2].
+
+![](/posts/images/view-reuniones.JPG)
+
+Lo que haremos a continuación será quedarnos solo con el segundo elemento de la lista (es decir, `reuniones[[2]]`) y convertir esta tabla en _un tibble_, un tipo especial de _data frame_. Convertirlo a un tibble no es un paso obligatorio, pero tiene ventajas como, por ejemplo, la forma en que se imprime en la consola. Si quieres conocer más detalles sobre los tibbles, puedes revisar el capítulo correspondiente de ["R para Ciencia de Datos"](https://es.r4ds.hadley.nz/tibbles.html)
+
+Reescribiremos entonces nuestro objeto para guardar estos cambios:
+
+```{r}
+reuniones <- tibble(reuniones[[2]])
+
+head(reuniones)
+```
+
+¡Listo! Tenemos toda la tabla en nuestro computador :)
+Antes de analizarla, tenemos que hacer un par de arreglos.
+
+### Unificar el nombre de las variables {{< fa pen >}}
+
+Si miramos la tabla anterior, veremos que no hay consistencia en el uso de mayúsculas y minúsculas en los nombres de las variables. Además, algunas de ellas tienen espacios en el nombre, lo que nos forzaría a rodearlas de tildes graves cuando queramos mencionarlas en nuestro código (así: `` `Sujeto pasivo` ``). 
+
+Para resolver esto, usaremos la función `clean_names()` del paquete {janitor} que, como su nombre lo indica, sirve precisamente para limpiar nombres. La opción por defecto es _snake case_, es decir, todo en minúsculas y las palabras separadas por un guión bajo (así: `sujeto_pasivo`). Rescribiremos nuestro objeto y luego chequearemos que quedó todo bien con la función `names()`, que imprime los nombres de las variables de un set de datos.
+
+```{r}
+reuniones <- clean_names(reuniones)
+names(reuniones)
+
+```
+
+¡Listo!
+
+### Separar las variables de la segunda columna {{< fa scissors >}}
+
+La segunda columna de nuestro _data frame_ tiene tres variables juntas: la fecha de la reunión, su duración en minutos y el lugar en que se llevó a cabo. Tal como está no nos sirve de mucho. Por ejemplo, no podemos filtrar con facilidad por fecha, ni tampoco podemos explorar la duración de las reuniones. 
+
+Para resolver todo esto, lo primero que tendríamos que hacer es separar las variables, para que cada una tenga su propia columna. Para ello, podemos utilizar la función `separate()` del paquete {tidyr}. En esta función tenemos que indicar la columna que queremos separar, cómo queremos que se llamen las columnas nuevas y cuál es el patrón que separa los datos correspondientes a cada variable. Afortunadamente, hay un patrón. En principio podría parecernos que solo hay un espacio entre cada uno de estos datos (lo que no sería útil, porque no sería un patrón exclusivo para separar cada variable). Sin embargo, si miramos con atención, veremos que son dos espacios:
+
+![](/posts/images/dos-espacios.JPG)
+
+Probemos, entonces, separar las columnas con ese patrón: 
+```{r, warning = FALSE}
+reuniones %>% 
+  separate(col = fecha_duracion_lugar, 
+           into = c("fecha", "duracion", "lugar"), 
+           sep = "  ")
+```
+
+¡Funciona! Sin embargo, obtuvimos una {{< fa triangle-exclamation >}} advertencia {{< fa triangle-exclamation >}}:
+
+```{r, echo = FALSE, warning = TRUE, results = "hide"}
+reuniones %>% 
+  separate(fecha_duracion_lugar, c("fecha", "duracion", "lugar"), "  ")
+```
+
+`Expected 3 pieces. Additional pieces discarded in 48 rows`. R esperaba poder dividir nuestra columna en tres, es decir, encontrar dos veces en cada celda nuestro patrón de dos espacios; sin embargo, en 48 ocasiones volvió a encontrar otros dos espacios. En esos casos, separó una cuarta columna y la descartó. ¿De dónde salieron esos espacios extra? Probablemente, errores de tipeo al ingresar los datos. ¿Cómo podemos resolverlo? La función `separate()` tiene un argumento adicional: `extra`. Con extra le indicamos qué queremos que haga en caso de que al dividir según nuestro patrón encuentre más piezas de las esperadas. La opción que usaremos será `"merge"`: queremos que fusione todo en la última columna. Es decir, que luego de separar `fecha` y `duración`, todo lo que quede lo deje como parte de la columna `lugar`:
+
+```{r}
+reuniones %>% 
+  separate(col = fecha_duracion_lugar, 
+           into = c("fecha", "duracion", "lugar"), 
+           sep = "  ", 
+           extra = "merge")
+```
+
+Ahora sí funciona tal como esperábamos :)
+
+Reescribiremos nuestro objeto para guardar los cambios: 
+
+```{r}
+reuniones <- reuniones %>% 
+  separate(col = fecha_duracion_lugar, 
+           into = c("fecha", "duracion", "lugar"), 
+           sep = "  ", 
+           extra = "merge")
+```
+
+### La fecha como fecha {{< fa calendar-days >}}
+
+Por fin tenemos la variable `fecha` como una columna independiente. Sin embargo, actualmente es de tipo caracter. 
+
+
+```{r}
+str(reuniones)
+```
+
+La transformaremos en una variables de tipo fecha (_<date>_) usando la función `as_date()` del paquete {lubridate}.
+
+```{r}
+reuniones <- reuniones %>% 
+  mutate(fecha = as_date(fecha))
+```
+
+
+### La duración como variable numérica {{< fa list-ol >}}
+
+La variable duración también es de tipo caracter. No podemos convertirla aún en numérica con `as.numeric()`, ya que el hecho de que además del número de minutos diga `Min.` haría que todos los valores queden como `NA`. Por lo tanto, primero tenemos que eliminar todo lo que no sea la cantidad de minutos. Para eso, vamos a utilizar la función `str_remove()` del paquete {stringr} para remover `" Min."`. 
+
+
+```{r}
+reuniones %>% 
+  mutate(duracion = str_remove(duracion, " Min."), 
+         duracion = as.numeric(duracion))
+```
+
+Como el resultado es el esperado, reescribiremos el objeto para guardar los cambios. 
+```{r}
+reuniones <- reuniones %>% 
+  mutate(duracion = str_remove(duracion, " Min."), 
+         duracion = as.numeric(duracion))
+```
+
+¡Listo! Nuestros datos ya están lo suficientemente limpios y ordenados como para poder analizarlos. 
+
+### Guardar los datos {{< fa floppy-disk >}}
+
+Ahora que tenemos la tabla de audiencias en un solo _data frame_ ordenado, podríamos querer guardar nuestro objeto como archivo `.csv`. Hay dos cosas que tenemos que considerar:
+
+* No podemos guardar el archivo usando como delimitador comas o puntos y comas, ya que algunas columnas contienen esos signos de puntuación. 
+* Estos datos cambian con el tiempo, así que sería importante que el nombre del archivo tuviera la fecha de extracción.
+
+Para resolver el primer punto, usaremos como delimitador una barra `|`. Es un signo que no aparece en ninguna columna. Para resolver el segundo, crearemos un objeto que contenga la fecha de hoy con la función `today()` del paquete {lubridate}. Luego, usaremos el paquete {glue} para componer nuestro nombre de archivo:
+
+```{r, eval = FALSE}
+hoy <- today()
+write_delim(reuniones, glue("reuniones_senadores_{hoy}.csv"), delim = "|")
+```
+
+Como hoy es "2020-05-03", el archivo creado tiene como nombre: `reuniones_senadores_2020-05-03.csv`. Si lo guardara mañana, el nombre cambiaría. 
+
+### Segunda parte: temas de las reuniones y principales lobistas {{< fa magnifying-glass >}}
+
+En la [segunda parte]() de este tutorial:
+
+* revisaremos cómo hacer búsquedas por palabras clave en el contenido de las reuniones
+  
+* averiguaremos quiénes solicitan más audiencias, con qué senadores/as se han reunido y los intereses de quién representan. 
+
+Ambas cosas implicarán trabajar con expresiones regulares y funciones del paquete {stringr}.
+
+
+[^1]: Lo primero-primero que debería hacer es seguir ciertas normas de "etiqueta" y averiguar si tengo autorización para escrapear la página. Sin embargo, desde mi punto de vista (que puedes o no compartir), estos son datos de interés público y están disponibles en un sitio web que es público, por lo que no considero que sea necesario "pedir permiso". En otro post más adelante mostraré cómo ser cortés a la hora de escrapear contenido.  
+[^2]: Cuando tenemos más de un elemento con la misma etiqueta, como en este caso, podemos seleccionarlo por la posición cuando leemos la etiqueta. El código que tendríamos que haber utilizado es:
+```
+reuniones_html %>% 
+  html_elements("table:nth-child(2)") %>% 
+  html_table()
+```
+Para este post preferí mostrar el procedimiento que uno haría cuando recién empieza a aplicar este tipo de técnicas. 

@@ -1,0 +1,16 @@
+---
+title: "{guaguas}"
+categories: ["r", "package development"]
+image: "guaguas.png"
+---
+
+[\{guaguas}](https://rivaquiroga.github.io/guaguas/index.html) es un paquete R que contiene datos sobre los nombres inscritos en Chile entre 1920 y 2021 en el Servicio de Registro Civil e Identificación. Su objetivo es servir como material para la enseñanza de R. 
+
+En julio de 2021 publiqué este hilo en Twitter que analizaba los datos del paquete, y que me dio 15 minutos de fama. Aparecí [en la televisión](https://www.chvnoticias.cl/reportajes/curiosa-evolucion-nombres-ultimos-100-anos_20210713/) y en un [periódico](https://www.lun.com/Pages/NewsDetail.aspx?dt=2021-07-13&NewsID=474007&BodyID=0&PaginaId=8). 
+
+
+{{< tweet user=rivaquiroga id=1413517770063503362 >}}
+
+
+
+

@@ -1,0 +1,31 @@
+/*-- scss:defaults --*/
+
+@import 'https://fonts.googleapis.com/css2?family=Sora:wght@500&display=swap';
+@import url('https://fonts.googleapis.com/css2?family=Cutive&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Righteous&display=swap');
+
+$font-family-sans-serif: 'Sora', sans-serif;
+$font-family-serif: 'Cutive', serif;
+$font-family: 'Righteous', cursive;
+
+
+/*-- scss:rules --*/
+
+.about-title {
+  font-family: "Cutive";
+}
+
+.about {
+    display: flex;
+    flex-direction: column;
+    flex: 1 auto;
+    align-items: center;
+    justify-content: center;
+    margin: 50px 0;
+    white-space: nowrap;
+}
+
+.derecha {
+  text-align: right;
+}
+

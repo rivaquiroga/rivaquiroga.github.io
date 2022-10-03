@@ -1,0 +1,11 @@
+---
+title: "'Multilingual Publishing in Digital Humanities'"
+subtitle: "**The Digital Humanities Long View Seminar**"
+categories: ["inglés", "humanidades digitales", "publicación abierta"]
+image: "2021-long-view-seminar.png"
+date: "2021-03-10"
+---
+
+Esta presentación fue parte del Seminario [The Digital Humanities Long View](https://www.ucl.ac.uk/digital-humanities/events/ucldh-seminar-series/ucldhcesta-seminar-202021), organizado por el Centro de Humanidades Digitales de UCL y el Centro para Análisis Espacial y Textual (CESTA) de la Universidad de Stanford. La charla apareció mencionada en el periódico [The Stanford Daily](https://www.stanforddaily.com/2021/03/10/publishing-in-the-digital-humanities-remains-a-space-exclusive-to-non-english-speakers-experts-say/).
+
+<div style="position:relative;padding-bottom:56%;padding-top:20px;height:0;"><iframe src="https://mediacentral.ucl.ac.uk/player?autostart=n&videoId=4JCJb500&captions=y&chapterId=0&playerJs=n" frameborder="0" scrolling="no" style="position:absolute;top:0;left:0;width:100%;height:100%;" allowfullscreen></iframe></div>

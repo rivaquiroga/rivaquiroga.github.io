@@ -1,0 +1,12 @@
+---
+title: "'Communities of Practice in Latin America: R and Friends'"
+subtitle: "**useR!2020**"
+categories: ["english", "r", "communities"]
+image: "2020-user.png"
+date: "2020-07-15"
+---
+
+This panel discusses the rapid growth of the R user community in Latin America (LatAm), including many communities of practice in the R ecosystem and beyond. I had the opportunity to participate along with so many awesome people!
+
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/gtRntU2J3Cg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

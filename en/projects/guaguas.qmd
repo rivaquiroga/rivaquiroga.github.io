@@ -1,0 +1,16 @@
+---
+title: "{guaguas}"
+categories: ["r", "package development"]
+image: "guaguas.png"
+---
+
+[\{guaguas}](https://rivaquiroga.github.io/guaguas/index.html) is a data R package that contains the Chilean baby names registered from 1920 to 2021  by the Civil Registry Service. I originally developed it to be used as a resource for teaching R. 
+
+In July 2021, I posted this Twitter thread with some visualizations that gave me 15 minutes of fame. I ended up being interviewed [on TV](https://www.chvnoticias.cl/reportajes/curiosa-evolucion-nombres-ultimos-100-anos_20210713/) and in [a newspaper](https://www.lun.com/Pages/NewsDetail.aspx?dt=2021-07-13&NewsID=474007&BodyID=0&PaginaId=8). 
+
+
+{{< tweet user=rivaquiroga id=1413517770063503362 >}}
+
+
+
+

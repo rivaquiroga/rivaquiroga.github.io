@@ -1,0 +1,8 @@
+---
+title: "RLadies"
+categories: ["r", "communities"]
+image: "rladies.png"
+---
+
+I am the co-founder and co-organizer of [RLadies Santiago](https://meetup.com/rladies-scl) and [RLadies Valparaíso](https://meetup.com/rladies-valparaiso). I am also part of the [Global Team](https://rladies.org/about-us/team/), where I monitor the Community Slack activity and help onboard new chapter organizers. 
+[Here you can read an interview](https://www.r-consortium.org/blog/2021/11/09/chiles-r-ladies-group-is-open-and-inclusive) I gave for the R Consortium blog about the RLadies community in Chile.

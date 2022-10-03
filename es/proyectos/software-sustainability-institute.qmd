@@ -1,0 +1,12 @@
+---
+title: "Software Sustainability Institute"
+categories: ["comunidades", "software para investigación", "reproducibilidad"]
+image: "ssi.png"
+---
+
+El [Software Sustainability Institute](https://www.software.ac.uk/) tiene por objetivo apoyar el desarrollo de software de calidad y sostenible que apoye los procesos de investigación. Soy [Fellow](https://www.software.ac.uk/programmes-and-events/fellowship-programme) de la cohorte 2022 y parte del primer grupo internacional.
+
+
+
+
+ 

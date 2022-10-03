@@ -1,0 +1,11 @@
+---
+title: "'How to do things with words: learning to program from a communicative approach'"
+subtitle: "**rstudio::global(2021)**"
+categories: ["inglés", "r", "enseñanza", "programación"]
+image: "2021-rstudio-global.png"
+date: "2021-01-21"
+---
+
+Presentación para la edición 2021 de la conferencia organizada por RStudio. 
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/WlSRI22kpdg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

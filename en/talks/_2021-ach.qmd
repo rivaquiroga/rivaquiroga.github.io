@@ -1,0 +1,10 @@
+---
+title: "'Visualizing Patterns of Stability and Change: An Analysis of the Presidential Messages in Chile (1832-2021)'"
+subtitle: "**Association of Computers and Humanities Conference 2021**"
+categories: ["english", "dataviz", "r", "digital humanities"]
+description: "A short description"
+image: "2021-ach.png"
+date: "2021-07-22"
+---
+
+In this talk, I presented some results of my Ph.D. project. The talks were not recorded {{< fa heart-broken >}}. 
