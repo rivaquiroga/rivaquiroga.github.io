@@ -6,6 +6,6 @@ image: "2020-rstudio-conf.png"
 date: "2020-02-29"
 ---
 
-A was an invited speaker at 2020 edition of rstudio::conf. 
+I was an invited speaker at the 2020 edition of rstudio::conf. My talk was about the community-based translation of "R for Data Science" and the package we developed to translate the datasets used in the book. 
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/kuHjpdgkSxg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
