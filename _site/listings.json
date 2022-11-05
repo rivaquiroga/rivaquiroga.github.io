@@ -13,6 +13,8 @@
   {
     "listing": "/en/talks.html",
     "items": [
+      "/en/talks/2021-ach.html",
+      "/en/talks/2021-long-view-seminar.html",
       "/en/talks/2021-outlier-conf.html",
       "/en/talks/2021-rstudio-global.html",
       "/en/talks/2020-wids-santiago.html",
@@ -38,6 +40,7 @@
     "listing": "/es/charlas.html",
     "items": [
       "/es/charlas/2021-ach.html",
+      "/es/charlas/2021-long-view-seminar.html",
       "/es/charlas/2021-outlier-conf.html",
       "/es/charlas/2021-rstudio-global.html",
       "/es/charlas/2020-wids-santiago.html",

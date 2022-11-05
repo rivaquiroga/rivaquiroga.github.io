@@ -12,9 +12,9 @@ listing:
 
 :::{.callout-note collapse=false appearance='simple' icon=true}
 ## 
-I am moving the posts from my old website to this new one. My older posts will be back here shortly.
+I am currently moving the posts from my old website to this new one. My older posts will be back here shortly.
 
-Actualmente estoy moviendo los posts de mi antiguo blog a este. En los próximos días debería estar todo actualizado. 
+Actualmente estoy moviendo los posts de mi antiguo blog a este. Pronto debería estar todo actualizado. 
 :::
 
 

@@ -11,7 +11,7 @@
     "href": "en/talks.html",
     "title": "talks",
     "section": "",
-    "text": "‘Beyond Word Clouds: Visualizing the Linguistic Patterns of Political Speeches’\n\n\nOutlierConf 2021\n\n\n\nenglish\n\n\ndataviz\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘How to do things with words: learning to program from a communicative approach’\n\n\nrstudio::global(2021)\n\n\n\nenglish\n\n\nr\n\n\nteaching\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Aprender a programar viniendo de cualquier parte’\n\n\nWomen in Data Science Santiago @UC 2020\n\n\n\nspanish\n\n\nr\n\n\ncommunities\n\n\nprogramming\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Communities of Practice in Latin America: R and Friends’\n\n\nuseR!2020\n\n\n\nenglish\n\n\nr\n\n\ncommunities\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘The development of {datos} package for the R4DS Spanish translation’\n\n\nrstudio::conf(2020)\n\n\n\nenglish\n\n\nr\n\n\npackage development\n\n\ncommunities\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTranslating datasets using {datalang}\n\n\nuseR!2019\n\n\n\nenglish\n\n\nr\n\n\npackage development\n\n\ncommunities\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Cómo hacer cosas con palabras: aprender a programar con un enfoque comunicativo’\n\n\nStarsConf 2018\n\n\n\nspanish\n\n\nprogramming\n\n\nteaching\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Visualización de patrones lingüísticos en discursos políticos’\n\n\nVISDatos 2018\n\n\n\nspanish\n\n\ndataviz\n\n\n\n\n\n\n\n\nNo matching items"
+    "text": "‘Visualizing Patterns of Stability and Change: An Analysis of the Presidential Messages in Chile (1832-2021)’\n\n\nAssociation of Computers and Humanities Conference 2021\n\n\n\nenglish\n\n\ndataviz\n\n\nr\n\n\ndigital humanities\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Multilingual Publishing in Digital Humanities’\n\n\nThe Digital Humanities Long View Seminar 2021\n\n\n\nenglish\n\n\ndigital humanities\n\n\nopen publishing\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Beyond Word Clouds: Visualizing the Linguistic Patterns of Political Speeches’\n\n\nOutlierConf 2021\n\n\n\nenglish\n\n\ndataviz\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘How to do things with words: learning to program from a communicative approach’\n\n\nrstudio::global(2021)\n\n\n\nenglish\n\n\nr\n\n\nteaching\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Aprender a programar viniendo de cualquier parte’\n\n\nWomen in Data Science Santiago @UC 2020\n\n\n\nspanish\n\n\nr\n\n\ncommunities\n\n\nprogramming\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Communities of Practice in Latin America: R and Friends’\n\n\nuseR!2020\n\n\n\nenglish\n\n\nr\n\n\ncommunities\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘The development of {datos} package for the R4DS Spanish translation’\n\n\nrstudio::conf(2020)\n\n\n\nenglish\n\n\nr\n\n\npackage development\n\n\ncommunities\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTranslating datasets using {datalang}\n\n\nuseR!2019\n\n\n\nenglish\n\n\nr\n\n\npackage development\n\n\ncommunities\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Cómo hacer cosas con palabras: aprender a programar con un enfoque comunicativo’\n\n\nStarsConf 2018\n\n\n\nspanish\n\n\nprogramming\n\n\nteaching\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Visualización de patrones lingüísticos en discursos políticos’\n\n\nVISDatos 2018\n\n\n\nspanish\n\n\ndataviz\n\n\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "en/projects/programming-historian.html",
@@ -98,11 +98,25 @@
     "text": "Talk given at the 2018 edition of StarsConf."
   },
   {
+    "objectID": "en/talks/2021-ach.html",
+    "href": "en/talks/2021-ach.html",
+    "title": "‘Visualizing Patterns of Stability and Change: An Analysis of the Presidential Messages in Chile (1832-2021)’",
+    "section": "",
+    "text": "In this talk, I presented some results of my Ph.D. project. The talks were not recorded . But here are the slides:"
+  },
+  {
     "objectID": "en/talks/2018-visdatos.html",
     "href": "en/talks/2018-visdatos.html",
     "title": "‘Visualización de patrones lingüísticos en discursos políticos’",
     "section": "",
     "text": "‘Visualizing linguistic patterns in political speeches’ is a talk given in Spanish at the First Data Visualization Seminar (VISDatos), organized by the School of Design of the Catholic University of Chile."
+  },
+  {
+    "objectID": "en/talks/2021-long-view-seminar.html",
+    "href": "en/talks/2021-long-view-seminar.html",
+    "title": "‘Multilingual Publishing in Digital Humanities’",
+    "section": "",
+    "text": "recording"
   },
   {
     "objectID": "en/talks/2020-rstudio-conf.html",
@@ -172,7 +186,7 @@
     "href": "es/charlas.html",
     "title": "charlas",
     "section": "",
-    "text": "‘Visualizing Patterns of Stability and Change: An Analysis of the Presidential Messages in Chile (1832-2021)’\n\n\nAssociation of Computers and Humanities Conference 2021\n\n\n\ninglés\n\n\nvisualización de datos\n\n\nr\n\n\nhumanidades digitales\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Beyond Word Clouds: Visualizing the Linguistic Patterns of Political Speeches’\n\n\nOutlierConf 2021\n\n\n\ninglés\n\n\nvisualización de datos\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘How to do things with words: learning to program from a communicative approach’\n\n\nrstudio::global(2021)\n\n\n\ninglés\n\n\nr\n\n\nenseñanza\n\n\nprogramación\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Aprender a programar viniendo de cualquier parte’\n\n\nWomen in Data Science Santiago @UC\n\n\n\nespañol\n\n\nr\n\n\nprogramación\n\n\ncomunidades\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Communities of Practice in Latin America: R and Friends’\n\n\nuseR!2020\n\n\n\ninglés\n\n\nr\n\n\ncomunidades\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘The development of {datos} package for the R4DS Spanish translation’\n\n\nrstudio::conf(2020)\n\n\n\ninglés\n\n\nr\n\n\ndesarrollo de paquetes\n\n\ncomunidades\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTranslating datasets using {datalang}\n\n\nuseR!2019\n\n\n\ninglés\n\n\nr\n\n\ndesarrollo de paquetes\n\n\ncomunidades\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Cómo hacer cosas con palabras: aprender a programar con un enfoque comunicativo’\n\n\nStarsConf 2018\n\n\n\nespañol\n\n\nprogramación\n\n\nenseñanza\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Visualización de patrones lingüísticos en discursos políticos’\n\n\nVISDatos 2018\n\n\n\nespañol\n\n\nvisualización de datos\n\n\n\n\n\n\n\n\nNo matching items"
+    "text": "‘Visualizing Patterns of Stability and Change: An Analysis of the Presidential Messages in Chile (1832-2021)’\n\n\nAssociation of Computers and Humanities Conference 2021\n\n\n\ninglés\n\n\nvisualización de datos\n\n\nr\n\n\nhumanidades digitales\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Multilingual Publishing in Digital Humanities’\n\n\nThe Digital Humanities Long View Seminar\n\n\n\ninglés\n\n\nhumanidades digitales\n\n\npublicación abierta\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Beyond Word Clouds: Visualizing the Linguistic Patterns of Political Speeches’\n\n\nOutlierConf 2021\n\n\n\ninglés\n\n\nvisualización de datos\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘How to do things with words: learning to program from a communicative approach’\n\n\nrstudio::global(2021)\n\n\n\ninglés\n\n\nr\n\n\nenseñanza\n\n\nprogramación\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Aprender a programar viniendo de cualquier parte’\n\n\nWomen in Data Science Santiago @UC\n\n\n\nespañol\n\n\nr\n\n\nprogramación\n\n\ncomunidades\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Communities of Practice in Latin America: R and Friends’\n\n\nuseR!2020\n\n\n\ninglés\n\n\nr\n\n\ncomunidades\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘The development of {datos} package for the R4DS Spanish translation’\n\n\nrstudio::conf(2020)\n\n\n\ninglés\n\n\nr\n\n\ndesarrollo de paquetes\n\n\ncomunidades\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTranslating datasets using {datalang}\n\n\nuseR!2019\n\n\n\ninglés\n\n\nr\n\n\ndesarrollo de paquetes\n\n\ncomunidades\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Cómo hacer cosas con palabras: aprender a programar con un enfoque comunicativo’\n\n\nStarsConf 2018\n\n\n\nespañol\n\n\nprogramación\n\n\nenseñanza\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n‘Visualización de patrones lingüísticos en discursos políticos’\n\n\nVISDatos 2018\n\n\n\nespañol\n\n\nvisualización de datos\n\n\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "es/charlas/2020-wids-santiago.html",
@@ -214,7 +228,7 @@
     "href": "es/charlas/2021-ach.html",
     "title": "‘Visualizing Patterns of Stability and Change: An Analysis of the Presidential Messages in Chile (1832-2021)’",
     "section": "",
-    "text": "En esta presentación mostré algunos de los resultados de mi proyecto de tesis doctoral, pero las charlas no fueron grabadas ."
+    "text": "En esta presentación mostré algunos de los resultados de mi proyecto de tesis doctoral, pero las charlas no fueron grabadas . De todos modos, aquí están las diapositivas que utilicé:"
   },
   {
     "objectID": "es/charlas/2018-visdatos.html",
@@ -222,6 +236,13 @@
     "title": "‘Visualización de patrones lingüísticos en discursos políticos’",
     "section": "",
     "text": "Presentación para el Primero Seminario de Visualización de Datos (VISDatos), organizado por la Escuela de Diseño de la Universidad Católica de Chile."
+  },
+  {
+    "objectID": "es/charlas/2021-long-view-seminar.html",
+    "href": "es/charlas/2021-long-view-seminar.html",
+    "title": "‘Multilingual Publishing in Digital Humanities’",
+    "section": "",
+    "text": "grabación"
   },
   {
     "objectID": "es/charlas/2020-rstudio-conf.html",

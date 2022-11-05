@@ -8,4 +8,6 @@ date: "2021-03-10"
 
 Esta presentación fue parte del Seminario [The Digital Humanities Long View](https://www.ucl.ac.uk/digital-humanities/events/ucldh-seminar-series/ucldhcesta-seminar-202021), organizado por el Centro de Humanidades Digitales de UCL y el Centro para Análisis Espacial y Textual (CESTA) de la Universidad de Stanford. La charla apareció mencionada en el periódico [The Stanford Daily](https://www.stanforddaily.com/2021/03/10/publishing-in-the-digital-humanities-remains-a-space-exclusive-to-non-english-speakers-experts-say/).
 
-<div style="position:relative;padding-bottom:56%;padding-top:20px;height:0;"><iframe src="https://mediacentral.ucl.ac.uk/player?autostart=n&videoId=4JCJb500&captions=y&chapterId=0&playerJs=n" frameborder="0" scrolling="no" style="position:absolute;top:0;left:0;width:100%;height:100%;" allowfullscreen></iframe></div>
+<iframe src="https://docs.google.com/presentation/d/e/2PACX-1vR0NRfVyuVt9TWSWV8fpNu7T_UaVc0iBQJnjdqY8AmtA_3lgyxz1Yq2WzHXHR-ormfNSB4xFPOuGnpo/embed?start=false&loop=false&delayms=60000" frameborder="0" width="960" height="569" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
+
+[{{< fa brands youtube >}} grabación](https://mediacentral.ucl.ac.uk/player?autostart=n&videoId=4JCJb500&captions=n&chapterId=0&playerJs=n)

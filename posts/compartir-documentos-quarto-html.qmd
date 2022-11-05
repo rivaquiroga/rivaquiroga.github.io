@@ -6,7 +6,7 @@ categories: ["en español", "quarto", "r", "python", "git-guthub"]
 image: "images/compartir-html.png"
 ---
 
-Comparto por acá un video que preparé para mis estudiantes del curso "Habilidades Comunicativas para Estadística" acerca de cómo compartir los documentos de Quarto generados en formato html. Se muestran tres opciones, dependiendo de si lo que se quiere es enviar el documento como un archivo o compartirlo a través de una url.
+Un video que preparé para mis estudiantes del curso "Habilidades Comunicativas para Estadística" acerca de cómo compartir los documentos de Quarto generados en formato html. Se muestran tres opciones, dependiendo de si lo que se quiere es enviar el documento como un archivo o compartirlo a través de una url.
 
 <iframe src="https://player.vimeo.com/video/756005957?h=2e8c034b13" width="640" height="360" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
 <p><a href="https://vimeo.com/756005957">Quarto: tres formas de compartir un documento  en html</a> from <a href="https://vimeo.com/rivaquiroga">Riva Quiroga</a> on <a href="https://vimeo.com">Vimeo</a>.</p>
