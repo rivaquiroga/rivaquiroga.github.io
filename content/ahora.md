@@ -4,14 +4,14 @@ title: "Cosas que estoy haciendo actualmente"
 
 ---
 
-Esta es un página sobre mi "ahora" [^1]. Última actualización: marzo 2023.
+Esta es una página para registrar en qué estoy "ahora" [^1]. Última actualización: marzo 2023.
 
 ### :notebook: Humanidades Digitales + Escritura técnica
 
-Soy editora en [Programming Historian](https://programminghistorian.org/), una plataforma en la que publicamos tutoriales multilingües revisados por pares para que personas de las humanidades aprendan acerca de amplia variedad de herramientas digitales abiertas, técnicas y flujos de trabajo que faciliten la investigación y la enseñanza. También soy parte de la junta directiva de ProgHist Ltd., la organización sin fines de lucro que administra las actividades de Programming Historian.
+Soy editora en [Programming Historian](https://programminghistorian.org/), una plataforma en la que publicamos tutoriales multilingües revisados por pares para que personas de las humanidades aprendan acerca de amplia variedad de herramientas digitales, técnicas y flujos de trabajo que faciliten la investigación y la enseñanza. También soy parte de la junta directiva de ProgHist Ltd., la organización sin fines de lucro que administra las actividades de Programming Historian.
 
 * Hace poco publiqué ahí un tutorial [de introducción al web scraping usando R](https://doi.org/10.46430/phes0061) :pick:.
-* En estos momentos con parte del equipo estamos escribiendo un capítulo de libro (liderado por by [Jennifer Isasi](https://jenniferisasi.github.io/)) sobre nuestro proyecto. Se titula: "A model for multilingual and multicultural digital scholarship methods publishing: the case of Programming Historian". :books: Aparecerá en un libro sobre Humanidades Digitales multilingües editado por Lorella Viola y Paul Spence.
+* En estos momentos con parte del equipo estamos escribiendo un capítulo de libro (liderado por  [Jennifer Isasi](https://jenniferisasi.github.io/)) sobre nuestro proyecto. Se titula: "A model for multilingual and multicultural digital scholarship methods publishing: the case of Programming Historian". :books: Aparecerá en un libro sobre Humanidades Digitales multilingües editado por Lorella Viola y Paul Spence.
 
 ### :floppy_disk: Software para investigación
 
