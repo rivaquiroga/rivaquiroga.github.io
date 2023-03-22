@@ -1,4 +1,4 @@
-baseURL = "http://example.org/"
+baseURL = "https://rivaquiroga.cl/"
 languageCode = "en-us"
 title = "Riva Quiroga"
 theme = 'hello-friend-ng'
