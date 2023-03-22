@@ -1,8 +1,0 @@
----
-title: "Programming Historian"
-categories: ["humanidades digitales", "programación", "enseñanza"]
-image: "ph.jpeg"
----
-
-En [Programming Historian](https://programminghistorian.org/) publicamos tutoriales abiertos, multilingües y revisados por pares dirigidos a humanistas que quieran aprender una amplia gama de herramientas digitales, técnicas computacionales y flujos de trabajo útiles para investigar y enseñar. El proyecto [ha sido premiado](https://programminghistorian.org/es/acerca-de#premios) tanto por su contenido como por el enfoque abierto de su proceso de publicación. 
-Participo como editora y soy parte del directorio de ProgHist Ltd., la organización sin fines de lucro que administra las actividades de Programming Historian activities. 

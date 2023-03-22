@@ -1,7 +1,0 @@
----
-title: "LatinR"
-categories: ["r", "communidades", "conferencias"]
-image: "latinr.png"
----
-
-Soy co-fundadora y co-organizadora de [LatinR](https://latin-r.com/), la Conferencia Latinoamericana sobre Uso de R en Investigación y Desarrollo. La primera edición presencial se realizó en Buenos Aires, Argentina (2018) y la segunda en Santiago de Chile en 2019. Desde 2020 LatinR se lleva a cabo en modalidad online.

@@ -1,0 +1,54 @@
+---
+title: "Things I'm currently doing"
+translationKey: now
+---
+
+This is my "now" page[^1]. Last update: March 2023.
+
+### :notebook: Digital Humanities + Technical Writing
+
+I'm an editor at [Programming Historian](https://programminghistorian.org/). We publish multilingual peer-reviewed tutorials that help humanists learn a wide range of open digital tools, techniques, and workflows to facilitate research and teaching. I'm also part of the board of directors of ProgHist Ltd., the charity that administers Programming Historian activities.
+
+* I recently published an [introductory tutorial about web scraping using R](https://doi.org/10.46430/phes0061) :pick: (in Spanish).
+* We are writing a book chapter (led by [Jennifer Isasi](https://jenniferisasi.github.io/)) about our project: :books: "A model for multilingual and multicultural digital scholarship methods publishing: the case of Programming Historian". It will appear in a book about Multilingual Digital Humanities edited by Lorella Viola and Paul Spence.
+
+### :floppy_disk: Research Software
+
+I'm a [Software Sustainability Institute](https://www.software.ac.uk/) Fellow. As part of my fellowship, I'm planning some training events to spread the word about [Research Software Engineering (RSE)](https://ukrse.github.io/who.html) and reproducible research among people from the humanities. :radio: Stay tuned for the details!
+
+### :computer: :snake: Programming Communities
+
+- I'm part of [R-Ladies'](https://www.rladies.org/) [Global Leadership Team](https://www.rladies.org/news/2022-11-18-global-leadership-team-transition/). :rainbow: R-Ladies is a worldwide organization whose mission is to promote gender diversity in the R community.
+- I'm the co-founder and co-organizer of R-Ladies Santiago and R-Ladies Valparaíso. :tv: [Check our Meetup pages and social media to learn about our next events](https://linktr.ee/rladieschile). 
+- I'm one of the chairs of [LatinR](https://latin-r.com/), the Latin American R Conference. We will soon be announcing the dates for the 2023 hybrid event!
+- I maintain an R package called [{datos}](https://cienciadedatos.github.io/datos/). :package: The package translates on the fly the datasets used in the [Spanish version](https://es.r4ds.hadley.nz/) of the book "R for Data Science".
+- I'm the co-founder and co-organizer of [PyLadies Valparaíso](https://twitter.com/pyladiesvalpo) :rainbow: :snake:. 
+- I recently gave a talk at [PyCon Chile](https://pycon.cl/#sabado) about creating reproducible reports using [Quarto](https://quarto.org/). :eyes: You can take a look at [the repository](https://github.com/rivaquiroga/hola-quarto-pycon-2022) with the materials. 
+
+### :seedling: Open Science
+
+I'm a mentor at [OLS](https://openlifesci.org/), a mentoring & training program for Open Science ambassadors. 
+
+### :wrench: Teaching
+
+- This semester I'm teaching an [introduction to R programming course](https://introduccion-r-magsocio-udec.netlify.app/) at the Master in Social Research and Development from Universidad de Concepción.
+- I teach the modules about intro to R programming, web scraping, and text mining (using R & Python) at the Data Science Specialization from the Faculty of Mathematics at Universidad Católica de Chile.
+
+### :books: Some linguistic research
+
+I'm the co-investigator in a research project led by [Soledad Aravena](https://letras.uc.cl/academicos/maria-soledad-aravena/) about lexical and syntactic complexity in school textbooks. We have a grant from the Ministry of Cultures, Arts and Heritage :art:.
+
+### :snail: I'm trying to finish a PhD in Linguistics
+
+Soon...:coffee: 
+
+If you want to know what my dissertation is about, here are two random pieces of evidence:
+- **Prehistory**: my PhD topic started as a side project. :bar_chart: [Here is a talk](https://archive.org/details/VISDatosSCL2018VisualizacionDePatronesLinguisticos) I gave in Spanish in 2018 at the First Data Visualization Seminar (VISDatos), organized by the School of Design of Universidad Católica de Chile. Soon after this talk, I realized that it was a good idea to stick to this topic and to turn it into a Linguistics dissertation. 
+- **A couple of years later**: :cloud: [Here is a talk](https://www.youtube.com/watch?v=8B8uQt9SVpk&embeds_euri=https%3A%2F%2Frivaquiroga.cl%2F&feature=emb_imp_woyt) I gave in 2021 at the first edition of Outlier, the conference organized by the Data Visualization Society. Just some random thoughts about why wordclouds are useless for my project. 
+
+
+### :x: Learning how to say "No" to new projects
+
+Current status: :red_circle: failing.
+
+[^1]: To learn more about "now" pages: https://nownownow.com/about
