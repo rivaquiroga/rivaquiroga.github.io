@@ -9,6 +9,7 @@ This is my "now" page[^1]. Last update: Early April 2023. \[[versión en españo
 
 I'm an editor at [Programming Historian](https://programminghistorian.org/). We publish multilingual peer-reviewed tutorials that help humanists learn a wide range of open digital tools, techniques, and workflows to facilitate research and teaching. I'm also part of the board of directors of ProgHist Ltd., the charity that administers Programming Historian activities.
 
+* We just won the Best Training Materials category of the [Digital Humanities Awards 2022](http://dhawards.org/dhawards2022/results/) :tada:
 * I recently published an [introductory tutorial about web scraping using R](https://doi.org/10.46430/phes0061) :pick: (in Spanish).
 * We are writing a book chapter (led by [Jennifer Isasi](https://jenniferisasi.github.io/)) about our project: :books: "A model for multilingual and multicultural digital scholarship methods publishing: the case of Programming Historian". It will appear in a book about Multilingual Digital Humanities edited by Lorella Viola and Paul Spence.
 
