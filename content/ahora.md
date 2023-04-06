@@ -4,7 +4,7 @@ title: "Cosas que estoy haciendo actualmente"
 
 ---
 
-Esta es una página para registrar en qué estoy "ahora" [^1]. Última actualización: marzo 2023.
+Esta es una página para registrar en qué estoy "ahora" [^1]. Última actualización: inicios de abril de 2023. \[[english version](/now)\]
 
 ### :notebook: Humanidades Digitales + Escritura técnica
 
@@ -34,7 +34,7 @@ Soy mentora en [OLS](https://openlifesci.org/), un programa de mentoría y forma
 ### :wrench: Docencia
 
 - Este semestre estoy dictando un curso de [introducción al procesamiento y visualización de datos con R](https://introduccion-r-magsocio-udec.netlify.app/) en el Magíster en Investigación Social y Desarrollo de la Universidad de Concepción.  
-- También hago clases en los módulos de introducción a R, web scraping y minería de textos (usando R y Python) en el Diplomado en Ciencia de datos de la Facultad de Matemáticas de la Universidad Católica de Chile.
+- También hago clases en los módulos de web scraping y minería de textos en el Diplomado en Ciencia de datos de la Facultad de Matemáticas de la Universidad Católica de Chile.
 
 ### :books: Un poco de investigación lingüística
 
@@ -48,6 +48,7 @@ Si quieres saber de qué va mi tesis, aquí hay dos muestras no representativas:
 - **La prehistoria**: mi tema de tesis empezó como un proyecto paralelo. :bar_chart: [Aquí hay una presentación](https://archive.org/details/VISDatosSCL2018VisualizacionDePatronesLinguisticos) que hice en 2018 en el Primer Seminario en Visualización de Datos (VISDatos), organizado por la Escuela de Diseño de la Universidad Católica de Chile. Un tiempo después de esa charla me di cuenta que era una buena idea quedarme con este tema y convertirlo en una tesis sobre Lingüística. 
 - **Unos años después**: :cloud: [En 2021 años di esta otra charla (en inglés)](https://www.youtube.com/watch?v=8B8uQt9SVpk) para la primera edición de la conferencia Outlier, que es organizada por la Data Visualization Society. Ahí desarrollo algunas ideas de por qué las nubes de palabras en muchos casos no son una buena opción. 
 
+:cookie: El jueves 13 de abril daré una charla en [Galletas con Té/ch](https://www.labhistoriadigital.org/noticias/#Galletas1), el primer ciclo de charlas sobre Humaniades Digitales del [Laboratorio Digital de Historia UC](https://www.labhistoriadigital.org/). Ahí contaré algunas cosas sobre mi proyecto de investigación doctoral.
 
 ### :x: Aprender a decir "No" ante nuevos proyectos
 

@@ -3,7 +3,7 @@ title: "Things I'm currently doing"
 translationKey: now
 ---
 
-This is my "now" page[^1]. Last update: March 2023.
+This is my "now" page[^1]. Last update: Early April 2023. \[[versión en español](/ahora)\]
 
 ### :notebook: Digital Humanities + Technical Writing
 
@@ -32,7 +32,7 @@ I'm a mentor at [OLS](https://openlifesci.org/), a mentoring & training program 
 ### :wrench: Teaching
 
 - This semester I'm teaching an [introduction to R programming course](https://introduccion-r-magsocio-udec.netlify.app/) at the Master in Social Research and Development from Universidad de Concepción.
-- I teach the modules about intro to R programming, web scraping, and text mining (using R & Python) at the Data Science Specialization from the Faculty of Mathematics at Universidad Católica de Chile.
+- I teach the web scraping and the text mining modules at the Data Science Specialization from the Faculty of Mathematics at Universidad Católica de Chile.
 
 ### :books: Some linguistic research
 
@@ -46,6 +46,7 @@ If you want to know what my dissertation is about, here are two random pieces of
 - **Prehistory**: my PhD topic started as a side project. :bar_chart: [Here is a talk](https://archive.org/details/VISDatosSCL2018VisualizacionDePatronesLinguisticos) I gave in Spanish in 2018 at the First Data Visualization Seminar (VISDatos), organized by the School of Design of Universidad Católica de Chile. Soon after this talk, I realized that it was a good idea to stick to this topic and to turn it into a Linguistics dissertation. 
 - **A couple of years later**: :cloud: [Here is a talk](https://www.youtube.com/watch?v=8B8uQt9SVpk&embeds_euri=https%3A%2F%2Frivaquiroga.cl%2F&feature=emb_imp_woyt) I gave in 2021 at the first edition of Outlier, the conference organized by the Data Visualization Society. Just some random thoughts about why wordclouds are useless for my project. 
 
+:cookie: On April 13 I'll give a talk at ["Galletas con Té/ch"](https://www.labhistoriadigital.org/noticias/#Galletas1), an event organized by the [Digital History Lab of Universidad Católica de Chile](https://www.labhistoriadigital.org/). I'll be sharing some results from my dissertation. 
 
 ### :x: Learning how to say "No" to new projects
 

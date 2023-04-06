@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Riva Quiroga</title>
+    <link>https://rivaquiroga.cl/</link>
+    <description>Recent content on Riva Quiroga</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language><atom:link href="https://rivaquiroga.cl/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Cosas que estoy haciendo actualmente</title>
+      <link>https://rivaquiroga.cl/ahora/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://rivaquiroga.cl/ahora/</guid>
+      <description>Esta es una página para registrar en qué estoy &amp;ldquo;ahora&amp;rdquo; 1. Última actualización: inicios de abril de 2023. [english version]
+📓 Humanidades Digitales + Escritura técnica Soy editora en Programming Historian, una plataforma en la que publicamos tutoriales multilingües revisados por pares para que personas de las humanidades aprendan acerca de amplia variedad de herramientas digitales, técnicas y flujos de trabajo que faciliten la investigación y la enseñanza. También soy parte de la junta directiva de ProgHist Ltd.</description>
+    </item>
+    
+    <item>
+      <title>Things I&#39;m currently doing</title>
+      <link>https://rivaquiroga.cl/now/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://rivaquiroga.cl/now/</guid>
+      <description>This is my &amp;ldquo;now&amp;rdquo; page1. Last update: Early April 2023. [versión en español]
+📓 Digital Humanities + Technical Writing I&amp;rsquo;m an editor at Programming Historian. We publish multilingual peer-reviewed tutorials that help humanists learn a wide range of open digital tools, techniques, and workflows to facilitate research and teaching. I&amp;rsquo;m also part of the board of directors of ProgHist Ltd., the charity that administers Programming Historian activities.
+ I recently published an introductory tutorial about web scraping using R ⛏️ (in Spanish).</description>
+    </item>
+    
+  </channel>
+</rss>
