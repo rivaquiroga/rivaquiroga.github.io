@@ -3,14 +3,14 @@ title: "Things I'm currently doing"
 translationKey: now
 ---
 
-This is my "now" page[^1]. Last update: Early April 2023. \[[versión en español](/ahora)\]
+This is my "now" page[^1]. Last update: Mid-May 2023. \[[versión en español](/ahora)\]
 
-### :notebook: Digital Humanities + Technical Writing
+### :notebook: Digital Humanities + Technical Writing + Open Publishing
 
-I'm an editor at [Programming Historian](https://programminghistorian.org/). We publish multilingual peer-reviewed tutorials that help humanists learn a wide range of open digital tools, techniques, and workflows to facilitate research and teaching. I'm also part of the board of directors of ProgHist Ltd., the charity that administers Programming Historian activities.
+I'm an editor at [Programming Historian](https://programminghistorian.org/). We publish multilingual peer-reviewed tutorials that help humanists learn a wide range of open digital tools, techniques, and workflows to facilitate research and teaching. I'm also the Deputy Director of ProgHist Ltd., the charity that administers Programming Historian activities.
 
-* We just won the Best Training Materials category of the [Digital Humanities Awards 2022](http://dhawards.org/dhawards2022/results/) :tada:
-* I recently published an [introductory tutorial about web scraping using R](https://doi.org/10.46430/phes0061) :pick: (in Spanish).
+* In 2021 we won the Open Content category of the [Open Publishing Awards](https://openpublishingawards.org/results/2021/index.html). We recently won the Best Training Materials category of the [Digital Humanities Awards 2022](http://dhawards.org/dhawards2022/results/) :tada:
+* I published an [introductory tutorial about web scraping using R](https://doi.org/10.46430/phes0061) :pick: (in Spanish).
 * We are writing a book chapter (led by [Jennifer Isasi](https://jenniferisasi.github.io/)) about our project: :books: "A model for multilingual and multicultural digital scholarship methods publishing: the case of Programming Historian". It will appear in a book about Multilingual Digital Humanities edited by Lorella Viola and Paul Spence.
 
 ### :floppy_disk: Research Software
@@ -21,19 +21,20 @@ I'm a [Software Sustainability Institute](https://www.software.ac.uk/) Fellow. A
 
 - I'm part of [R-Ladies'](https://www.rladies.org/) [Global Leadership Team](https://www.rladies.org/news/2022-11-18-global-leadership-team-transition/). :rainbow: R-Ladies is a worldwide organization whose mission is to promote gender diversity in the R community.
 - I'm the co-founder and co-organizer of R-Ladies Santiago and R-Ladies Valparaíso. :tv: [Check our Meetup pages and social media to learn about our next events](https://linktr.ee/rladieschile). 
-- I'm one of the chairs of [LatinR](https://latin-r.com/), the Latin American R Conference. We will soon be announcing the dates for the 2023 hybrid event!
+- I'm one of the chairs of [LatinR](https://latin-r.com/), the Latin American R Conference. This year the conference will be held in Montevideo, Uruguay between October 18 and 20.
 - I maintain an R package called [{datos}](https://cienciadedatos.github.io/datos/). :package: The package translates on the fly the datasets used in the [Spanish version](https://es.r4ds.hadley.nz/) of the book "R for Data Science".
 - I'm the co-founder and co-organizer of [PyLadies Valparaíso](https://twitter.com/pyladiesvalpo) :rainbow: :snake:. 
 - I recently gave a talk at [PyCon Chile](https://pycon.cl/#sabado) about creating reproducible reports using [Quarto](https://quarto.org/). :eyes: You can take a look at [the repository](https://github.com/rivaquiroga/hola-quarto-pycon-2022) with the materials. 
 
 ### :seedling: Open Science
 
-I'm a mentor at [OLS](https://openlifesci.org/), a mentoring & training program for Open Science ambassadors. 
+- I'm a mentor at [OLS](https://openlifesci.org/), a mentoring & training program for Open Science ambassadors. 
+- In April I participated in the workshop ["Accelerating Open Science in Latin America"](https://chanzuckerberg.com/blog/open-science-latin-america-argentina/) organized by CZI in Buenos Aires, Argentina. 
 
 ### :wrench: Teaching
 
-- This semester I'm teaching an [introduction to R programming course](https://introduccion-r-magsocio-udec.netlify.app/) at the Master in Social Research and Development from Universidad de Concepción.
-- I teach the web scraping and the text mining modules at the Data Science Specialization from the Faculty of Mathematics at Universidad Católica de Chile.
+- This semester I'm teaching a course about [data management and visualization with R ](https://introduccion-r-magsocio-udec.netlify.app/) at the Master in Social Research and Development from Universidad de Concepción.
+- I teach the web scraping and the text mining modules (with Python & R) at the Data Science Specialization from the Faculty of Mathematics at Universidad Católica de Chile.
 
 ### :books: Some linguistic research
 
@@ -45,12 +46,14 @@ Soon...:coffee:
 
 If you want to know what my dissertation is about, here are two random pieces of evidence:
 - **Prehistory**: my PhD topic started as a side project. :bar_chart: [Here is a talk](https://archive.org/details/VISDatosSCL2018VisualizacionDePatronesLinguisticos) I gave in Spanish in 2018 at the First Data Visualization Seminar (VISDatos), organized by the School of Design of Universidad Católica de Chile. Soon after this talk, I realized that it was a good idea to stick to this topic and to turn it into a Linguistics dissertation. 
-- **A couple of years later**: :cloud: [Here is a talk](https://www.youtube.com/watch?v=8B8uQt9SVpk&embeds_euri=https%3A%2F%2Frivaquiroga.cl%2F&feature=emb_imp_woyt) I gave in 2021 at the first edition of Outlier, the conference organized by the Data Visualization Society. Just some random thoughts about why wordclouds are useless for my project. 
+- **A couple of years later**: :cloud: [Here is a talk](https://www.youtube.com/watch?v=8B8uQt9SVpk&embeds_euri=https%3A%2F%2Frivaquiroga.cl%2F&feature=emb_imp_woyt) I gave in 2021 at the first edition of Outlier, the conference organized by the Data Visualization Society. Just some random thoughts about why wordclouds are useless for some topics. 
 
-:cookie: On April 13 I'll give a talk at ["Galletas con Té/ch"](https://www.labhistoriadigital.org/noticias/#Galletas1), an event organized by the [Digital History Lab of Universidad Católica de Chile](https://www.labhistoriadigital.org/). I'll be sharing some results from my dissertation. 
+:cookie: In April I gave a talk at ["Galletas con Té/ch"](https://www.labhistoriadigital.org/noticias/#Galletas1), an event organized by the [Digital History Lab of Universidad Católica de Chile](https://www.labhistoriadigital.org/). I share some results from my dissertation. 
+
+:speech_balloon: In July I will present my project at the [Corpus Linguistics conference (CL2023)](https://wp.lancs.ac.uk/cl2023/).
 
 ### :x: Learning how to say "No" to new projects
 
-Current status: :red_circle: failing.
+Current status: :orange_circle: I'm doing better.
 
 [^1]: To learn more about "now" pages: https://nownownow.com/about
