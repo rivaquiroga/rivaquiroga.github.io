@@ -25,6 +25,8 @@ I'm a [Software Sustainability Institute](https://www.software.ac.uk/) Fellow. A
 - I'm the co-founder and co-organizer of [PyLadies Valparaíso](https://twitter.com/pyladiesvalpo) :rainbow: :snake:. 
 - I recently gave a talk at [PyCon Chile](https://pycon.cl/#sabado) about creating reproducible reports using [Quarto](https://quarto.org/). :eyes: You can take a look at [the repository](https://github.com/rivaquiroga/hola-quarto-pycon-2022) with the materials. 
 
+:sparkles: In July I'll start the [Scientific Community Engagement Fundamentals course](https://www.cscce.org/trainings/cef/) run by [CSCCE](https://www.cscce.org), thanks to the support of [CZI](https://chanzuckerberg.com/) :sparkles:
+
 ### :seedling: Open Science
 
 - I'm a mentor at [OLS](https://openlifesci.org/), a mentoring & training program for Open Science ambassadors. 

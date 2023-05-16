@@ -28,6 +28,8 @@ Soy Fellow del [Software Sustainability Institute](https://www.software.ac.uk/).
 - Co-fundé y co-organizo el capítulo de [PyLadies Valparaíso](https://twitter.com/pyladiesvalpo) :rainbow: :snake:. 
 - Hace poco di una charla en la [PyCon Chile](https://pycon.cl/#sabado) acerca de la creación de reportes reproducibles usando [Quarto](https://quarto.org/). :eyes: Los materiales están disponibles en [este repositorio](https://github.com/rivaquiroga/hola-quarto-pycon-2022). 
 
+:sparkles: En julio comenzaré el curso [Scientific Community Engagement Fundamentals](https://www.cscce.org/trainings/cef/) de [CSCCE](https://www.cscce.org), gracias al apoyo de [CZI](https://chanzuckerberg.com/) :sparkles:
+
 ### :seedling: Ciencia Abierta
 
 - Soy mentora en [OLS](https://openlifesci.org/), un programa de mentoría y formación para embajadores/as de Ciencia Abierta. 
@@ -41,7 +43,7 @@ Soy Fellow del [Software Sustainability Institute](https://www.software.ac.uk/).
 
 ### :books: Un poco de investigación lingüística
 
-Soy co-investigadora en el proyecto liderado por [Soledad Aravena](https://letras.uc.cl/academicos/maria-soledad-aravena/) sobre complejidad léxica y sintáctica en textos escolares. El proyecto es financiado por el Fondo del Libro y la Lectura del Ministerio de las Culturas, las Artes y el Patrimonio.
+Soy co-investigadora en el proyecto liderado por [Soledad Aravena](https://letras.uc.cl/academicos/maria-soledad-aravena/) sobre complejidad léxica y sintáctica en textos escolares. El proyecto es financiado por el Fondo del Libro y la Lectura del Ministerio de las Culturas, las Artes y el Patrimonio. Estoy a cargo del diseño e implementación de los flujos de manejo y análisis de datos. Hacemos todo con herramientas de código abierto: Python, R y un programa que se llama [BRISS](https://briss.sourceforge.net/). 
 
 ### :snail: Estoy tratando de terminar un doctorado en lingüística
 
