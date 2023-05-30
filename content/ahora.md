@@ -21,11 +21,12 @@ Soy Fellow del [Software Sustainability Institute](https://www.software.ac.uk/).
 
 ### :computer: :snake: Comunidades de programación
 
-- Soy parte del [equipo de liderazgo global](https://www.rladies.org/news/2022-11-18-global-leadership-team-transition/) de [R-Ladies](https://www.rladies.org/). :rainbow: R-Ladies es una organización mundial cuyo objetivo es promover la diversidad de género en la comunidad de R. 
+- Soy parte del [equipo de liderazgo global](https://www.rladies.org/news/2022-11-18-global-leadership-team-transition/) de [**R-Ladies**](https://www.rladies.org/). :rainbow: R-Ladies es una organización mundial cuyo objetivo es promover la diversidad de género en la comunidad de R. 
+    - :speech_balloon: En la próxima edición de la [posit::conf](https://posit.co/conference/) daremos una presentación acerca del desarrollo sostenible de comunidades globales. 
 - Co-fundé y co-organizo los capítulos de R-Ladies Santiago y R-Ladies Valparaíso. :tv: [Puedes revisar nuestras páginas en Meetup y nuestras redes sociales para saber más sobre nuestros próximos eventos](https://linktr.ee/rladieschile). 
-- Soy una de las "chairs" de [LatinR](https://latin-r.com/), la Conferencia Latinoamericana sobre uso de R en Investigación y Desarrollo. Este año se realizará entre el 18 y 20 de octubre en Montevideo, Uruguay. 
+- Soy una de las "chairs" de [**LatinR**](https://latin-r.com/), la Conferencia Latinoamericana sobre uso de R en Investigación y Desarrollo. Este año se realizará entre el 18 y 20 de octubre en Montevideo, Uruguay. 
 - Mantengo un paquete de R que se llama [{datos}](https://cienciadedatos.github.io/datos/). :package: El paquete traduce en el momento los set de datos que se utilizan en la [versión en español](https://es.r4ds.hadley.nz/) del libro "R for Data Science".
-- Co-fundé y co-organizo el capítulo de [PyLadies Valparaíso](https://twitter.com/pyladiesvalpo) :rainbow: :snake:. 
+- Co-fundé y co-organizo el capítulo de [**PyLadies** Valparaíso](https://twitter.com/pyladiesvalpo) :rainbow: :snake:. 
 - Hace poco di una charla en la [PyCon Chile](https://pycon.cl/#sabado) acerca de la creación de reportes reproducibles usando [Quarto](https://quarto.org/). :eyes: Los materiales están disponibles en [este repositorio](https://github.com/rivaquiroga/hola-quarto-pycon-2022). 
 
 :sparkles: En julio comenzaré el curso [Scientific Community Engagement Fundamentals](https://www.cscce.org/trainings/cef/) de [CSCCE](https://www.cscce.org), gracias al apoyo de [CZI](https://chanzuckerberg.com/) :sparkles:

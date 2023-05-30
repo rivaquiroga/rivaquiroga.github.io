@@ -18,11 +18,12 @@ I'm a [Software Sustainability Institute](https://www.software.ac.uk/) Fellow. A
 
 ### :computer: :snake: Programming Communities
 
-- I'm part of [R-Ladies'](https://www.rladies.org/) [Global Leadership Team](https://www.rladies.org/news/2022-11-18-global-leadership-team-transition/). :rainbow: R-Ladies is a worldwide organization whose mission is to promote gender diversity in the R community.
+- I'm part of [**R-Ladies**'](https://www.rladies.org/) [Global Leadership Team](https://www.rladies.org/news/2022-11-18-global-leadership-team-transition/). :rainbow: R-Ladies is a worldwide organization whose mission is to promote gender diversity in the R community.
+    - :speech_balloon: We've got a talk accepted for [posit::conf](https://posit.co/conference/) about the sustainable growth of global communities. Hope to see you there!
 - I'm the co-founder and co-organizer of R-Ladies Santiago and R-Ladies Valparaíso. :tv: [Check our Meetup pages and social media to learn about our next events](https://linktr.ee/rladieschile). 
-- I'm one of the chairs of [LatinR](https://latin-r.com/), the Latin American R Conference. This year the conference will be held in Montevideo, Uruguay, between October 18 and 20.
+- I'm one of the chairs of [**LatinR**](https://latin-r.com/), the Latin American R Conference. This year the conference will be held in Montevideo, Uruguay, between October 18 and 20.
 - I maintain an R package called [{datos}](https://cienciadedatos.github.io/datos/). :package: The package translates on the fly the datasets used in the [Spanish version](https://es.r4ds.hadley.nz/) of the book "R for Data Science".
-- I'm the co-founder and co-organizer of [PyLadies Valparaíso](https://twitter.com/pyladiesvalpo) :rainbow: :snake:. 
+- I'm the co-founder and co-organizer of [**PyLadies** Valparaíso](https://twitter.com/pyladiesvalpo) :rainbow: :snake:. 
 - I recently gave a talk at [PyCon Chile](https://pycon.cl/#sabado) about creating reproducible reports using [Quarto](https://quarto.org/). :eyes: You can take a look at [the repository](https://github.com/rivaquiroga/hola-quarto-pycon-2022) with the materials. 
 
 :sparkles: In July I'll start the [Scientific Community Engagement Fundamentals course](https://www.cscce.org/trainings/cef/) run by [CSCCE](https://www.cscce.org), thanks to the support of [CZI](https://chanzuckerberg.com/) :sparkles:
