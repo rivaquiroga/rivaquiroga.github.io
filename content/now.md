@@ -3,7 +3,7 @@ title: "Things I'm currently doing"
 translationKey: now
 ---
 
-This is my "now" page[^1]. Last update: Mid-May 2023. \[[versión en español](/ahora)\]
+This is my "now" page[^1]. Last update: Mid-July 2023. \[[versión en español](/ahora)\]
 
 ### :notebook: Digital Humanities + Technical Writing + Open Publishing
 
@@ -14,7 +14,7 @@ I'm an editor at [Programming Historian](https://programminghistorian.org/). We 
 
 ### :floppy_disk: Research Software
 
-I'm a [Software Sustainability Institute](https://www.software.ac.uk/) Fellow. As part of my fellowship, I'm planning some training events to spread the word about [Research Software Engineering (RSE)](https://ukrse.github.io/who.html) and reproducible research among people from the humanities. :radio: Stay tuned for the details!
+I'm a [Software Sustainability Institute](https://www.software.ac.uk/) Fellow. As part of my fellowship, I'm developing resources and planning some training events to spread the word about [Research Software Engineering (RSE)](https://ukrse.github.io/who.html) and reproducible research among people from the humanities. :radio: Stay tuned for the details!
 
 ### :computer: :snake: Programming Communities
 
@@ -26,7 +26,7 @@ I'm a [Software Sustainability Institute](https://www.software.ac.uk/) Fellow. A
 - I'm the co-founder and co-organizer of [**PyLadies** Valparaíso](https://twitter.com/pyladiesvalpo) :rainbow: :snake:. 
 - I recently gave a talk at [PyCon Chile](https://pycon.cl/#sabado) about creating reproducible reports using [Quarto](https://quarto.org/). :eyes: You can take a look at [the repository](https://github.com/rivaquiroga/hola-quarto-pycon-2022) with the materials. 
 
-:sparkles: In July I'll start the [Scientific Community Engagement Fundamentals course](https://www.cscce.org/trainings/cef/) run by [CSCCE](https://www.cscce.org), thanks to the support of [CZI](https://chanzuckerberg.com/) :sparkles:
+:sparkles: I've just started the [Scientific Community Engagement Fundamentals course](https://www.cscce.org/trainings/cef/) run by [CSCCE](https://www.cscce.org), thanks to the support of [CZI](https://chanzuckerberg.com/) :sparkles:
 
 ### :seedling: Open Science
 
@@ -35,8 +35,8 @@ I'm a [Software Sustainability Institute](https://www.software.ac.uk/) Fellow. A
 
 ### :wrench: Teaching
 
-- This semester I'm teaching a course about [data management and visualization with R ](https://introduccion-r-magsocio-udec.netlify.app/) at the Master in Social Research and Development from Universidad de Concepción.
-- I teach the web scraping and the text mining modules (with Python & R) at the Data Science Specialization from the Faculty of Mathematics at Universidad Católica de Chile.
+- This semester I'm teaching a course about [data management and visualization with R](https://introduccion-r-magsocio-udec.netlify.app/) at the Master in Social Research and Development from Universidad de Concepción.
+- I teach the [web scraping](https://github.com/rivaquiroga/taller-web-scraping-python-2023) and the text mining modules (with Python & R) at the Data Science Specialization from the Faculty of Mathematics at Universidad Católica de Chile. Materials from the web scraping with Python module are available [in this repository](https://github.com/rivaquiroga/taller-web-scraping-python-2023)
 
 ### :books: Some linguistic research
 
@@ -52,10 +52,7 @@ If you want to know what my dissertation is about, here are two random pieces of
 
 :cookie: In April I gave a talk at [Galletas con Té/ch](https://www.labhistoriadigital.org/noticias/#Galletas1), an event organized by the [Digital History Lab of Universidad Católica de Chile](https://www.labhistoriadigital.org/). I share some results from my dissertation. 
 
-:speech_balloon: In July I will present my project at the [Corpus Linguistics conference (CL2023)](https://wp.lancs.ac.uk/cl2023/).
+:speech_balloon: In July I presented my project at the [Corpus Linguistics conference (CL2023)](https://wp.lancs.ac.uk/cl2023/).
 
-### :x: Learning how to say "No" to new projects
-
-Current status: :orange_circle: I'm doing better.
 
 [^1]: To learn more about "now" pages: https://nownownow.com/about

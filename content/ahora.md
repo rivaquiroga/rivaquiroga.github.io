@@ -4,7 +4,7 @@ title: "Cosas que estoy haciendo actualmente"
 
 ---
 
-Esta es una página para registrar en qué estoy "ahora" [^1]. Última actualización: mediados de mayo de 2023. \[[english version](/now)\]
+Esta es una página para registrar en qué estoy "ahora" [^1]. Última actualización: mediados de julio de 2023. \[[english version](/now)\]
 
 ### :notebook: Humanidades Digitales + Escritura técnica + Publicación abierta
 
@@ -16,7 +16,7 @@ Soy editora en [Programming Historian](https://programminghistorian.org/), una p
 
 ### :floppy_disk: Software para investigación
 
-Soy Fellow del [Software Sustainability Institute](https://www.software.ac.uk/). Como parte de mi beca estoy planificando talleres de formación para personas de las humanidades en temas vinculados a investigación reproducible e "ingeniería de software de investigación". Esto último es una traducción literal de aquello que en el mundo anglófono llaman [Research Software Engineering (RSE)](https://ukrse.github.io/who.html). 
+Soy Fellow del [Software Sustainability Institute](https://www.software.ac.uk/). Como parte de mi beca estoy desarrollando materiales y planificando talleres de formación para personas de las humanidades en temas vinculados a investigación reproducible e "ingeniería de software de investigación". (Esto último es una traducción literal de aquello que en el mundo anglófono llaman [Research Software Engineering (RSE)](https://ukrse.github.io/who.html).)
  :radio: ¡Manténgase en sintonía para más detalles!
 
 ### :computer: :snake: Comunidades de programación
@@ -29,7 +29,7 @@ Soy Fellow del [Software Sustainability Institute](https://www.software.ac.uk/).
 - Co-fundé y co-organizo el capítulo de [**PyLadies** Valparaíso](https://twitter.com/pyladiesvalpo) :rainbow: :snake:. 
 - Hace poco di una charla en la [PyCon Chile](https://pycon.cl/#sabado) acerca de la creación de reportes reproducibles usando [Quarto](https://quarto.org/). :eyes: Los materiales están disponibles en [este repositorio](https://github.com/rivaquiroga/hola-quarto-pycon-2022). 
 
-:sparkles: En julio comenzaré el curso [Scientific Community Engagement Fundamentals](https://www.cscce.org/trainings/cef/) de [CSCCE](https://www.cscce.org), gracias al apoyo de [CZI](https://chanzuckerberg.com/) :sparkles:
+:sparkles: Estoy realizando el curso [Scientific Community Engagement Fundamentals](https://www.cscce.org/trainings/cef/) de [CSCCE](https://www.cscce.org), gracias al apoyo de [CZI](https://chanzuckerberg.com/) :sparkles:
 
 ### :seedling: Ciencia Abierta
 
@@ -40,7 +40,7 @@ Soy Fellow del [Software Sustainability Institute](https://www.software.ac.uk/).
 ### :wrench: Docencia
 
 - Este semestre estoy dictando un curso sobre [procesamiento y visualización de datos con R](https://introduccion-r-magsocio-udec.netlify.app/) en el Magíster en Investigación Social y Desarrollo de la Universidad de Concepción.  
-- También hago clases en los módulos de web scraping y minería de textos (con R y Python) en el Diplomado en Ciencia de datos de la Facultad de Matemáticas de la Universidad Católica de Chile.
+- También hago clases en los módulos de web scraping y minería de textos (con R y Python) en el Diplomado en Ciencia de datos de la Facultad de Matemáticas de la Universidad Católica de Chile. Los materiales sobre web scraping con Python están disponibles en [este repositorio](https://github.com/rivaquiroga/taller-web-scraping-python-2023)
 
 ### :books: Un poco de investigación lingüística
 
@@ -58,8 +58,5 @@ Si quieres saber de qué va mi tesis, aquí hay dos muestras no representativas:
 
 :speech_balloon: En julio presentaré parte de los resultados de mi proyecto en la [Corpus Linguistics conference (CL2023)](https://wp.lancs.ac.uk/cl2023/).
 
-### :x: Aprender a decir "No" ante nuevos proyectos
-
-Estado actual: :orange_circle: progresando.
 
 [^1]: Si quieres saber más de qué se trata esto de las páginas "ahora", puedes revisar este enlace (en inglés): https://nownownow.com/about
