@@ -9,8 +9,8 @@ This is my "now" page[^1]. Last update: Late-July 2023. \[[versión en español]
 
 I'm an editor at [Programming Historian](https://programminghistorian.org/). We publish multilingual peer-reviewed tutorials that help humanists learn a wide range of open digital tools, techniques, and workflows to facilitate research and teaching. I'm also the Deputy Director of ProgHist Ltd., the charity that administers Programming Historian activities.
 
-- We recently won the Best Training Materials category of the [Digital Humanities Awards 2022](http://dhawards.org/dhawards2022/results/) :tada: In 2021 we won the Open Content category of the [Open Publishing Awards](https://openpublishingawards.org/results/2021/index.html) and in 2020 the [Open Scholarship Award](https://c-ski.ca/).
-- Early this year I published there a tutorial [about web scraping using R](https://doi.org/10.46430/phes0061) (in Spanish) :pick:.
+- We recently won the Best Training Materials category of the [Digital Humanities Awards 2022](http://dhawards.org/dhawards2022/results/) :tada: In 2021 we won the Open Content category of the [Open Publishing Awards](https://openpublishingawards.org/results/2021/index.html) and in 2020 we won the [Open Scholarship Award](https://c-ski.ca/).
+- Early this year I published there a tutorial [about web scraping using R](https://doi.org/10.46430/phes0061) (in Spanish).
 - We are writing a book chapter (led by [Jennifer Isasi](https://jenniferisasi.github.io/)) about our open project: :books: "A model for multilingual and multicultural digital scholarship methods publishing: the case of Programming Historian". It will appear in a book about Multilingual Digital Humanities edited by Lorella Viola and Paul Spence for Routledge.
 
 ### :floppy_disk: Research Software
@@ -38,7 +38,7 @@ I'm also exploring how to include Jupyter notebooks as part of the supplemental 
 ### :wrench: Teaching
 
 - I teach the web scraping and the text mining modules (with Python & R) at the Data Science Specialization from the Faculty of Mathematics at Universidad Católica de Chile. Materials from the web scraping with Python module are available [in this repository](https://github.com/rivaquiroga/taller-web-scraping-python-2023). I'll add the rest here once I teach those modules.
-- This semester I'm laso teaching a short course about [data management and visualization with R](https://introduccion-r-magsocio-udec.netlify.app/) at the Master in Social Research and Development from Universidad de Concepción.
+- This semester I'm also teaching a short course about [data management and visualization with R](https://introduccion-r-magsocio-udec.netlify.app/) at the Master in Social Research and Development from Universidad de Concepción.
 
 ### :books: Some linguistic research
 
