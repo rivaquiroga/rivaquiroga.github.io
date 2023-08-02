@@ -3,28 +3,30 @@ title: "Things I'm currently doing"
 translationKey: now
 ---
 
-This is my "now" page[^1]. Last update: Mid-July 2023. \[[versión en español](/ahora)\]
+This is my "now" page[^1]. Last update: Late-July 2023. \[[versión en español](/ahora)\]
 
 ### :notebook: Digital Humanities + Technical Writing + Open Publishing
 
 I'm an editor at [Programming Historian](https://programminghistorian.org/). We publish multilingual peer-reviewed tutorials that help humanists learn a wide range of open digital tools, techniques, and workflows to facilitate research and teaching. I'm also the Deputy Director of ProgHist Ltd., the charity that administers Programming Historian activities.
 
-- In 2021 we won the Open Content category of the [Open Publishing Awards](https://openpublishingawards.org/results/2021/index.html). We recently won the Best Training Materials category of the [Digital Humanities Awards 2022](http://dhawards.org/dhawards2022/results/) :tada:
-- We are writing a book chapter (led by [Jennifer Isasi](https://jenniferisasi.github.io/)) about our open project: :books: "A model for multilingual and multicultural digital scholarship methods publishing: the case of Programming Historian". It will appear in a book about Multilingual Digital Humanities edited by Lorella Viola and Paul Spence.
+- We recently won the Best Training Materials category of the [Digital Humanities Awards 2022](http://dhawards.org/dhawards2022/results/) :tada: In 2021 we won the Open Content category of the [Open Publishing Awards](https://openpublishingawards.org/results/2021/index.html) and in 2020 the [Open Scholarship Award](https://c-ski.ca/).
+- Early this year I published there a tutorial [about web scraping using R](https://doi.org/10.46430/phes0061) (in Spanish) :pick:.
+- We are writing a book chapter (led by [Jennifer Isasi](https://jenniferisasi.github.io/)) about our open project: :books: "A model for multilingual and multicultural digital scholarship methods publishing: the case of Programming Historian". It will appear in a book about Multilingual Digital Humanities edited by Lorella Viola and Paul Spence for Routledge.
 
 ### :floppy_disk: Research Software
 
-I'm a [Software Sustainability Institute](https://www.software.ac.uk/) Fellow. As part of my fellowship, I'm developing resources and planning some training events to spread the word about [Research Software Engineering (RSE)](https://ukrse.github.io/who.html) and reproducible research among people from the humanities. :radio: Stay tuned for the details!
+I'm a [Software Sustainability Institute](https://www.software.ac.uk/) Fellow. As part of my fellowship, I'm developing resources and planning some training events to spread the word about [Research Software Engineering (RSE)](https://ukrse.github.io/who.html) and reproducible research among people from the humanities (with a focus on Latin America). 
+I'm also exploring how to include Jupyter notebooks as part of the supplemental materials of Programming Historian tutorials in a way that is sustainable in the long run.
 
 ### :computer: :snake: Programming Communities
 
 - I'm part of [**R-Ladies**'](https://www.rladies.org/) [Global Leadership Team](https://www.rladies.org/news/2022-11-18-global-leadership-team-transition/). :rainbow: R-Ladies is a worldwide organization whose mission is to promote gender diversity in the R community.
-    - :speech_balloon: We've got a talk accepted for [posit::conf](https://posit.co/conference/) about the sustainable growth of global communities. Hope to see you there!
-- I'm the co-founder and co-organizer of R-Ladies Santiago and R-Ladies Valparaíso. :tv: [Check our Meetup pages and social media to learn about our next events](https://linktr.ee/rladieschile). 
-- I'm one of the chairs of [**LatinR**](https://latin-r.com/), the Latin American R Conference. This year the conference will be held in Montevideo, Uruguay, between October 18 and 20.
+    - :speech_balloon: We've got a talk accepted for [**posit::conf**](https://reg.conf.posit.co/flow/posit/positconf23/attendee-portal/page/sessioncatalog?mkt_tok=NzA5LU5YTi03MDYAAAGMOwicGGs7fzcwAA7DsBamwrjBWQ42jtsMWkyZr31tlK_YNG62GmtSn3cGCZ6bpCCwNg4pj0KrkPy_-jUhH2E8bd_trMdjTeQos3yke0BwDM0&search=R-Ladies) about the sustainable growth of global communities. Hope to see you there!
+- I'm the co-founder and co-organizer of **R-Ladies Santiago** and **R-Ladies Valparaíso**. :tv: Check our Meetup pages and social media [to learn about our next events](https://linktr.ee/rladieschile). 
+- I'm one of the chairs of [**LatinR**](https://latin-r.com/), the Latin American R Conference. This year the conference will be held in Montevideo, Uruguay, between October 18 and 20. I'll be running a workshop about creating reproducible reports with Quarto.
 - I maintain an R package called [{datos}](https://cienciadedatos.github.io/datos/). :package: The package translates on the fly the datasets used in the [Spanish version](https://es.r4ds.hadley.nz/) of the book "R for Data Science".
-- I'm the co-founder and co-organizer of [**PyLadies** Valparaíso](https://twitter.com/pyladiesvalpo) :rainbow: :snake:. 
-- I recently gave a talk at [PyCon Chile](https://pycon.cl/#sabado) about creating reproducible reports using [Quarto](https://quarto.org/). :eyes: You can take a look at [the repository](https://github.com/rivaquiroga/hola-quarto-pycon-2022) with the materials. 
+- I'm the co-founder and co-organizer of [**PyLadies Valparaíso**](https://twitter.com/pyladiesvalpo) :rainbow: :snake:. 
+- I recently gave a talk at [PyCon Chile](https://pycon.cl/#sabado) about [creating reproducible reports using Quarto]((https://github.com/rivaquiroga/hola-quarto-pycon-2022)).
 
 :sparkles: I've just started the [Scientific Community Engagement Fundamentals course](https://www.cscce.org/trainings/cef/) run by [CSCCE](https://www.cscce.org), thanks to the support of [CZI](https://chanzuckerberg.com/) :sparkles:
 
@@ -35,24 +37,26 @@ I'm a [Software Sustainability Institute](https://www.software.ac.uk/) Fellow. A
 
 ### :wrench: Teaching
 
-- This semester I'm teaching a course about [data management and visualization with R](https://introduccion-r-magsocio-udec.netlify.app/) at the Master in Social Research and Development from Universidad de Concepción.
-- I teach the [web scraping](https://github.com/rivaquiroga/taller-web-scraping-python-2023) and the text mining modules (with Python & R) at the Data Science Specialization from the Faculty of Mathematics at Universidad Católica de Chile. Materials from the web scraping with Python module are available [in this repository](https://github.com/rivaquiroga/taller-web-scraping-python-2023)
+- I teach the web scraping and the text mining modules (with Python & R) at the Data Science Specialization from the Faculty of Mathematics at Universidad Católica de Chile. Materials from the web scraping with Python module are available [in this repository](https://github.com/rivaquiroga/taller-web-scraping-python-2023). I'll add the rest here once I teach those modules.
+- This semester I'm laso teaching a short course about [data management and visualization with R](https://introduccion-r-magsocio-udec.netlify.app/) at the Master in Social Research and Development from Universidad de Concepción.
 
 ### :books: Some linguistic research
 
-I'm the co-investigator in a research project led by [Soledad Aravena](https://letras.uc.cl/academicos/maria-soledad-aravena/) about lexical and syntactic complexity in school textbooks. We have a grant from the Ministry of Cultures, Arts and Heritage :art:. I am in charge of all things related to data management and research software.
+I'm the co-investigator in a research project led by [Soledad Aravena](https://letras.uc.cl/academicos/maria-soledad-aravena/) about lexical and syntactic complexity in school textbooks. We have a grant from the Ministry of Cultures, Arts and Heritage :art:. I am in charge of all things related to data management and research software. Python and R are our tools of choice. 
 
-### :snail: I'm trying to finish a PhD in Linguistics
+### :snail: I'm finishing a PhD in Linguistics
 
-Soon...:coffee: 
+Soon! :coffee: 
 
-If you want to know what my dissertation is about, here are two random pieces of evidence:
+If you want to know what my dissertation is about, here are two random pieces of audiovisual evidence:
 - **Prehistory**: my PhD topic started as a side project. :bar_chart: [Here is a talk](https://archive.org/details/VISDatosSCL2018VisualizacionDePatronesLinguisticos) I gave in Spanish in 2018 at the First Data Visualization Seminar (VISDatos), organized by the School of Design of Universidad Católica de Chile. Soon after this talk, I realized that it was a good idea to stick to this topic and to turn it into a Linguistics dissertation. 
 - **A couple of years later**: :cloud: [Here is a talk](https://www.youtube.com/watch?v=8B8uQt9SVpk&embeds_euri=https%3A%2F%2Frivaquiroga.cl%2F&feature=emb_imp_woyt) I gave in 2021 at the first edition of Outlier, the conference organized by the Data Visualization Society. Just some random thoughts about why wordclouds are useless for some topics. 
 
-:cookie: In April I gave a talk at [Galletas con Té/ch](https://www.labhistoriadigital.org/noticias/#Galletas1), an event organized by the [Digital History Lab of Universidad Católica de Chile](https://www.labhistoriadigital.org/). I share some results from my dissertation. 
+Recently I have been talking about the challenges of building corpus of historical texts and how to visualize it:
 
-:speech_balloon: In July I presented my project at the [Corpus Linguistics conference (CL2023)](https://wp.lancs.ac.uk/cl2023/).
+- :cookie: In April I gave a talk at [Galletas con Té/ch](https://www.labhistoriadigital.org/noticias/#Galletas1), an event organized by the [Digital History Lab of Universidad Católica de Chile](https://www.labhistoriadigital.org/). I share some results from my dissertation.
+
+- :speech_balloon: In July I presented my project at the [Corpus Linguistics conference (CL2023)](https://wp.lancs.ac.uk/cl2023/).
 
 
 [^1]: To learn more about "now" pages: https://nownownow.com/about
