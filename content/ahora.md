@@ -4,15 +4,15 @@ title: "Cosas que estoy haciendo actualmente"
 
 ---
 
-Esta es una página para registrar en qué estoy "ahora" [^1]. Última actualización: fines de julio de 2023. \[[english version](/now)\]
+Esta es una página para registrar en qué estoy "ahora" [^1]. Última actualización: mediados de agosto de 2023. \[[english version](/now)\]
 
 ### :notebook: Humanidades Digitales + Escritura técnica + Publicación abierta
 
 Soy editora en [Programming Historian](https://programminghistorian.org/), una plataforma en la que publicamos tutoriales multilingües revisados por pares para que personas de las humanidades aprendan acerca de una amplia variedad de herramientas digitales, técnicas y flujos de trabajo que facilitan la investigación y la enseñanza. También soy parte de la junta directiva de ProgHist Ltd., la organización sin fines de lucro que administra las actividades de Programming Historian.
 
 - Recientemente ganamos la categoría mejor recurso de aprendizaje en los [Digital Humanities Awards 2022](http://dhawards.org/dhawards2022/results/) :tada:. En 2021 lo hicimos en la categoría Open Content en los [Open Publishing Awards](https://openpublishingawards.org/results/2021/index.html) y en 2020 recibimos el [Open Scholarship Award](https://c-ski.ca/). 
-- Hace poco publiqué ahí un tutorial [sobre introducción al web scraping usando R](https://doi.org/10.46430/phes0061) :pick:.
-- En estos momentos con parte del equipo estamos escribiendo un capítulo de libro (liderado por [Jennifer Isasi](https://jenniferisasi.github.io/)) sobre nuestro proyecto. Se titula: "A model for multilingual and multicultural digital scholarship methods publishing: the case of Programming Historian". :books: Aparecerá en un libro sobre Humanidades Digitales multilingües editado por Lorella Viola y Paul Spence para Routledge.
+- Ya está publicado el primer tutorial de la serie que estoy desarrollando [sobre introducción al web scraping usando R](https://doi.org/10.46430/phes0061) :pick:.
+- Hace poco escribimos un capítulo de libro (liderado por [Jennifer Isasi](https://jenniferisasi.github.io/)) sobre nuestro proyecto. Se titula "A model for multilingual and multicultural digital scholarship methods publishing: the case of Programming Historian". :books: Aparecerá publicado en diciembre como parte del libro ["Multilingual Digital Humanities"](https://www.routledge.com/Multilingual-Digital-Humanities/Viola-Spence/p/book/9781032491943) editado por Lorella Viola y Paul Spence para Routledge.
 
 ### :floppy_disk: Software para investigación
 
@@ -22,10 +22,10 @@ Soy Fellow del [Software Sustainability Institute](https://www.software.ac.uk/).
 ### :computer: :snake: Comunidades de programación
 
 - Soy parte del [equipo de liderazgo global](https://www.rladies.org/news/2022-11-18-global-leadership-team-transition/) de [**R-Ladies**](https://www.rladies.org/). :rainbow: R-Ladies es una organización mundial cuyo objetivo es promover la diversidad de género en la comunidad de R. 
-    - :speech_balloon: En la próxima edición de la [posit::conf](https://reg.conf.posit.co/flow/posit/positconf23/attendee-portal/page/sessioncatalog?mkt_tok=NzA5LU5YTi03MDYAAAGMOwicGGs7fzcwAA7DsBamwrjBWQ42jtsMWkyZr31tlK_YNG62GmtSn3cGCZ6bpCCwNg4pj0KrkPy_-jUhH2E8bd_trMdjTeQos3yke0BwDM0&search=R-Ladies) estaremos presente con una presentación acerca del desarrollo sostenible de comunidades globales. 
+    - :speech_balloon: En la próxima edición de la [posit::conf](https://reg.conf.posit.co/flow/posit/positconf23/attendee-portal/page/sessioncatalog?mkt_tok=NzA5LU5YTi03MDYAAAGMOwicGGs7fzcwAA7DsBamwrjBWQ42jtsMWkyZr31tlK_YNG62GmtSn3cGCZ6bpCCwNg4pj0KrkPy_-jUhH2E8bd_trMdjTeQos3yke0BwDM0&search=R-Ladies) estaremos presentes con una presentación acerca del desarrollo sostenible de comunidades globales. Hablaremos sobre automatización de tareas, documentación y procesos de inducción. 
 - Co-fundé y co-organizo los capítulos de **R-Ladies Santiago** y **R-Ladies Valparaíso**. :tv: [Puedes revisar nuestras páginas en Meetup y nuestras redes sociales para saber más sobre nuestros próximos eventos](https://linktr.ee/rladieschile). 
 - Soy una de las "chairs" de [**LatinR**](https://latin-r.com/), la Conferencia Latinoamericana sobre uso de R en Investigación y Desarrollo. Este año se realizará entre el 18 y 20 de octubre en Montevideo, Uruguay. En esta edición además daré un tutorial sobre reportes reproducibles con Quarto.
-- Mantengo un paquete de R que se llama [{datos}](https://cienciadedatos.github.io/datos/). :package: El paquete traduce en el momento los set de datos que se utilizan en la [versión en español](https://es.r4ds.hadley.nz/) del libro "R for Data Science".
+- Mantengo un paquete de R que se llama [{datos}](https://cienciadedatos.github.io/datos/). :package: El paquete traduce en el momento los set de datos que se utilizan en la [versión en español](https://es.r4ds.hadley.nz/) del libro "R for Data Science". También mantengo la versión en portugués: [{dados}](https://cienciadedatos.github.io/dados/)
 - Co-fundé y co-organizo el capítulo de [**PyLadies Valparaíso**](https://twitter.com/pyladiesvalpo) :rainbow: :snake:. 
 - Hace poco di una charla en la [PyCon Chile](https://pycon.cl/#sabado) acerca de la creación de reportes reproducibles usando [Quarto](https://quarto.org/). :eyes: Los materiales están disponibles en [este repositorio](https://github.com/rivaquiroga/hola-quarto-pycon-2022). 
 

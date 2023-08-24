@@ -3,15 +3,15 @@ title: "Things I'm currently doing"
 translationKey: now
 ---
 
-This is my "now" page[^1]. Last update: Late-July 2023. \[[versión en español](/ahora)\]
+This is my "now" page[^1]. Last update: Mid-August 2023. \[[versión en español](/ahora)\]
 
 ### :notebook: Digital Humanities + Technical Writing + Open Publishing
 
 I'm an editor at [Programming Historian](https://programminghistorian.org/). We publish multilingual peer-reviewed tutorials that help humanists learn a wide range of open digital tools, techniques, and workflows to facilitate research and teaching. I'm also the Deputy Director of ProgHist Ltd., the charity that administers Programming Historian activities.
 
 - We recently won the Best Training Materials category of the [Digital Humanities Awards 2022](http://dhawards.org/dhawards2022/results/) :tada: In 2021 we won the Open Content category of the [Open Publishing Awards](https://openpublishingawards.org/results/2021/index.html) and in 2020 we won the [Open Scholarship Award](https://c-ski.ca/).
-- Early this year I published there a tutorial [about web scraping using R](https://doi.org/10.46430/phes0061) (in Spanish).
-- We are writing a book chapter (led by [Jennifer Isasi](https://jenniferisasi.github.io/)) about our open project: :books: "A model for multilingual and multicultural digital scholarship methods publishing: the case of Programming Historian". It will appear in a book about Multilingual Digital Humanities edited by Lorella Viola and Paul Spence for Routledge.
+- Early this year I published there a tutorial [about web scraping using R](https://doi.org/10.46430/phes0061) (in Spanish). Is the first one of a series of five. 
+- Las year we wrote a book chapter (led by [Jennifer Isasi](https://jenniferisasi.github.io/)) about our open project: :books: "A model for multilingual and multicultural digital scholarship methods publishing: the case of Programming Historian". It will be published on December as part of the book ["Multilingual Digital Humanities"](https://www.routledge.com/Multilingual-Digital-Humanities/Viola-Spence/p/book/9781032491943), edited by Lorella Viola and Paul Spence for Routledge.
 
 ### :floppy_disk: Research Software
 
@@ -21,10 +21,10 @@ I'm also exploring how to include Jupyter notebooks as part of the supplemental 
 ### :computer: :snake: Programming Communities
 
 - I'm part of [**R-Ladies**'](https://www.rladies.org/) [Global Leadership Team](https://www.rladies.org/news/2022-11-18-global-leadership-team-transition/). :rainbow: R-Ladies is a worldwide organization whose mission is to promote gender diversity in the R community.
-    - :speech_balloon: We've got a talk accepted for [**posit::conf**](https://reg.conf.posit.co/flow/posit/positconf23/attendee-portal/page/sessioncatalog?mkt_tok=NzA5LU5YTi03MDYAAAGMOwicGGs7fzcwAA7DsBamwrjBWQ42jtsMWkyZr31tlK_YNG62GmtSn3cGCZ6bpCCwNg4pj0KrkPy_-jUhH2E8bd_trMdjTeQos3yke0BwDM0&search=R-Ladies) about the sustainable growth of global communities. Hope to see you there!
+    - :speech_balloon: We've got a talk accepted for [**posit::conf**](https://reg.conf.posit.co/flow/posit/positconf23/attendee-portal/page/sessioncatalog?mkt_tok=NzA5LU5YTi03MDYAAAGMOwicGGs7fzcwAA7DsBamwrjBWQ42jtsMWkyZr31tlK_YNG62GmtSn3cGCZ6bpCCwNg4pj0KrkPy_-jUhH2E8bd_trMdjTeQos3yke0BwDM0&search=R-Ladies) about the sustainable growth of global communities. We will be talking about automating tasks, documentation, and onboarding processes. Hope to see you there!
 - I'm the co-founder and co-organizer of **R-Ladies Santiago** and **R-Ladies Valparaíso**. :tv: Check our Meetup pages and social media [to learn about our next events](https://linktr.ee/rladieschile). 
 - I'm one of the chairs of [**LatinR**](https://latin-r.com/), the Latin American R Conference. This year the conference will be held in Montevideo, Uruguay, between October 18 and 20. I'll be running a workshop about creating reproducible reports with Quarto.
-- I maintain an R package called [{datos}](https://cienciadedatos.github.io/datos/). :package: The package translates on the fly the datasets used in the [Spanish version](https://es.r4ds.hadley.nz/) of the book "R for Data Science".
+- I maintain an R package called [{datos}](https://cienciadedatos.github.io/datos/). :package: The package translates on the fly the datasets used in the [Spanish version](https://es.r4ds.hadley.nz/) of the book "R for Data Science". I also maintain the Portuguese version of the package: [{dados}](https://cienciadedatos.github.io/dados/)
 - I'm the co-founder and co-organizer of [**PyLadies Valparaíso**](https://twitter.com/pyladiesvalpo) :rainbow: :snake:. 
 - I recently gave a talk at [PyCon Chile](https://pycon.cl/#sabado) about [creating reproducible reports using Quarto]((https://github.com/rivaquiroga/hola-quarto-pycon-2022)).
 
