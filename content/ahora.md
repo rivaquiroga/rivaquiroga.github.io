@@ -29,7 +29,7 @@ Soy Fellow del [Software Sustainability Institute](https://www.software.ac.uk/).
 - Co-fundé y co-organizo el capítulo de [**PyLadies Valparaíso**](https://twitter.com/pyladiesvalpo) :rainbow: :snake:. 
 - Hace poco di una charla en la [PyCon Chile](https://pycon.cl/#sabado) acerca de la creación de reportes reproducibles usando [Quarto](https://quarto.org/). :eyes: Los materiales están disponibles en [este repositorio](https://github.com/rivaquiroga/hola-quarto-pycon-2022). 
 
-:sparkles: Actualmente estoy realizando el curso [Scientific Community Engagement Fundamentals](https://www.cscce.org/trainings/cef/) de [CSCCE](https://www.cscce.org), gracias al apoyo de [CZI](https://chanzuckerberg.com/) :sparkles:
+:sparkles: Acabo de terminar el curso [Scientific Community Engagement Fundamentals](https://www.cscce.org/trainings/cef/) de [CSCCE](https://www.cscce.org), gracias al apoyo de [CZI](https://chanzuckerberg.com/) :sparkles:
 
 ### :seedling: Ciencia Abierta
 

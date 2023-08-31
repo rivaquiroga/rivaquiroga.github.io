@@ -28,7 +28,7 @@ I'm also exploring how to include Jupyter notebooks as part of the supplemental 
 - I'm the co-founder and co-organizer of [**PyLadies Valparaíso**](https://twitter.com/pyladiesvalpo) :rainbow: :snake:. 
 - I recently gave a talk at [PyCon Chile](https://pycon.cl/#sabado) about [creating reproducible reports using Quarto]((https://github.com/rivaquiroga/hola-quarto-pycon-2022)).
 
-:sparkles: I've just started the [Scientific Community Engagement Fundamentals course](https://www.cscce.org/trainings/cef/) run by [CSCCE](https://www.cscce.org), thanks to the support of [CZI](https://chanzuckerberg.com/) :sparkles:
+:sparkles: I just completed the [Scientific Community Engagement Fundamentals course](https://www.cscce.org/trainings/cef/) run by [CSCCE](https://www.cscce.org), thanks to the support of [CZI](https://chanzuckerberg.com/) :sparkles:
 
 ### :seedling: Open Science
 
