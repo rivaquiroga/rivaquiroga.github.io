@@ -148,9 +148,9 @@ googleAnalytics = "UA-165575801-1"
     name = "mastodon"
     url  = "https://mastodon.social/@rivaquiroga/"
 
-#  [[params.social]]
-#    name = "stackoverflow"
-#    url  = "https://www.stackoverflow.com/"
+  [[params.social]]
+    name = "linkedin"
+    url  = "www.linkedin.com/in/riva-quiroga"
 
 DefaultContentLanguage = 'es'
 
