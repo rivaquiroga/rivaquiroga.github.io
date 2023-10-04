@@ -132,9 +132,6 @@ googleAnalytics = "UA-165575801-1"
   #   maxWidth = "50px"
 
   # Social icons
-  [[params.social]]
-    name = "twitter"
-    url  = "https://twitter.com/rivaquiroga/"
 
 #  [[params.social]]
 #    name = "email"
@@ -151,6 +148,10 @@ googleAnalytics = "UA-165575801-1"
   [[params.social]]
     name = "linkedin"
     url  = "www.linkedin.com/in/riva-quiroga"
+  
+  [[params.social]]
+    name = "twitter"
+    url  = "https://twitter.com/rivaquiroga/"
 
 DefaultContentLanguage = 'es'
 
