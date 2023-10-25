@@ -4,7 +4,7 @@ title: "Cosas que estoy haciendo actualmente"
 
 ---
 
-Esta es una página para registrar en qué estoy "ahora" [^1]. Última actualización: principios de octubre de 2023. \[[english version](/now)\]
+Esta es una página para registrar en qué estoy "ahora" [^1]. Última actualización: fines de octubre de 2023. \[[english version](/now)\]
 
 ### :notebook: Humanidades Digitales + Escritura técnica + Publicación abierta
 
@@ -37,6 +37,8 @@ Soy Fellow del [Software Sustainability Institute](https://www.software.ac.uk/).
 - Soy mentora en [OLS](https://openlifesci.org/), un programa de mentoría y formación para embajadores/as de Ciencia Abierta. 
 
 - En abril paricipé en el workshop ["Accelerating Open Science in Latin America"](https://chanzuckerberg.com/blog/open-science-latin-america-argentina/) que organizó CZI en Buenos Aires, Argentina. 
+
+- En noviembre participaré en [la conferencia sobre Ciencia de Datos](https://www.dodatascience.cl/) organizada por [Data Observatory](https://dataobservatory.net/) con una charla titulada "Hacia una ciencia de datos abierta y reproducible".
 
 ### :wrench: Docencia
 
