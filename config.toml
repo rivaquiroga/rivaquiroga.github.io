@@ -142,16 +142,16 @@ googleAnalytics = "UA-165575801-1"
     url  = "https://github.com/rivaquiroga/"
 
   [[params.social]]
-    name = "mastodon"
-    url  = "https://mastodon.social/@rivaquiroga/"
-
-  [[params.social]]
     name = "linkedin"
-    url  = "www.linkedin.com/in/riva-quiroga"
+    url  = "https://www.linkedin.com/in/riva-quiroga"
   
   [[params.social]]
     name = "twitter"
     url  = "https://twitter.com/rivaquiroga/"
+
+  [[params.social]]
+    name = "mastodon"
+    url  = "https://mastodon.social/@rivaquiroga/"
 
 DefaultContentLanguage = 'es'
 
