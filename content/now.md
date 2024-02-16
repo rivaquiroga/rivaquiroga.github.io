@@ -3,7 +3,7 @@ title: "Things I'm currently doing"
 translationKey: now
 ---
 
-This is my "now" page[^1]. Last update: Early February 2024. \[[versión en español](/ahora)\]
+This is my "now" page[^1]. Last update: Mid-February 2024. \[[versión en español](/ahora)\]
 
 ### :notebook: Digital Humanities + Open Scholarship + Open Publishing
 
@@ -16,8 +16,7 @@ I'm an editor at [Programming Historian](https://programminghistorian.org/). We 
 
 I'm a [Software Sustainability Institute](https://www.software.ac.uk/) Fellow. As part of my fellowship, I'm developing resources and planning some training events to spread the word about [Research Software Engineering (RSE)](https://ukrse.github.io/who.html) and reproducible research among people from the humanities (with a focus on Latin America). 
 I've also been working on how to include Jupyter notebooks as part of the supplemental materials of Programming Historian tutorials in a way that is sustainable in the long run.
-- I'm part of the Steering Committee of [Collaborations Workshop 2024 (CW24)
-(https://www.software.ac.uk/workshop/collaborations-workshop-2024-cw24). The Call for submissions is currently open for mini-workshops, demos and lightnin talks :eyes:
+- I'm part of the Steering Committee of [Collaborations Workshop 2024 (CW24)](https://www.software.ac.uk/workshop/collaborations-workshop-2024-cw24). The Call for submissions is currently open for mini-workshops, demos and lightnin talks :eyes:
 
 ### :computer: Programming Communities
 
@@ -26,7 +25,7 @@ I've also been working on how to include Jupyter notebooks as part of the supple
 - I'm the co-founder and co-organizer of **R-Ladies Santiago** and **R-Ladies Valparaíso**. 
     - :tv: Check our Meetup pages and social media [to learn about our next events](https://linktr.ee/rladieschile). 
 - I'm the co-founder and co-organizer of [**PyLadies Valparaíso**](https://twitter.com/pyladiesvalpo) :rainbow: :snake:. 
-    - :book: In March, we are starting a book club about "Research Software Engineering with Python: Building software that makes research possible". Registration is [open: :ticket:](https://www.eventbrite.com/e/club-de-lectura-research-software-engineering-with-python-sesion-1-tickets-799048825547).
+    - :book: In March, we are starting a book club about ["Research Software Engineering with Python: Building software that makes research possible"](https://merely-useful.tech/py-rse/). Registration is [open: :ticket:](https://www.eventbrite.com/e/club-de-lectura-research-software-engineering-with-python-sesion-1-tickets-799048825547).
 - I'm one of the chairs of [**LatinR**](https://latin-r.com/), the Latin American R Conference. On 2023 the conference was held in Montevideo, Uruguay, between October 18 and 20. I ran a workshop about creating reproducible reports with Quarto :gem:. This year the conference will be online in a date TBD.
 - I maintain an R package called [{datos}](https://cienciadedatos.github.io/datos/). :package: The package translates on the fly the datasets used in the [Spanish version](https://es.r4ds.hadley.nz/) of the book "R for Data Science". I also maintain the Portuguese version of the package: [{dados}](https://cienciadedatos.github.io/dados/)
 
@@ -42,7 +41,7 @@ I've also been working on how to include Jupyter notebooks as part of the supple
 
 - I teach the web scraping and the text mining modules (with Python & R) at the Data Science Specialization from the Faculty of Mathematics at Universidad Católica de Chile. Materials from the web scraping with Python module are available [in this repository](https://github.com/rivaquiroga/taller-web-scraping-python-2023) and the ones from the R module in [this other repository](https://github.com/rivaquiroga/taller-web-scraping-r-2023). 
 - In January, I participated in the [Mixed Methods Summer School](https://cienciapolitica.uc.cl/escuela-de-metodos-mixtos/emm-2024) organized by the Institute of Political Science of Universidad Católica de Chile. I ran a workshop about web scraping with R & working with archives.
-- In January, I was also part of [Datapalooza](https://educacioncontinua.uc.cl/noticias/no-te-pierdas-datapalooza-uc-2024/), a Data Science open event organized by the Faculty of Mathematics at Universidad Católica de Chile. I ran a workshop about web scraping with Python.
+- In January, I was also part of [Datapalooza UC](https://educacioncontinua.uc.cl/noticias/no-te-pierdas-datapalooza-uc-2024/), a Data Science open event organized by the Faculty of Mathematics at Universidad Católica de Chile. I ran a workshop about web scraping with Python.
 
 ### :books: Some linguistic research
 
