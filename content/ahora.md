@@ -11,7 +11,9 @@ Esta es una página para registrar en qué estoy "ahora" [^1]. Última actualiza
 Soy editora en [Programming Historian](https://programminghistorian.org/), una plataforma en la que publicamos tutoriales multilingües revisados por pares para que personas de las humanidades aprendan acerca de herramientas computacionales, técnicas y flujos de trabajo que facilitan la investigación y la enseñanza. También soy parte de la junta directiva de ProgHist Ltd., la organización sin fines de lucro que administra las actividades de Programming Historian.
 
 - Ya está publicado el primer tutorial de la serie que estoy desarrollando [sobre introducción al web scraping usando R](https://doi.org/10.46430/phes0061) :pick:.
+
 - :books:  Hace poco escribimos un capítulo de libro (liderado por [Jennifer Isasi](https://jenniferisasi.github.io/)) sobre nuestro proyecto. Se titula "A model for multilingual and multicultural digital scholarship methods publishing: the case of Programming Historian". Acaba de aparecer publicado como parte del libro ["Multilingual Digital Humanities"](https://www.routledge.com/Multilingual-Digital-Humanities/Viola-Spence/p/book/9781032491943) editado por Lorella Viola y Paul Spence para Routledge.
+
 - Junto con [Anisa Hawes](https://anisahawes.github.io/about/), [Anna-Maria Sichani](https://amsichani.github.io/) y [Charlotte Chevrie](https://programminghistorian.org/posts/charlotte-welcome) escribimos un artículo titulado "Sustainable growth of multilingual open publishing projects: the case of Programming Historian" para [la edición especial sobre Multilingual Publishing & Scholarship](https://journals.publishing.umich.edu/jep/news/71/) del Journal of Electronic Publishing. Esperamos que aparezca publicado pronto!
 
 ### :floppy_disk: Software para investigación
@@ -23,6 +25,7 @@ Soy Fellow del [Software Sustainability Institute](https://www.software.ac.uk/).
 
 - Soy parte del [equipo de liderazgo global](https://www.rladies.org/news/2022-11-18-global-leadership-team-transition/) de [**R-Ladies**](https://www.rladies.org/). :rainbow: R-Ladies es una organización global cuyo objetivo es promover la diversidad de género en la comunidad de R. 
     - :speech_balloon: En la [posit::conf(2023)](https://posit.co/conference/) presentamos acerca del desarrollo sostenible de una comunidad como R-Ladies. Específicamente respondimos a la pregunta: ¿qué pasa si aplicamos buenas prácticas de programación (como modularidad, refactorización y testeo) en la gestión de una comunidad? La grabación ya está disponible en [YouTube](https://www.youtube.com/watch?v=awTzbYXTlSc)
+
 - Co-fundé y co-organizo los capítulos de **R-Ladies Santiago** y **R-Ladies Valparaíso**. 
     - :tv: [Puedes revisar nuestras páginas en Meetup y nuestras redes sociales para saber más sobre nuestros próximos eventos](https://linktr.ee/rladieschile). 
 - Soy una de las "chairs" de [**LatinR**](https://latin-r.com/), la Conferencia Latinoamericana sobre uso de R en Investigación y Desarrollo. Este año se realizó entre el 18 y 20 de octubre en Montevideo, Uruguay. En esta edición di un tutorial sobre reportes reproducibles con Quarto :gem:. La edición 2024 será en línea en una fecha por definir.
@@ -42,6 +45,7 @@ Soy Fellow del [Software Sustainability Institute](https://www.software.ac.uk/).
 ### :wrench: Docencia
 
 - Hago clases en los módulos de web scraping y minería de textos (con R y Python) en el Diplomado en Ciencia de Datos de la Facultad de Matemáticas de la Universidad Católica de Chile. Los materiales sobre web scraping con Python están disponibles en [este repositorio](https://github.com/rivaquiroga/taller-web-scraping-python-2023) y los de R [en este otro](https://github.com/rivaquiroga/taller-web-scraping-r-2023).
+
 - En enero participé en la [Escuela de Verano de Métodos Mixtos](https://cienciapolitica.uc.cl/escuela-de-metodos-mixtos/emm-2024) organizada por el Instituto de Ciencia Política de la Universidad Católica de Chile. Hice un taller sobre web scraping con R y trabajo con archivos.
 - En enero también participé en la segunda edición de [Datapalooza UC](https://educacioncontinua.uc.cl/noticias/no-te-pierdas-datapalooza-uc-2024/), un evento abierto de Ciencia de Datos que organiza la Facultad de Matemáticas de la Universidad Católica de Chile. El taller que di fue sobre web scraping con Python.
 
