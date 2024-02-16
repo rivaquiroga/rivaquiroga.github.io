@@ -8,7 +8,7 @@ Esta es una página para registrar en qué estoy "ahora" [^1]. Última actualiza
 
 ### :notebook: Humanidades Computacionales + Publicación abierta
 
-Soy editora en [Programming Historian](https://programminghistorian.org/), una plataforma en la que publicamos tutoriales multilingües revisados por pares para que personas de las humanidades aprendan acerca de herramientas computacionales, técnicas y flujos de trabajo que facilitan la investigación y la enseñanza. También soy parte de la junta directiva de ProgHist Ltd., la organización sin fines de lucro que administra las actividades de Programming Historian.
+Soy editora en **[Programming Historian](https://programminghistorian.org/)**, una plataforma en la que publicamos tutoriales multilingües revisados por pares para que personas de las humanidades aprendan acerca de herramientas computacionales, técnicas y flujos de trabajo que facilitan la investigación y la enseñanza. También soy parte de la junta directiva de ProgHist Ltd., la organización sin fines de lucro que administra las actividades de Programming Historian.
 
 - Ya está publicado el primer tutorial de la serie que estoy desarrollando [sobre introducción al web scraping usando R](https://doi.org/10.46430/phes0061) :pick:.
 
@@ -18,7 +18,7 @@ Soy editora en [Programming Historian](https://programminghistorian.org/), una p
 
 ### :floppy_disk: Software para investigación
 
-Soy Fellow del [Software Sustainability Institute](https://www.software.ac.uk/). Como parte de mi beca estoy desarrollando tutoriales para Programming Historian en temas vinculados a investigación reproducible e "ingeniería de software de investigación". (Esto último es una traducción literal de aquello que en el mundo anglófono llaman [Research Software Engineering (RSE)](https://ukrse.github.io/who.html).). También estoy explorando cómo incorporar Jupyter notebooks como parte de los materiales complementarios de los tutoriales que publicamos en Programming Historian de una manera que sea sostenible a largo plazo.
+Soy Fellow del **[Software Sustainability Institute](https://www.software.ac.uk/)**. Como parte de mi beca estoy desarrollando tutoriales para Programming Historian en temas vinculados a investigación reproducible e "ingeniería de software de investigación". (Esto último es una traducción literal de aquello que en el mundo anglófono llaman [Research Software Engineering (RSE)](https://ukrse.github.io/who.html).). También estoy explorando cómo incorporar Jupyter notebooks como parte de los materiales complementarios de los tutoriales que publicamos en Programming Historian de una manera que sea sostenible a largo plazo.
     - Soy parte del Steering Committee de la edición 2024 del [Collaborations Workshop (CW24)](https://www.software.ac.uk/workshop/collaborations-workshop-2024-cw24). La convocatoria para mini-workshops, demos y charlas relámpago está abierta :eyes:.
 
 ### :computer: :snake: Comunidades de programación
@@ -44,9 +44,9 @@ Soy Fellow del [Software Sustainability Institute](https://www.software.ac.uk/).
 
 ### :wrench: Docencia
 
-- Hago clases en los módulos de web scraping y minería de textos (con R y Python) en el Diplomado en Ciencia de Datos de la Facultad de Matemáticas de la Universidad Católica de Chile. Los materiales sobre web scraping con Python están disponibles en [este repositorio](https://github.com/rivaquiroga/taller-web-scraping-python-2023) y los de R [en este otro](https://github.com/rivaquiroga/taller-web-scraping-r-2023).
+- Hago clases en los módulos de web scraping y minería de textos (con R y Python) en el **Diplomado en Ciencia de Datos** de la Facultad de Matemáticas de la Universidad Católica de Chile. Los materiales sobre web scraping con Python están disponibles en [este repositorio](https://github.com/rivaquiroga/taller-web-scraping-python-2023) y los de R [en este otro](https://github.com/rivaquiroga/taller-web-scraping-r-2023).
 
-- En enero participé en la [Escuela de Verano de Métodos Mixtos](https://cienciapolitica.uc.cl/escuela-de-metodos-mixtos/emm-2024) organizada por el Instituto de Ciencia Política de la Universidad Católica de Chile. Hice un taller sobre web scraping con R y trabajo con archivos.
+- En enero participé en la **[Escuela de Verano de Métodos Mixtos](https://cienciapolitica.uc.cl/escuela-de-metodos-mixtos/emm-2024)** organizada por el Instituto de Ciencia Política de la Universidad Católica de Chile. Hice un taller sobre web scraping con R y trabajo con archivos.
 - En enero también participé en la segunda edición de [Datapalooza UC](https://educacioncontinua.uc.cl/noticias/no-te-pierdas-datapalooza-uc-2024/), un evento abierto de Ciencia de Datos que organiza la Facultad de Matemáticas de la Universidad Católica de Chile. El taller que di fue sobre web scraping con Python.
 
 ### :books: Un poco de investigación lingüística
