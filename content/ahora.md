@@ -4,7 +4,7 @@ title: "Cosas que estoy haciendo actualmente"
 
 ---
 
-Esta es una página para registrar en qué estoy "ahora" [^1]. Última actualización: mediados de febrero de 2024. \[[english version](/now)\]
+Esta es una página para registrar en qué estoy "ahora" [^1]. Última actualización: mediados de marzo de 2024. \[[english version](/now)\]
 
 ### :notebook: Humanidades Computacionales + Publicación abierta
 
@@ -14,7 +14,7 @@ Soy editora en **[Programming Historian](https://programminghistorian.org/)**, u
 
 - :books:  Hace poco escribimos un capítulo de libro (liderado por [Jennifer Isasi](https://jenniferisasi.github.io/)) sobre nuestro proyecto. Se titula "A model for multilingual and multicultural digital scholarship methods publishing: the case of Programming Historian". Acaba de aparecer publicado como parte del libro ["Multilingual Digital Humanities"](https://www.routledge.com/Multilingual-Digital-Humanities/Viola-Spence/p/book/9781032491943) editado por Lorella Viola y Paul Spence para Routledge.
 
-- Junto con [Anisa Hawes](https://anisahawes.github.io/about/), [Anna-Maria Sichani](https://amsichani.github.io/) y [Charlotte Chevrie](https://programminghistorian.org/posts/charlotte-welcome) escribimos un artículo titulado "Sustainable growth of multilingual open publishing projects: the case of Programming Historian" para [la edición especial sobre Multilingual Publishing & Scholarship](https://journals.publishing.umich.edu/jep/news/71/) del Journal of Electronic Publishing. Esperamos que aparezca publicado pronto!
+- Junto con [Anisa Hawes](https://anisahawes.github.io/about/), [Anna-Maria Sichani](https://amsichani.github.io/) y [Charlotte Chevrie](https://programminghistorian.org/posts/charlotte-welcome) escribimos un artículo titulado "Sustainable growth of multilingual open publishing projects: the case of Programming Historian" para [la edición especial sobre Multilingual Publishing & Scholarship](https://journals.publishing.umich.edu/jep/news/71/) del Journal of Electronic Publishing. ¡Esperamos que aparezca publicado pronto!
 
 ### :floppy_disk: Software para investigación
 
@@ -34,7 +34,7 @@ Soy Fellow del **[Software Sustainability Institute](https://www.software.ac.uk/
     - En marzo empieza nuestro club de lectura del libro ["Research Software Engineering with Python: Building software that makes research possible"](https://merely-useful.tech/py-rse/). La inscripción está [abierta: :ticket:](https://www.eventbrite.com/e/club-de-lectura-research-software-engineering-with-python-sesion-1-tickets-799048825547).
 - Hace poco di una charla en la [PyCon Chile](https://pycon.cl/#sabado) acerca de la creación de reportes reproducibles usando [Quarto](https://quarto.org/). :eyes: Los materiales están disponibles en [este repositorio](https://github.com/rivaquiroga/hola-quarto-pycon-2022). 
 
-:sparkles: Aceptaron mi propuesta para la [PyCon US 2024](https://us.pycon.org/2024/) :snake:. Será parte del track _PyCon Charlas_ (:fingers_crossed: si me gano la beca de asistencia :fingers_crossed:).
+- :sparkles: Aceptaron mi propuesta para la [PyCon US 2024](https://us.pycon.org/2024/) :snake:. Será parte del track _PyCon Charlas_ y se titula: "¡Pero si funciona en mi computadora! Cómo lograr que nuestros análisis de datos sean reproducibles".
 
 ### :seedling: Ciencia Abierta
 
@@ -44,10 +44,11 @@ Soy Fellow del **[Software Sustainability Institute](https://www.software.ac.uk/
 
 ### :wrench: Docencia
 
-- Hago clases en los módulos de web scraping y minería de textos (con R y Python) en el **Diplomado en Ciencia de Datos** de la Facultad de Matemáticas de la Universidad Católica de Chile. Los materiales sobre web scraping con Python están disponibles en [este repositorio](https://github.com/rivaquiroga/taller-web-scraping-python-2023) y los de R [en este otro](https://github.com/rivaquiroga/taller-web-scraping-r-2023).
-
+- Hago clases en los módulos de web scraping y minería de textos (con R y Python) en el **Diplomado en Ciencia de Datos** de la Facultad de Matemáticas de la Universidad Católica de Chile. 
+- Estoy a cargo de los cursos de introducción al procesamiento y visualización de datos con R en el **Magíster en Investigación Social y Desarrollo** de la Universidad de Concepción. 
+- Soy parte del equipo docente y del comité académico de la nueva [**Certificación profesional en Ciencia de Datos**](https://fcea.udelar.edu.uy/oferta-academica/certificaciones-profesionales/7553-certificacion-profesional-en-ciencia-de-datos-ano-2024-1ra-edicion.html) de la Facultad de Ciencias Económicas y de Administración de la Universidad de la República de Uruguay. Será en modalidad online y las inscripciones todavía están abiertas.
 - En enero participé en la **[Escuela de Verano de Métodos Mixtos](https://cienciapolitica.uc.cl/escuela-de-metodos-mixtos/emm-2024)** organizada por el Instituto de Ciencia Política de la Universidad Católica de Chile. Hice un taller sobre web scraping con R y trabajo con archivos.
-- En enero también participé en la segunda edición de [Datapalooza UC](https://educacioncontinua.uc.cl/noticias/no-te-pierdas-datapalooza-uc-2024/), un evento abierto de Ciencia de Datos que organiza la Facultad de Matemáticas de la Universidad Católica de Chile. El taller que di fue sobre web scraping con Python.
+- En enero también participé en la segunda edición de [**Datapalooza UC**](https://educacioncontinua.uc.cl/noticias/no-te-pierdas-datapalooza-uc-2024/), un evento abierto de Ciencia de Datos que organiza la Facultad de Matemáticas de la Universidad Católica de Chile. El taller que di fue sobre web scraping con Python.
 
 ### :books: Un poco de investigación lingüística
 

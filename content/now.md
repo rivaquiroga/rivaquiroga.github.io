@@ -3,7 +3,7 @@ title: "Things I'm currently doing"
 translationKey: now
 ---
 
-This is my "now" page[^1]. Last update: Mid-February 2024. \[[versión en español](/ahora)\]
+This is my "now" page[^1]. Last update: Mid-March 2024. \[[versión en español](/ahora)\]
 
 ### :notebook: Digital Humanities + Open Scholarship + Open Publishing
 
@@ -30,8 +30,7 @@ I've also been working on how to include Jupyter notebooks as part of the supple
     - :book: In March, we are starting a book club about ["Research Software Engineering with Python: Building software that makes research possible"](https://merely-useful.tech/py-rse/). Registration is [open: :ticket:](https://www.eventbrite.com/e/club-de-lectura-research-software-engineering-with-python-sesion-1-tickets-799048825547).
 - I'm one of the chairs of [**LatinR**](https://latin-r.com/), the Latin American R Conference. On 2023 the conference was held in Montevideo, Uruguay, between October 18 and 20. I ran a workshop about creating reproducible reports with Quarto :gem:. This year the conference will be online in a date TBD.
 - I maintain an R package called [{datos}](https://cienciadedatos.github.io/datos/). :package: The package translates on the fly the datasets used in the [Spanish version](https://es.r4ds.hadley.nz/) of the book "R for Data Science". I also maintain the Portuguese version of the package: [{dados}](https://cienciadedatos.github.io/dados/)
-
-:sparkles: I got a talk accepted for PyCon US 2024 :snake:. I'll be presenting at the PyCon Charlas track (:fingers_crossed: if I get the travel grant :fingers_crossed:)
+- I got a talk accepted for PyCon US 2024 :snake:. I'll be presenting at the PyCon Charlas track. This is a track intended for the Spanish-speaking Python community. The talk is called "¡Pero si funciona en mi computadora! Cómo lograr que nuestros análisis de datos sean reproducibles" and is about how to make your data analysis in others people's computers (:hearts: computational reproducibility :hearts:). 
 
 
 ### :seedling: Open Science
@@ -42,9 +41,12 @@ I've also been working on how to include Jupyter notebooks as part of the supple
 
 ### :wrench: Teaching
 
-- I teach the web scraping and the text mining modules (with Python & R) at the **Data Science Specialization** from the Faculty of Mathematics at Universidad Católica de Chile. Materials from the web scraping with Python module are available [in this repository](https://github.com/rivaquiroga/taller-web-scraping-python-2023) and the ones from the R module in [this other repository](https://github.com/rivaquiroga/taller-web-scraping-r-2023). 
+- I teach the web scraping and the text mining modules (with Python & R) at the **Data Science Specialization** from the Faculty of Mathematics at Universidad Católica de Chile.
+
+- I am part of the academic committee of the new [**Professional Certification in Data Science**](https://fcea.udelar.edu.uy/oferta-academica/certificaciones-profesionales/7553-certificacion-profesional-en-ciencia-de-datos-ano-2024-1ra-edicion.html) at the Faculty of Economics and Administration of the Universidad de la República of Uruguay. I'll be teaching the module about reproducible reports and automation. 
 
 - In January, I participated in the **[Mixed Methods Summer School](https://cienciapolitica.uc.cl/escuela-de-metodos-mixtos/emm-2024)** organized by the Institute of Political Science of Universidad Católica de Chile. I ran a workshop about web scraping with R & working with archives.
+
 - In January, I was also part of [Datapalooza UC](https://educacioncontinua.uc.cl/noticias/no-te-pierdas-datapalooza-uc-2024/), a Data Science open event organized by the Faculty of Mathematics at Universidad Católica de Chile. I ran a workshop about web scraping with Python.
 
 ### :books: Some linguistic research
