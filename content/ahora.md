@@ -34,7 +34,7 @@ Soy Fellow del **[Software Sustainability Institute](https://www.software.ac.uk/
     - En marzo empieza nuestro club de lectura del libro ["Research Software Engineering with Python: Building software that makes research possible"](https://merely-useful.tech/py-rse/). La inscripción está [abierta: :ticket:](https://www.eventbrite.com/e/club-de-lectura-research-software-engineering-with-python-sesion-1-tickets-799048825547).
 - Hace poco di una charla en la [PyCon Chile](https://pycon.cl/#sabado) acerca de la creación de reportes reproducibles usando [Quarto](https://quarto.org/). :eyes: Los materiales están disponibles en [este repositorio](https://github.com/rivaquiroga/hola-quarto-pycon-2022). 
 
-- :sparkles: Aceptaron mi propuesta para la [PyCon US 2024](https://us.pycon.org/2024/) :snake:. Será parte del track _PyCon Charlas_ y se titula: "¡Pero si funciona en mi computadora! Cómo lograr que nuestros análisis de datos sean reproducibles".
+- :sparkles: Aceptaron mi propuesta para la [PyCon US 2024](https://us.pycon.org/2024/) :snake:. Será parte del track _PyCon Charlas_ y se titula: []"¡Pero si funciona en mi computadora! Cómo lograr que nuestros análisis de datos sean reproducibles"](https://us.pycon.org/2024/schedule/presentation/68/).
 
 ### :seedling: Ciencia Abierta
 
