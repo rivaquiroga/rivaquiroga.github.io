@@ -14,7 +14,7 @@ Soy editora en **[Programming Historian](https://programminghistorian.org/)**, u
 
 - :books:  Hace poco escribimos un capítulo de libro (liderado por [Jennifer Isasi](https://jenniferisasi.github.io/)) sobre nuestro proyecto. Se titula "A Model for Multilingual and Multicultural Digital Scholarship Methods Publishing: the Case of Programming Historian". Apareció publicado como parte del libro ["Multilingual Digital Humanities"](https://www.routledge.com/Multilingual-Digital-Humanities/Viola-Spence/p/book/9781032491943) editado por Lorella Viola y Paul Spence para Routledge.
 
-- Junto con [Anisa Hawes](https://anisahawes.github.io/about/), [Anna-Maria Sichani](https://amsichani.github.io/) y [Charlotte Chevrie](https://programminghistorian.org/posts/charlotte-welcome) escribimos un artículo titulado "Sustainable Growth of Multilingual Open Publishing Projects: the Case of Programming Historian" para [la edición especial sobre Multilingual Publishing & Scholarship](https://journals.publishing.umich.edu/jep/news/71/) del Journal of Electronic Publishing. Aparecerá publicado en septiembre próximo.
+- Junto con [Anisa Hawes](https://anisahawes.github.io/about/), [Anna-Maria Sichani](https://amsichani.github.io/) y [Charlotte Chevrie](https://programminghistorian.org/posts/charlotte-welcome) escribimos un artículo titulado ["Sustainable Growth of Multilingual Open Publishing Projects: the Case of Programming Historian"](https://journals.publishing.umich.edu/jep/article/id/5571/) para la edición especial sobre Multilingual Publishing & Scholarship del Journal of Electronic Publishing. 
 
 ### :floppy_disk: Software para investigación
 
@@ -44,7 +44,7 @@ Soy Fellow del **[Software Sustainability Institute](https://www.software.ac.uk/
 ### :wrench: Docencia
 
 - Hago clases en los módulos de web scraping y minería de textos (con R y Python) en el **Diplomado en Ciencia de Datos** de la Facultad de Matemáticas de la Universidad Católica de Chile. 
-- Estoy a cargo de los cursos de introducción al procesamiento y visualización de datos con R en el **Magíster en Investigación Social y Desarrollo** de la Universidad de Concepción. Desde este año también dicto el nuevo curso **Uso de herramientas basadas en IA para la investigación en Ciencias Sociales**.
+- Estoy a cargo de los cursos de introducción al procesamiento y visualización de datos con R en el **Magíster en Investigación Social y Desarrollo** de la Universidad de Concepción. Desde este año también dicto el nuevo curso: **Uso de herramientas basadas en IA para la investigación en Ciencias Sociales**.
 - Soy parte del equipo docente y del comité académico de la nueva [**Certificación profesional en Ciencia de Datos**](https://fcea.udelar.edu.uy/oferta-academica/certificaciones-profesionales/7553-certificacion-profesional-en-ciencia-de-datos-ano-2024-1ra-edicion.html) de la Facultad de Ciencias Económicas y de Administración de la Universidad de la República de Uruguay. Estoy a cargo del módulo **Comunicación de resultados: reportes reproducibles usando Quarto**.
 - En enero pasado participé en la **[Escuela de Verano de Métodos Mixtos](https://cienciapolitica.uc.cl/escuela-de-metodos-mixtos/emm-2024)** organizada por el Instituto de Ciencia Política de la Universidad Católica de Chile. Hice un taller sobre web scraping con R y trabajo con archivos. Pronto habrá novedades sobre la edición 2025 :eyes:.
 - En enero pasado también participé en la segunda edición de [**Datapalooza UC**](https://educacioncontinua.uc.cl/noticias/no-te-pierdas-datapalooza-uc-2024/), un evento abierto de Ciencia de Datos que organiza la Facultad de Matemáticas de la Universidad Católica de Chile. El taller que di fue sobre web scraping con Python.
@@ -63,9 +63,9 @@ Si quieres saber de qué va mi tesis, aquí hay dos muestras no representativas:
 
 Últimamente he estado hablando sobre los desafíos de construir un corpus de textos históricos: 
 
-:cookie: En abril di una charla en [Galletas con Té/ch](https://www.labhistoriadigital.org/noticias/#Galletas1), el primer ciclo de charlas sobre Humaniades Digitales del [Laboratorio Digital de Historia UC](https://www.labhistoriadigital.org/). Ahí presenté parte del proceso de compilación del corpus y algunos resultados. 
+:cookie: En abril del año pasado di una charla en [Galletas con Té/ch](https://www.labhistoriadigital.org/noticias/#Galletas1), el primer ciclo de charlas sobre Humaniades Digitales del [Laboratorio Digital de Historia UC](https://www.labhistoriadigital.org/). Ahí presenté parte del proceso de compilación del corpus y algunos resultados. 
 
-:speech_balloon: En julio presenté parte de los resultados de mi proyecto en la [Corpus Linguistics conference (CL2023)](https://wp.lancs.ac.uk/cl2023/), en Lancaster, Reino Unido.
+:speech_balloon: En julio de ese año mostré parte de los resultados de mi proyecto en la [Corpus Linguistics conference (CL2023)](https://wp.lancs.ac.uk/cl2023/), en Lancaster, Reino Unido.
 
 
 [^1]: Si quieres saber más de qué se trata esto de las páginas "ahora", puedes revisar este enlace (en inglés): https://nownownow.com/about

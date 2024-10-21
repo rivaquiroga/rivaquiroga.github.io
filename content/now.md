@@ -11,7 +11,7 @@ I'm an editor at **[Programming Historian](https://programminghistorian.org/)**.
 
 - :books:  We recently publish a book chapter (led by [Jennifer Isasi](https://jenniferisasi.github.io/)) about our open project: "A model for multilingual and multicultural digital scholarship methods publishing: the case of Programming Historian". The chapter is part of the book ["Multilingual Digital Humanities"](https://www.routledge.com/Multilingual-Digital-Humanities/Viola-Spence/p/book/9781032491943), edited by Lorella Viola and Paul Spence for Routledge.
 
-- :page_facing_up: With [Anisa Hawes](https://anisahawes.github.io/about/), [Anna-Maria Sichani](https://amsichani.github.io/) and [Charlotte Chevrie](https://programminghistorian.org/posts/charlotte-welcome) we wrote the article "Sustainable growth of multilingual open publishing projects: the case of Programming Historian" for [the special issue on Multilingual Publishing & Scholarship](https://journals.publishing.umich.edu/jep/news/71/) of the Journal of Electronic Publishing. The article will be published in September. 
+- :page_facing_up: With [Anisa Hawes](https://anisahawes.github.io/about/), [Anna-Maria Sichani](https://amsichani.github.io/) and [Charlotte Chevrie](https://programminghistorian.org/posts/charlotte-welcome) we wrote the article []"Sustainable growth of multilingual open publishing projects: the case of Programming Historian"](https://journals.publishing.umich.edu/jep/article/id/5571/) for the special issue on Multilingual Publishing & Scholarship of the Journal of Electronic Publishing. 
 
 ### :floppy_disk: Research Software
 
