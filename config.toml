@@ -136,6 +136,9 @@ googleAnalytics = "UA-165575801-1"
 #  [[params.social]]
 #    name = "email"
 #    url  = "mailto:nobody@example.com"
+  [[params.social]]
+    name = "bluesky"
+    url  = "https://bsky.app/profile/rivaquiroga.bsky.social"
 
   [[params.social]]
     name = "github"
