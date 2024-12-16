@@ -1,7 +1,7 @@
 {
 	"version": 3,
 	"file": "main.css",
-	"sourceRoot": "/Users/ciruelo/Library/CloudStorage/Dropbox/0.pagina-personal/pagina-personal",
+	"sourceRoot": "/home/ciruelo/Dropbox/0.pagina-personal/pagina-personal",
 	"sources": [
 		"themes/hello-friend-ng/assets/scss/main.scss",
 		"themes/hello-friend-ng/assets/scss/_normalize.scss",
