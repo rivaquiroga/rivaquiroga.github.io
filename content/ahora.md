@@ -18,7 +18,7 @@ Soy editora en **[Programming Historian](https://programminghistorian.org/)**, u
 
 ### :floppy_disk: Software para investigación
 
-Soy Fellow del **[Software Sustainability Institute](https://www.software.ac.uk/programmes/fellowship-programme/)**. Como parte de mi beca, actualmente estoy organizando un taller presencial de buenas prácticas de programación. El taller aborda algunas habilidades fundacionales de "ingeniería de software de investigación" (aquello que en el mundo anglófono llaman [Research Software Engineering (RSE)](https://ukrse.github.io/who.html).). Si eres la persona encargada de escribir código en un proyecto de investigación, entonces este taller es para ti. [**> Más info e inscripción**](https://taller-rse-2025.netlify.app/).
+Soy Fellow del [**Software Sustainability Institute**](https://www.software.ac.uk/programmes/fellowship-programme/). Como parte de mi beca, actualmente estoy organizando un taller presencial de buenas prácticas de programación. El taller aborda algunas habilidades fundacionales de "ingeniería de software de investigación" (aquello que en el mundo anglófono llaman [Research Software Engineering (RSE)](https://ukrse.github.io/who.html).). Si eres la persona encargada de escribir código en un proyecto de investigación, entonces este taller es para ti. [**> Más info e inscripción**](https://taller-rse-2025.netlify.app/).
 
 ### :computer: :snake: Comunidades de programación
 
