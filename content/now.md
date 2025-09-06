@@ -40,11 +40,11 @@ I’m an editor at [Programming Historian](https://programminghistorian.org/). W
 
 - I'm a member of the academic committee for the [Professional Certification in Data Science](https://fcea.udelar.edu.uy/oferta-academica/certificaciones-profesionales/7553-certificacion-profesional-en-ciencia-de-datos-ano-2024-1ra-edicion.html) at the Faculty of Economics and Administration, Universidad de la República, Uruguay, where I teach a module on communicating results and creating reproducible reports with Quarto.
 
-- I teach R for Data Analysis and Data Visualization in the Master’s program in Social Research and Development at Universidad de Concepción. In 2024, I also taught a new course, Using AI-Based Tools for Social Research.
+- I teach R for data analysis and data visualization in the Master’s program in Social Research and Development at Universidad de Concepción. In 2024, I also taught a new course about using AI-based tools for social research.
 
-- Last January, I participated in [Datapalooza UC](https://educacioncontinua.uc.cl/noticias/no-te-pierdas-datapalooza-uc-2024/), a Data Science open event organized by the Faculty of Mathematics at Universidad Católica de Chile, where I led a workshop on web scraping with Python
+- Last January, I participated in [Datapalooza UC](https://educacioncontinua.uc.cl/noticias/no-te-pierdas-datapalooza-uc-2024/), a Data Science open event organized by the Faculty of Mathematics at Universidad Católica de Chile, where I led a workshop on web scraping with Python.
 
-- I have also participated as a guest in the PhD program in Social Sciences at Universidad Católica del Maule. In 2024, I conducted a workshop on using [R for qualitative research](https://hcac.netlify.app/), and this past June, I taught a couple of classes [on web scraping and using APIs](https://www.linkedin.com/posts/docso-ucm_seminariosdocso-cienciassociales-doctorado-activity-7339656459187609600-xvFd).
+- I have also participated as a guest lecturer in the PhD program in Social Sciences at Universidad Católica del Maule. In 2024, I conducted a workshop on using [R for qualitative research](https://hcac.netlify.app/), and this past June, I taught a couple of classes [on web scraping and using APIs](https://www.linkedin.com/posts/docso-ucm_seminariosdocso-cienciassociales-doctorado-activity-7339656459187609600-xvFd).
 
 ### I recently finish a PhD in Linguistics :snail:
 
