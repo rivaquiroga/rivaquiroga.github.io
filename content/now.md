@@ -13,7 +13,7 @@ Since July 2025, I have been spending most of my time as a Research Fellow at [O
 
 Since 2022, I have been a [Software Sustainability Institute Fellow](https://www.software.ac.uk/programmes/fellowship-programme/). As part of my Fellowship, I established an RSE Community in Chile. [Check out our past and upcoming events]()!
 
-- I will be at [RSECon](https://rsecon25.society-rse.org/) in September, where I will give the talk ["From open science goals to technical implementation: Enabling sustainable data sharing for a research team"](https://virtual.oxfordabstracts.com/event/75166/submission/158). I will also be presenting at the RSE Worldwide event.
+- I will be at [RSECon](https://rsecon25.society-rse.org/) in September, where I will give the talk ["From open science goals to technical implementation: Enabling sustainable data sharing for a research team"](https://virtual.oxfordabstracts.com/event/75166/submission/158). I will also be presenting at the [RSE Worldwide session](https://rsecon25.society-rse.org/global-rse-communities/).
 
 
 ### Digital Humanities + Open Scholarship + Open Publishing :notebook: 
@@ -53,9 +53,8 @@ My dissertation was titled "Presidential State of the Nation Addresses in Chile 
 If you want to know what my dissertation was about, here are some random pieces of evidence:
 
 
-- Prehistory: My PhD topic started as a side project. [Here is a talk](https://archive.org/details/VISDatosSCL2018VisualizacionDePatronesLinguisticos) I gave in Spanish in 2018 at the First Data Visualization Seminar (VISDatos), organized by the School of Design at Universidad Católica de Chile. Soon after presenting this first exploration on the topic, I realized it was a good idea to stick to this topic and turn it into a Linguistics dissertation.
+- Prehistory: My PhD topic started as a side project. [Here is a talk](https://archive.org/details/VISDatosSCL2018VisualizacionDePatronesLinguisticos) I gave in Spanish in 2018 at the First Data Visualization Seminar (VISDatos), organized by the School of Design at Universidad Católica de Chile. Soon after presenting this first exploration on the topic, I realized it was a good idea to turn it into a Linguistics dissertation.
 - A couple of years later: [Here is a talk](https://www.youtube.com/watch?v=8B8uQt9SVpk) I gave in 2021 at the first edition of Outlier, the conference organized by the Data Visualization Society. Just some thoughts on why word clouds are useless for certain topics (like the speeches I analyzed in my dissertation).
-- A couple of years later: [Here is a talk](https://www.youtube.com/watch?v=8B8uQt9SVpk&embeds_euri=https%3A%2F%2Frivaquiroga.cl%2F&feature=emb_imp_woyt) I gave in 2021 at the first edition of Outlier, the conference organized by the Data Visualization Society. Just some random thoughts about why wordclouds are useless for some topics (like the speeches I was analyzing in my dissertation). 
 - A product: I like building things, so one of the outputs of my thesis is [this Shiny application (still in beta)](https://rivaquiroga.shinyapps.io/corpus-cuenta-publica/) that allows you to explore the full corpus of Chilean State of the Nation Addresses.
 - A by-product: Since I always find an excuse to build something, a by-product of my thesis is [this other Shiny app](https://rivaquiroga.shinyapps.io/actualizador-norma-ortografica/) that converts texts written in what is sometimes called "Bello’s orthography" (e.g., _jeolojía_ instead of _geología_, _estranjero_ instead of _extranjero_, etc.) into the current standard spelling, as set by the Royal Academy of the Spanish Language (RAE).
 
