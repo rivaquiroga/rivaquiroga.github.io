@@ -1,0 +1,458 @@
+/* ------------------------------------------------------------ tokens --- */
+:root {
+  /* Teal and amber are 137.5° apart on the colour wheel (the golden angle);
+     mint is the teal desaturated and lighter; ink is the teal with no light. */
+  --paper: #f6f2e6;
+  --surface: #fffdf8;
+  --ink: #004541;          /* dark teal: text, borders, shadows */
+  --body: #1d4a47;
+  --muted: #3f625f;
+  --line: #d8d0bb;
+  --cell-off: #e8e1cd;
+  --amber: #f29f00;        /* fills only, ink text on top */
+  --teal: #00b2a9;         /* fills only */
+  --mint: #80cfbc;         /* fills only */
+  --accent-text: #00756e;  /* links and small coloured text */
+  --sand: #e9e3d3;
+  --cell: 20px;
+  --pixel: "Press Start 2P", ui-monospace, monospace;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Light only: "only" asks browsers not to darken the site on their own
+     when the phone is in dark mode (the palette would break). */
+  color-scheme: only light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.6 var(--sans);
+  overflow-x: clip;
+}
+a { color: var(--accent-text); text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* Hidden on screen, read by screen readers. */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+img { max-width: 100%; }
+#title-block-header { display: none; }
+button { font: inherit; color: inherit; }
+
+/* The pixel grid used as background everywhere. */
+.grid-bg {
+  background-color: var(--cell-off);
+  background-image:
+    linear-gradient(var(--paper) 4px, transparent 4px),
+    linear-gradient(90deg, var(--paper) 4px, transparent 4px);
+  background-size: var(--cell) var(--cell);
+  background-position: -2px -2px;
+}
+.boxed { background: var(--paper); }
+
+/* Pixel trail (drawn by assets/trail.js). It has its own space in the
+   layout, so text and windows never cover it. */
+.trail { position: relative; overflow: hidden; }
+.trail svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.trail .spark { animation: spark 1.8s steps(6) forwards; }
+@keyframes spark {
+  0%   { fill: var(--amber); }
+  30%  { fill: #f8c66a; }
+  60%  { fill: var(--teal); }
+  85%  { fill: #cdeae2; }
+  100% { fill: transparent; }
+}
+
+/* ----------------------------------------------------------- landing --- */
+.landing {
+  min-height: 100dvh;
+  padding: 28px max(5vw, 20px) 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: "top top" "hero trail" "social trail";
+  column-gap: 32px;
+}
+.landing-top { grid-area: top; display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
+.landing-top .boxed { padding: 6px 10px; }
+.name { font-family: var(--pixel); font-size: 14px; line-height: 1.6; color: var(--ink); text-decoration: none; }
+.lang-switch { font-family: var(--mono); font-size: 15px; color: var(--ink); padding: 10px 0; }
+/* Landing language button: same family as the social buttons, in mint. */
+.lang-btn {
+  display: inline-flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px 0 8px;
+  background: var(--mint); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink); text-decoration: none; font: 700 16px var(--mono);
+  transition: transform .08s, box-shadow .08s;
+}
+.lang-code { font: 12px/1 var(--pixel); background: var(--surface); border: 2px solid var(--ink); padding: 7px 6px 6px; }
+.lang-btn:hover { color: var(--ink); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.lang-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.hero { grid-area: hero; align-self: center; justify-self: start; padding: 26px 30px 30px; display: flex; flex-direction: column; gap: 30px; }
+.hello {
+  margin: 0;
+  font: 700 clamp(22px, 3.2vw, 48px)/1.3 var(--mono);
+  letter-spacing: -0.02em;
+}
+.prompt { color: var(--accent-text); }
+.hello .last { white-space: nowrap; } /* the cursor never ends up alone on a line */
+.cursor {
+  display: inline-block; width: 0.55em; height: 0.9em; margin-left: 4px; vertical-align: -0.08em;
+  background: var(--amber); animation: blink 1s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.tagline { margin: 0; max-width: 34em; font-size: 20px; line-height: 1.55; color: var(--body); }
+.cta, .px-btn {
+  align-self: flex-start;
+  font-family: var(--pixel); font-size: 14px; line-height: 1.7;
+  color: var(--ink); text-decoration: none;
+  padding: 18px 24px;
+  background: var(--amber);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: transform .08s, box-shadow .08s;
+}
+.cta { display: inline-flex; align-items: center; gap: 14px; }
+.cta-arrow { flex: 0 0 auto; width: 10px; height: 12px; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.cta:hover, .px-btn:hover { color: var(--ink); transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+.cta:active, .px-btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+.trail-landing { grid-area: trail; min-height: 240px; }
+.social { grid-area: social; align-self: end; justify-self: start; display: flex; flex-wrap: wrap; gap: 14px; padding: 14px 18px 18px 14px; }
+.social-btn {
+  display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px 0 10px;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink); text-decoration: none; font: 700 16px var(--mono);
+  transition: transform .08s, box-shadow .08s;
+}
+.social-btn:hover { color: var(--ink); background: var(--amber); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+
+@media (max-width: 760px) {
+  :root { --cell: 15px; }
+  .landing {
+    padding: 20px 20px 32px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(180px, 1fr) auto auto;
+    grid-template-areas: "top" "trail" "hero" "social";
+  }
+  .hero { justify-self: stretch; gap: 22px; padding: 20px 18px 22px; }
+  .hello { font-size: min(28px, calc((100vw - 76px) / 14.5)); }
+  .tagline { font-size: 17px; }
+  .cta { align-self: stretch; justify-content: center; text-align: left; font-size: 13px; padding: 16px 14px; }
+  .social { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-self: stretch; margin-top: 18px; padding: 14px 18px 18px 14px; }
+  .name { font-size: 12px; }
+}
+
+/* ----------------------------------------------------------- desktop --- */
+.desktop { position: relative; height: 100dvh; min-height: 560px; overflow: hidden; }
+.menubar {
+  position: absolute; inset: 0 0 auto 0; z-index: 900; height: 52px;
+  display: flex; align-items: center; gap: 24px; padding: 0 24px;
+  background: var(--surface); border-bottom: 3px solid var(--ink);
+  font-family: var(--mono); font-size: 15px;
+}
+.menubar .name { font-size: 13px; }
+.menu-item { color: var(--muted); background: none; border: 0; padding: 10px 2px; cursor: pointer; }
+.menu-item:hover, .menu-wrap.is-open > .menu-item { color: var(--ink); text-decoration: underline; }
+.menu-wrap { position: relative; }
+.menu-pop {
+  display: none; position: absolute; left: -10px; top: 44px; min-width: 240px; padding: 6px;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+}
+.menu-wrap.is-open > .menu-pop { display: block; }
+/* Without JavaScript a menu opens while the pointer is over it, or while
+   something in it has the focus (Safari does not focus a button on click,
+   hence the hover). */
+html:not(.js) .menu-wrap:hover > .menu-pop,
+html:not(.js) .menu-wrap:focus-within > .menu-pop { display: block; }
+.menu-entry {
+  display: block; width: 100%; text-align: left; background: none; border: 0; padding: 9px 12px;
+  cursor: pointer; color: var(--ink); text-decoration: none; white-space: nowrap; font: 15px/1.4 var(--mono);
+}
+.menu-entry:hover, .menu-entry:focus-visible { background: var(--ink); color: var(--paper); outline: none; }
+.menu-sep { display: block; height: 0; margin: 6px 4px; border-top: 2px dashed var(--line); }
+.menu-label { display: block; padding: 10px 12px 4px; font: 9px/1.6 var(--pixel); color: var(--accent-text); }
+/* "open…" shows the list of windows to its right. */
+.menu-sub { position: relative; display: block; }
+.has-sub::after { content: ""; float: right; margin-top: 5px; width: 6px; height: 9px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.menu-sub > .menu-pop { left: calc(100% + 2px); top: -9px; }
+.menu-sub:hover > .menu-pop, .menu-sub.is-open > .menu-pop, .menu-sub:focus-within > .menu-pop { display: block; }
+.menu-sub:hover > .has-sub, .menu-sub.is-open > .has-sub { background: var(--ink); color: var(--paper); }
+.show-narrow { display: none; }
+.where-btn { margin-left: auto; margin-right: -10px; display: flex; align-items: center; padding: 8px 6px; }
+.where-btn:hover, .where-btn:focus-visible { background: var(--sand); }
+.where-btn + .clock-btn { margin-left: 0; }
+.clock-btn { margin-left: auto; background: none; border: 0; padding: 10px 0; cursor: pointer; font-family: var(--mono); }
+.clock-label { color: var(--muted); }
+.menubar .lang-switch { padding: 10px 0; }
+
+.icons { position: absolute; z-index: 1; display: flex; flex-direction: column; gap: 6px; }
+.icons-folders { left: 28px; top: 72px; }
+.icons-files { right: 28px; top: 72px; }
+.icons-trash { right: 28px; bottom: 18px; }
+.icon, .file {
+  width: 136px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 4px; text-decoration: none; color: var(--ink); background: none; border: 0; cursor: pointer;
+}
+.icon span, .file span {
+  max-width: 100%; text-align: center; overflow-wrap: anywhere;
+  background: var(--surface); padding: 1px 6px; font: 14px/1.4 var(--mono);
+}
+.icon:hover span, .file:hover span, .icon:focus-visible span, .file:focus-visible span { background: var(--ink); color: var(--paper); }
+.icon.is-active span { background: var(--ink); color: var(--paper); }
+.file.still { cursor: default; }
+.file.still:hover span { background: var(--surface); color: var(--ink); }
+
+/* Windows. Without JavaScript only the window of the current page shows. */
+.window {
+  position: absolute; z-index: 10; display: none; flex-direction: column;
+  background: var(--surface); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
+}
+.window.is-open { display: flex; }
+.window-bar {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+  background: var(--amber); border-bottom: 3px solid var(--ink); cursor: default; user-select: none;
+}
+/* The colour of each title bar is set in content/desktop.yml (bars:). */
+.bar-teal .window-bar { background: var(--teal); }
+.bar-mint .window-bar { background: var(--mint); }
+.window-bar .stripes { flex: 1 1 0; height: 13px; opacity: .35; background: repeating-linear-gradient(180deg, var(--ink) 0 2px, transparent 2px 5px); }
+.window-title { margin: 0; font-family: var(--pixel); font-size: 13px; font-weight: 400; line-height: 1.6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.win-btn {
+  display: block; flex: 0 0 auto; position: relative; width: 24px; height: 24px; padding: 0;
+  border: 3px solid var(--ink); background: var(--surface); cursor: pointer;
+}
+.win-btn:hover { background: var(--amber); }
+.win-close svg { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; transform: translate(-50%, -50%); }
+.win-max span { position: absolute; left: 3px; top: 3px; width: 12px; height: 12px; border: 2px solid var(--ink); border-top-width: 4px; }
+.window.is-max .win-max span { left: 5px; top: 5px; width: 8px; height: 8px; }
+
+.window-body {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: 26px 32px 32px;
+  scrollbar-color: var(--ink) var(--cell-off);
+}
+.window-body::-webkit-scrollbar { width: 18px; }
+.window-body::-webkit-scrollbar-track { background: var(--cell-off); border-left: 3px solid var(--ink); }
+.window-body::-webkit-scrollbar-thumb { background: var(--amber); border: 3px solid var(--ink); }
+.window-path {
+  flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  min-height: 40px; padding: 6px 18px; border-bottom: 2px solid var(--line);
+  font: 14px var(--mono); color: var(--muted);
+}
+.window-foot { flex: 0 0 auto; padding: 12px 18px; border-top: 2px solid var(--line); font: 700 15px var(--mono); }
+
+/* Long text (now, project descriptions). */
+.prose { font-size: 18px; line-height: 1.6; }
+.prose h2, .prose h3 { display: flex; align-items: center; gap: 12px; margin: 30px 0 10px; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; }
+.prose h3::before { content: ""; flex: 0 0 auto; width: 14px; height: 14px; background: var(--amber); }
+.prose section:nth-of-type(even) h3::before { background: var(--teal); }
+.prose p { margin: 0 0 14px; }
+.prose ul { padding-left: 22px; }
+.prose li { margin-bottom: 8px; padding-left: 4px; }
+.prose li::marker { color: var(--accent-text); }
+.prose .footnotes { margin-top: 28px; padding-top: 12px; border-top: 2px solid var(--line); font: 14px/1.6 var(--mono); color: var(--muted); }
+.prose .footnotes hr { display: none; }
+
+/* Lists: talks, publications, teaching. */
+.item-list { list-style: none; margin: 0; padding: 0; }
+.list-group { margin: 18px 10px 4px; font: 11px/1.6 var(--pixel); color: var(--accent-text); }
+.list-group:first-child { margin-top: 10px; }
+/* An intro paragraph above a list (bookmarks, and under each teaching heading). */
+.list-intro { margin: 14px 10px 6px; font-size: 15px; line-height: 1.5; color: var(--body); }
+.list-group + .list-intro { margin-top: 4px; }
+.list-intro p { margin: 0; }
+.list-intro p + p { margin-top: 8px; }
+.item { display: flex; flex-direction: column; gap: 4px; padding: 14px 10px 14px 28px; position: relative; border-bottom: 1px solid var(--cell-off); }
+.item::before { content: ""; position: absolute; left: 6px; top: 20px; width: 10px; height: 12px; border: 2px solid var(--ink); background: var(--surface); }
+.item-title { font-weight: 600; font-size: 17px; line-height: 1.35; }
+.item-meta { margin: 0; font: 13px/1.5 var(--mono); color: var(--muted); }
+.item-authors { font-size: 15px; line-height: 1.45; color: var(--body); }
+.item-authors strong { font-weight: 700; color: var(--ink); }
+.item-note { font-size: 15px; line-height: 1.45; color: var(--body); font-style: italic; }
+a.item-title { color: var(--ink); text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 2px; }
+a.item-title:hover { color: var(--accent-text); }
+.empty { margin: 18px 10px; font: 15px/1.6 var(--mono); color: var(--muted); }
+.item[hidden], .empty[hidden] { display: none; }
+.empty::before { content: "> "; color: var(--accent-text); }
+.link-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.link-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  text-decoration: none; color: var(--ink); background: var(--surface);
+  border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+  padding: 5px 10px; font: 700 13px var(--mono);
+}
+.link-btn:hover { color: var(--ink); background: var(--amber); }
+.link-ico { flex: 0 0 auto; width: auto; height: 14px; }
+/* Separator between parts of a line: a pixel dash. */
+.sep { display: inline-block; width: 10px; height: 3px; margin: 0 9px; vertical-align: 0.25em; background: var(--amber); }
+.nowrap { white-space: nowrap; }
+.win-talks .window-body, .win-publications .window-body, .win-teaching .window-body,
+.win-upcoming .window-body, .win-bookmarks .window-body { padding: 6px 12px; }
+
+/* Projects: a folder of files, each with a detail panel. */
+.file-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 8px; padding: 10px 0; }
+.file-grid .file { width: auto; min-width: 0; }
+.file-grid .file img { width: 48px; height: 48px; }
+.project-back { display: none; background: none; border: 0; padding: 6px 0; cursor: pointer; font: 700 14px var(--mono); color: var(--ink); }
+.project-back:hover { text-decoration: underline; }
+.project-detail { display: none; }
+.project-detail.is-open { display: block; }
+.project-detail h3 { margin: 6px 0 4px; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; }
+.project-detail h3::before { display: none; }
+.project-detail .item-meta { margin-bottom: 16px; }
+.win-projects.show-detail .file-grid, .win-projects.show-detail .path-folder { display: none; }
+.win-projects.show-detail .project-back { display: inline; }
+.win-projects .window-body { padding: 18px 22px 26px; }
+
+/* Bio, random, trash. */
+/* The "about" box (window_open(dialog = TRUE)): a small box sized to its
+   text, everything centred, like the "about" window of an app. */
+.is-dialog .window-bar { padding: 6px 10px; }
+.about-box { text-align: center; padding: 26px 30px 26px; font: 14px/1.6 var(--mono); color: var(--muted); }
+.about-box p { margin: 0 0 8px; }
+.about-logo { display: block; width: 109px; height: 96px; margin: 0 auto 16px; image-rendering: pixelated; }
+.about-box .about-name { margin-bottom: 14px; font: 14px/1.6 var(--pixel); color: var(--ink); }
+.about-box .about-updated { margin-top: 14px; font-size: 13px; }
+.note { margin: 0 0 22px; font: 14px/1.6 var(--mono); color: var(--muted); }
+.bio-block { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+.bio-block p { margin: 0; color: var(--body); }
+.bio-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+/* Sections of bookmarks.txt: a pixel heading over each list. */
+.bm-section + .bm-section { margin-top: 18px; }
+.bm-heading { margin: 0; padding: 16px 10px 8px; font: 11px/1.6 var(--pixel); color: var(--accent-text); border-bottom: 2px solid var(--ink); }
+.px-label { font-family: var(--pixel); font-size: 10px; line-height: 1.6; color: var(--accent-text); }
+.copy-btn { cursor: pointer; background: var(--surface); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 8px 12px; font: 700 14px var(--mono); }
+.copy-btn:hover { background: var(--amber); }
+.random { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.random-list { list-style: none; margin: 0; padding: 0; font: 700 20px/1.5 var(--mono); }
+.random-list li::before { content: "> "; color: var(--accent-text); }
+.js .random-list li { display: none; }
+.js .random-list li.is-shown { display: block; }
+.random .px-btn { font-size: 11px; padding: 10px 14px; background: var(--surface); box-shadow: 3px 3px 0 var(--ink); }
+.trash-body { padding: 22px; display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+
+/* Window places on large screens. */
+.win-now { left: 176px; top: 72px; width: min(720px, calc(100vw - 340px)); bottom: 28px; }
+.win-bio { left: min(560px, 40vw); top: 96px; width: min(560px, calc(100vw - 200px)); height: min(560px, calc(100dvh - 130px)); }
+.win-random { left: min(700px, 50vw); top: 330px; width: min(460px, calc(100vw - 200px)); height: 300px; }
+.win-talks, .win-publications, .win-teaching, .win-projects { left: min(620px, 45vw); top: 120px; width: min(600px, calc(100vw - 200px)); height: min(560px, calc(100dvh - 150px)); }
+.win-trash { left: min(840px, 60vw); top: 470px; width: 340px; height: 220px; }
+.win-upcoming { left: min(700px, 52vw); top: 72px; width: min(520px, calc(100vw - 200px)); height: min(440px, calc(100dvh - 110px)); }
+.win-bookmarks { left: min(580px, 42vw); top: 100px; width: min(600px, calc(100vw - 200px)); height: min(560px, calc(100dvh - 130px)); }
+.win-help { left: min(520px, 36vw); top: 90px; width: min(560px, calc(100vw - 200px)); height: min(520px, calc(100dvh - 120px)); }
+.help { font-size: 16px; }
+.win-about { left: min(560px, 40vw); top: 110px; width: 400px; height: auto; }
+.window.is-max { left: 8px !important; right: 8px !important; top: 60px !important; bottom: 8px !important; width: auto !important; height: auto !important; }
+
+/* Without JavaScript: windows are plain sections, centred. */
+/* What cannot work without it is hidden: the clock, the maximize, copy
+   and "another" buttons, and the menu actions (screensaver, close all). */
+html:not(.js) .clock-btn, html:not(.js) .win-max, html:not(.js) .copy-btn,
+html:not(.js) .random-next, html:not(.js) [data-action] { display: none; }
+html:not(.js) .window.win-about.is-open { width: min(400px, calc(100vw - 32px)); bottom: auto; }
+html:not(.js) .window.is-open { left: 50%; transform: translateX(-50%); width: min(760px, calc(100vw - 32px)); top: 72px; bottom: 16px; height: auto; }
+
+/* Phones and narrow screens: icons in a grid, windows start small. */
+@media (max-width: 760px) {
+  :root { --cell: 15px; }
+  .desktop { min-height: 0; }
+  .menubar { height: 48px; gap: 14px; padding: 0 14px; font-size: 14px; }
+  .menubar .name { font-size: 11px; }
+  .hide-narrow, .clock-label { display: none; }
+  .show-narrow { display: inline-block; }
+  .menu-all { order: -1; }
+  .menu-all > .menu-item { display: flex; align-items: center; padding: 8px 4px; color: var(--ink); }
+  .menu-all > .menu-pop {
+    left: -8px; top: 42px; width: min(300px, calc(100vw - 24px));
+    max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .menu-entry { padding: 10px 12px; }
+  .win-upcoming, .win-bookmarks { top: 258px !important; }
+  .window.win-about { top: 266px !important; bottom: auto !important; }
+  .icons { gap: 0; }
+  /* Five folders fit in a row. With a sixth (the blog), the home icon goes:
+     the name in the menu bar already leads home. */
+  .icons-folders:has(> .icon:nth-child(6)) .icon-home { display: none; }
+  .icons-folders { left: 6px; right: 6px; top: 58px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .icons-files { left: 6px; right: 25%; top: 150px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .icons-trash { right: 6px; top: 150px; bottom: auto; width: 25%; }
+  .icon { width: auto; min-width: 0; padding: 2px; }
+  .icon img { width: 44px; height: 44px; }
+  .icon span { font-size: 11px; padding: 1px 3px; max-width: none; white-space: nowrap; }
+  .window { left: 12px !important; right: 18px !important; width: auto !important; height: auto !important; bottom: 20px !important; top: 250px !important; box-shadow: 5px 5px 0 var(--ink); transform: none !important; }
+  .win-bio, .win-random, .win-trash { top: 266px !important; }
+  .win-talks, .win-publications, .win-teaching, .win-projects { top: 258px !important; }
+  .window.is-max { left: 6px !important; right: 6px !important; top: 56px !important; bottom: 8px !important; }
+  .window-bar { padding: 6px 8px; }
+  .win-btn { width: 32px; height: 32px; }
+  .win-max span { left: 4px; top: 4px; width: 18px; height: 18px; }
+  .win-close svg { width: 15px; height: 15px; }
+  .window.is-max .win-max span { left: 7px; top: 7px; width: 12px; height: 12px; }
+  .window-body { padding: 20px 18px 28px; }
+  .prose { font-size: 16px; }
+  .prose h3 { font-size: 21px; }
+  .file-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  .file-grid .file span { font-size: 13px; padding: 1px 4px; overflow-wrap: normal; }
+}
+
+/* -------------------------------------------------------------- blog --- */
+/* Pages made by filters/blog.lua. Not part of the desktop: one column of
+   text on the paper colour, sized for reading. */
+.blog-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 22px;
+  min-height: 52px; padding: 8px 24px;
+  background: var(--surface); border-bottom: 3px solid var(--ink);
+  font: 15px var(--mono);
+}
+.blog-bar a { color: var(--ink); text-decoration: none; }
+.blog-bar a:hover { text-decoration: underline; }
+.blog-bar .name { margin-right: auto; font: 13px var(--pixel); }
+.blog { max-width: 700px; margin: 0 auto; padding: 56px 24px 80px; font-size: 19px; line-height: 1.7; color: var(--body); }
+.blog h1, .blog h2, .blog h3 { color: var(--ink); line-height: 1.2; letter-spacing: -0.02em; }
+.blog-title { margin: 0 0 12px; font-size: 38px; }
+.is-listing .blog-title { margin-bottom: 20px; font: 22px/1.6 var(--pixel); letter-spacing: 0; }
+.is-post .item-meta { margin-bottom: 40px; font-size: 14px; }
+.blog h2 { display: flex; align-items: center; gap: 12px; margin: 48px 0 12px; font-size: 26px; }
+.blog h2::before { content: ""; flex: 0 0 auto; width: 14px; height: 14px; background: var(--amber); }
+.blog h3 { margin: 32px 0 8px; font-size: 21px; }
+.blog p, .blog ul, .blog ol { margin: 0 0 20px; }
+.blog li { margin-bottom: 6px; }
+.blog blockquote { margin: 28px 0; padding: 2px 0 2px 22px; border-left: 6px solid var(--mint); color: var(--muted); }
+.blog pre, .blog code { font-family: var(--mono); font-size: 15px; }
+.blog :not(pre) > code { background: var(--sand); padding: 1px 5px; }
+.blog div.sourceCode, .blog pre:not(.sourceCode) { margin: 24px 0; overflow-x: auto; background: var(--surface); border: 2px solid var(--line); }
+.blog pre { margin: 0; padding: 14px 16px; line-height: 1.55; }
+.blog div.sourceCode pre { background: none; }
+.blog .cell-output pre { background: var(--sand); border: 0; }
+.blog img { max-width: 100%; height: auto; }
+.blog figure { margin: 28px 0; }
+.blog figcaption { font: 14px var(--mono); color: var(--muted); }
+.blog .footnotes { margin-top: 48px; padding-top: 12px; border-top: 2px dashed var(--line); font-size: 16px; }
+.blog .footnote-back { text-decoration: none; }
+.blog .item-list { margin: 0; }
+.blog .item { padding-left: 26px; }
+/* Quarto's "no results" text of the list, for its search box (turned off). */
+.listing-no-matching.d-none { display: none; }
+.post-back { margin: 56px 0 0; padding-top: 16px; border-top: 2px dashed var(--line); font: 700 15px var(--mono); }
+@media (max-width: 760px) {
+  .blog-bar { padding: 8px 16px; gap: 4px 16px; font-size: 14px; }
+  .blog-bar .name { flex-basis: 100%; }
+  .blog { padding: 32px 18px 56px; font-size: 18px; }
+  .blog-title { font-size: 30px; }
+  .blog h2 { font-size: 23px; }
+}
+
+/* ------------------------------------------------------- screensaver --- */
+.screensaver { position: fixed; inset: 0; z-index: 2000; cursor: none; }
+.screensaver svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.screensaver rect { fill: transparent; animation: ss 7s linear infinite; }
+@keyframes ss { 0% { fill: var(--amber); } 8% { fill: #f8c66a; } 22% { fill: var(--teal); } 42% { fill: #cdeae2; } 62%, 100% { fill: transparent; } }
+.screensaver .ss-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; pointer-events: none; }
+.screensaver .ss-clock { background: var(--paper); padding: 6px 16px; font: 700 clamp(56px, 9vw, 96px)/1.1 var(--mono); letter-spacing: -0.03em; }
+.screensaver .ss-label { background: var(--paper); padding: 4px 10px; font: 16px var(--mono); color: var(--muted); }
+.screensaver .ss-hint { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); white-space: nowrap; background: var(--paper); padding: 6px 10px; font: 10px/1.6 var(--pixel); color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor, .trail .spark, .screensaver rect { animation: none; }
+  .cta, .px-btn, .social-btn { transition: none; }
+}

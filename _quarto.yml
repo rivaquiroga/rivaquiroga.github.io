@@ -1,0 +1,39 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "**/*.qmd"
+    - "!content/"
+    # The blog is turned off until its first post: remove these two lines
+    # to turn it on (and see content/desktop.yml).
+    - "!blog/"
+    - "!es/blog/"
+  resources:
+    - CNAME
+    - assets/icons/
+    - assets/desktop.js
+    - assets/trail.js
+
+website:
+  title: "Riva Quiroga"
+  site-url: https://rivaquiroga.cl
+
+lang: en
+
+format:
+  html:
+    minimal: true
+    css: assets/site.css
+    title-block-style: none
+    include-in-header:
+      - text: |
+          <meta name="color-scheme" content="only light">
+          <script>document.documentElement.classList.add("js")</script>
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+
+execute:
+  echo: false
+  warning: false
+  message: false

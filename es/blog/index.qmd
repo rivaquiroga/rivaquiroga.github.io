@@ -1,0 +1,18 @@
+---
+title: blog
+lang: es
+listing:
+  id: posts
+  contents: "../../blog/*/index.qmd"
+  sort: "date desc"
+  template: ../../blog/listing.ejs
+  template-params:
+    lang: es
+  date-format: "D MMMM YYYY"
+  sort-ui: false
+  filter-ui: false
+  page-size: 1000
+---
+
+::: {#posts}
+:::

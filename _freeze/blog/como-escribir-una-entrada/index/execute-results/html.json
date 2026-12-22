@@ -1,0 +1,17 @@
+{
+  "hash": "a86280675d61d164e5b0dcdbd0f2c617",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Cómo se escribe una entrada (ejemplo)\"\ndescription: \"Entrada de ejemplo: qué va en el encabezado, y una gráfica hecha con R.\"\ndate: 2026-12-10\nlang: es\ncategories: [ejemplo, quarto]\n---\n\n**Esta es una entrada de ejemplo, para ver cómo se ve el blog. Hay que borrarla antes de publicar el sitio.**\n\nCada entrada es una carpeta dentro de `blog/`, con un archivo `index.qmd`. El nombre de la carpeta es la dirección de la entrada: esta vive en `blog/como-escribir-una-entrada/`.\n\n## El encabezado\n\nArriba de cada entrada va un bloque como este:\n\n```yaml\n---\ntitle: \"Cómo se escribe una entrada\"\ndescription: \"Una línea que aparece en la lista de entradas.\"\ndate: 2026-12-10\nlang: es                    # el idioma en que está escrita\ncategories: [quarto, r]     # opcional\ntranslation: otra-entrada   # opcional: la carpeta de su traducción\n---\n```\n\n## Código que se ejecuta\n\nEl código de R (o de Python) se ejecuta al generar el sitio, y el resultado queda en la entrada:\n\n\n::: {.cell}\n\n```{.r .cell-code}\nfrases <- c(\"hola\", \"me llamo Riva\", \"trabajo con datos\", \"y comunidades de programación\")\npalabras <- lengths(strsplit(frases, \" \"))\nbarplot(palabras, names.arg = seq_along(frases), col = \"#00b2a9\", border = \"#004541\",\n        xlab = \"frase\", ylab = \"palabras\", las = 1)\n```\n\n::: {.cell-output-display}\n![](index_files/figure-html/palabras-por-frase-1.png){fig-alt='Gráfico de barras con la cantidad de palabras de cada frase.' width=672}\n:::\n:::\n\n\nGracias a `freeze`, el código de una entrada solo se vuelve a ejecutar cuando la entrada cambia.\n",
+    "supporting": [
+      "index_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

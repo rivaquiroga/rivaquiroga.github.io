@@ -1,0 +1,102 @@
+# Interface text. Everything here has an English and a Spanish version.
+
+lang_switch:      { en: español, es: english }
+home:             { en: home, es: inicio }
+selection:        { en: a random selection, es: una selección aleatoria}
+chile_time:       { en: time in Chile, es: hora en Chile }
+chile:            { en: Chile, es: Chile }
+close:            { en: Close, es: Cerrar }
+maximize:         { en: Maximize, es: Agrandar }
+restore:          { en: Restore, es: Restaurar }
+back_to:          { en: "← back to", es: "← volver a" }
+copy:             { en: copy, es: copiar }
+copied:           { en: "copied ✓", es: "copiada ✓" }
+another:          { en: "ANOTHER ↻", es: "OTRO ↻" }
+bio_note:         { en: "For programs and introductions. Feel free to copy it as is.", es: "Para presentaciones y programas. Se puede copiar tal cual." }
+bio_short:        { en: SHORT, es: CORTA }
+bio_long:         { en: LONG, es: LARGA }
+menu_file:        { en: file, es: archivo }
+menu_view:        { en: view, es: ver }
+menu_help:        { en: help, es: ayuda }
+menu_all:         { en: menu, es: menú }
+menu_open:        { en: "open…", es: "abrir…" }
+menu_windows:     { en: windows, es: ventanas }
+close_all:        { en: close all, es: cerrar todo }
+exit:             { en: exit, es: salir }
+how_to_use:       { en: how to use this site, es: cómo usar este sitio }
+about_site:       { en: about this site, es: acerca de este sitio }
+updated:          { en: Last update, es: Última actualización }
+screensaver:      { en: screensaver, es: protector de pantalla }
+screensaver_hint: { en: MOVE THE MOUSE TO GO BACK, es: MUEVE EL MOUSE PARA VOLVER }
+see_all_orcid:    { en: "see more on ORCID", es: "ver más en ORCID" }
+in_language:      { en: "in {language}", es: "en {language}" }
+courses:          { en: recent courses, es: cursos recientes }
+workshops:        { en: a sample of workshops, es: ejemplos de talleres }
+since:            { en: "since {year}", es: "desde {year}" }
+
+# Talk types (`type:` in talks.yml). A talk without `type` is a regular talk
+
+talk_type:
+  keynote:   { en: keynote, es: charla plenaria }
+  lightning: { en: lightning talk, es: charla relámpago }
+  poster:    { en: poster, es: póster }
+  panel:     { en: panel, es: panel }
+  workshop:  { en: workshop, es: taller }
+language_name:
+  es:             { en: Spanish, es: español }
+  en:             { en: English, es: inglés }
+
+# Window titles and desktop icon labels
+title_now:          { en: now.txt, es: ahora.txt }
+title_bio:          { en: bio.txt, es: bio.txt }
+title_random:       { en: random.txt, es: random.txt }
+title_talks:        { en: talks, es: charlas }
+title_projects:     { en: projects, es: proyectos }
+title_publications: { en: publications, es: publicaciones }
+title_teaching:     { en: teaching, es: docencia }
+title_trash:        { en: trash, es: papelera }
+title_upcoming:     { en: upcoming, es: próximamente }
+title_bookmarks:    { en: bookmarks, es: marcadores }
+title_help:         { en: help.txt, es: ayuda.txt }
+title_about:        { en: about.txt, es: acerca.txt }
+title_blog:         { en: blog, es: blog }
+
+# Upcoming (agenda.yml)
+upcoming_note:  { en: "where I'll be, irl or online", es: "dónde encontrarme, en persona u online" }
+upcoming_empty: { en: "Nothing scheduled right now.", es: "Nada agendado por ahora." }
+
+# Bookmarks (bookmarks.yml)
+bookmarks_note:  { en: "on my list", es: "en mi lista" }
+bookmarks_empty: { en: "Nothing here yet.", es: "Nada por aquí todavía." }
+bookmark_type:
+  article: { en: article, es: artículo }
+  book:    { en: book, es: libro }
+  novel:   { en: novel, es: novela }
+  paper:   { en: paper, es: paper }
+  post:    { en: blog post, es: post }
+  video:   { en: video, es: video }
+  podcast: { en: podcast, es: podcast }
+  tool:    { en: tool, es: herramienta }
+  series:  { en: series, es: serie }
+
+# Link buttons. The key is the field name used in `links:` in the YAML files.
+# `icon` is a file in assets/icons/ named link-<icon>.svg
+# (play, slides, code, link). Types without an icon use link.
+link:
+  recording: { en: recording, es: grabación, icon: play }
+  slides:    { en: slides, es: diapositivas, icon: slides }
+  abstract:  { en: abstract, es: resumen, icon: link }
+  page:      { en: page, es: página, icon: link }
+  read:      { en: read, es: leer, icon: link }
+  book:      { en: book, es: libro, icon: link }
+  app:       { en: open app, es: abrir app, icon: link }
+  website:   { en: website, es: sitio, icon: link }
+  resources: { en: resources, es: materiales, icon: link }
+  code:      { en: repository, es: repositorio, icon: code }
+  about:     { en: about, es: acerca de, icon: link }
+  linkedin:  { en: LinkedIn, es: LinkedIn, icon: link }
+
+# Landing page
+hello:  { en: "hi, I'm Riva", es: "hola, me llamo Riva" }
+tagline: { en: "I work in the intersection of open science, research software, metaresearch, and community building", es: "Una línea corta que da la idea general. Texto de ejemplo." }
+cta:    { en: "What am I doing now?", es: "¿Qué estoy haciendo ahora?" }

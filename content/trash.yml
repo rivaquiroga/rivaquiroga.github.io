@@ -1,0 +1,6 @@
+# Things in the trash: accounts and projects I no longer use.
+# `id` is the icon (a file in assets/icons/<id>.svg), `name` the label.
+# `url` (optional) makes the icon a link. Without it, the icon does nothing.
+- id: twitter
+  name: twitter
+  url: https://twitter.com/rivaquiroga/

@@ -1,0 +1,17 @@
+# Each window of the desktop has its own URL in each language.
+# English lives at the root of the site, Spanish under /es/.
+# key: { en: <english path>, es: <spanish path> }
+
+now:          { en: now,          es: ahora }
+bio:          { en: bio,          es: bio }
+random:       { en: random,       es: random }
+talks:        { en: talks,        es: charlas }
+projects:     { en: projects,     es: proyectos }
+publications: { en: publications, es: publicaciones }
+teaching:     { en: teaching,     es: docencia }
+trash:        { en: trash,        es: papelera }
+# These have no icon on the desktop: they open from the menu bar.
+upcoming:     { en: upcoming,     es: proximamente }
+bookmarks:    { en: bookmarks,    es: marcadores }
+help:         { en: help,         es: ayuda }
+about:        { en: about,        es: acerca }

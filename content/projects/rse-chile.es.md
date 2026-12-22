@@ -1,0 +1,3 @@
+Una comunidad sobre desarrollo de software de investigación en Chile. RSE viene del inglés [Research Software Engineering](https://ukrse.github.io/who.html), algo así como "ingeniería de software de investigación".
+
+La comunidad empezó con [un taller presencial en enero de 2025](https://taller-rse-2025.netlify.app/) sobre buenas prácticas de programación. Desde entonces hemos organizado talleres y charlas sobre temáticas de interés para la comunidad, y presentado nuestro trabajo en la sesión RSE Worldwide de la RSECon 2025 y 2026. [¡Revisa nuestros eventos pasados y los que vienen!](https://rse-chile.github.io/eventos.html)
