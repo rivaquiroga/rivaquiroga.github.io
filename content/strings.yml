@@ -98,5 +98,5 @@ link:
 
 # Landing page
 hello:  { en: "hi, I'm Riva", es: "hola, me llamo Riva" }
-tagline: { en: "I work in the intersection of open science, research software, metaresearch, and community building", es: "Una línea corta que da la idea general. Texto de ejemplo." }
+tagline: { en: "I work at the intersection of open science, research software, metaresearch, and community building", es: "Trabajo en la intersección entre ciencia abierta, software de investigación, metaciencia y construcción de comunidades" }
 cta:    { en: "What am I doing now?", es: "¿Qué estoy haciendo ahora?" }
