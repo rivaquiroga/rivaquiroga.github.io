@@ -1,0 +1,38 @@
+# Some Publications. 
+# Sorted by `date`, newest first.
+# show: false, to an item to hide it without deleting it.
+
+- title: "Better together: A decade of building inclusive communities in R"
+  authors: ["Kaye, E.", "Turner, H.", "Quiroga, R."]
+  venue: "vISIon: The magazine of the International Statistical Institute"
+  date: 2026-12
+  links:
+    read: https://isi-vision.github.io/vision/issues/vISIon-Vol1-No3-Dec-2026.pdf
+
+- title: "Writing about research methods: sharing failure to support success"
+  authors: ["Hawes, A.", "Quiroga, R."]
+  venue: Reframing Failure in Digital Scholarship (University of London Press)
+  date: 2025
+  links:
+    read: https://read.uolpress.co.uk/read/316fdea1-5051-4f50-8957-afbc51342998/section/27f2b82c-e89e-4b3a-b09d-09fda644b091
+
+- title: "Sustainable Growth of Multilingual Open Publishing Projects: The Case of Programming Historian"
+  authors: ["Quiroga, R.", "Hawes, A.", "Sichani, A.-M.", "Chevrie, C."]
+  venue: Journal of Electronic Publishing
+  date: 2024
+  links:
+    read: https://doi.org/10.3998/jep.5571
+
+- title: "A Model for Multilingual and Multicultural Digital Scholarship Methods Publishing: The Case of Programming Historian"
+  authors: ["Isasi, J.", "Quiroga, R.", "Siddiqui, N.", "Paulino, J. V.", "Wermer-Colan, A."]
+  venue: Multilingual Digital Humanities (Routledge)
+  date: 2023
+  links:
+    abstract: https://doi.org/10.4324/9781003393696-3
+
+- title: "How academic research and news media cover climate change: a case study from Chile"
+  authors: ["Cortés, P. A.", "Quiroga, R."]
+  venue: Frontiers in Communication
+  date: 2023
+  links:
+    read: https://doi.org/10.3389/fcomm.2023.1226432

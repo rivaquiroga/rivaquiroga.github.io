@@ -1,0 +1,32 @@
+intro:
+  en: Things I've been reading or watching.
+  es: Cosas que he estado leyendo o viendo.
+
+sections:
+
+- section: { en: Non-fiction, es: No ficción }
+  items:
+    - title: Fixing the world without being a buzzkill
+      url: https://pluralistic.net/2026/12/15/hoa/#purity-culture
+      author: Cory Doctorow
+      type: post
+
+    - title: "The Reverse Centaur's Guide to Life After AI"
+      url: https://craphound.com/category/reversecentaur/
+      author: Cory Doctorow
+      type: book
+
+- section: { en: Fiction, es: Ficción }
+  items:
+    - title: Dream Count
+      url: https://en.wikipedia.org/wiki/Dream_Count
+      author: Chimamanda Ngozi Adichie
+      type: novel
+
+- section: { en: Series, es: Series }
+  show: false
+  items:
+    - title: Un título
+      url: 
+      type: series
+

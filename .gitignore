@@ -1,6 +1,16 @@
+/.quarto/
+/_site/
+*_files/
+*.knit.md
+.DS_Store
+
+**/*.quarto_ipynb
+/.cache/
+DOCS.md
+
+# R
 .Rproj.user
 .Rhistory
 .RData
 .Ruserdata
 
-/.quarto/

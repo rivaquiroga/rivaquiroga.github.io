@@ -1,0 +1,88 @@
+# Teaching: courses (with `since`) and workshops (with `date`).
+# Any item can also have `links` and `note` (a short comment shown under it,
+# e.g. { en: ..., es: ... }). Add `show: false` to hide one without deleting it.
+# `courses_intro` and `workshops_intro` (optional): a short paragraph under
+# each heading, before its list. Markdown, so it can have links. E.g.
+#   courses_intro:
+#     en: Courses I teach every year.
+#     es: Cursos que doy todos los años.
+
+# courses_intro:
+#   en:
+#   es:
+
+courses:
+
+  - title:
+      en: Research in Language Sciences I
+      es: Investigación en Ciencias del Lenguaje I
+    institution:
+      en: PhD in Linguistics, Pontificia Universidad Católica de Chile
+      es: Doctorado en Lingüística, Pontificia Universidad Católica de Chile
+    since: 2026
+
+  - title:
+      en: Introduction to Statistical Software
+      es: Introducción al Software Estadístico
+    institution:
+      en: Master in Statistics, Pontificia Universidad Católica de Chile
+      es: Magíster en Estadística, Pontificia Universidad Católica de Chile
+    since: 2026
+
+  - title:
+      en: Web scraping and text mining
+      es: Web scraping y minería de textos
+    institution:
+      en: Data Science Specialization, Facultad de Matemáticas, Pontificia Universidad Católica de Chile
+      es: Diplomado en Ciencia de Datos, Facultad de Matemáticas, Universidad Católica de Chile
+    since: 2018
+
+  - title:
+      en: Communicating results with Quarto
+      es: Comunicación de resultados con Quarto
+    institution:
+      en: Professional Certification in Data Science, Universidad de la República, Uruguay
+      es: Certificación profesional en Ciencia de Datos, Universidad de la República, Uruguay
+    since: 2025
+    links:
+      about: https://fcea.udelar.edu.uy/oferta-academica/certificaciones-profesionales/7553-certificacion-profesional-en-ciencia-de-datos-ano-2024-1ra-edicion.html
+
+  - title:
+      en: Data processing and visualization with R
+      es: Procesamiento y visualización de datos con R
+    institution:
+      en: Master's in Social Research and Development, Universidad de Concepción, Chile
+      es: Magíster en Investigación Social y Desarrollo, Universidad de Concepción, Chile
+    since: 2019
+
+# workshops_intro:
+#   en:
+#   es:
+
+workshops:
+
+  - title:
+      en: Web scraping and APIs
+      es: Web scraping y uso de APIs
+    institution:
+      en: PhD in Social Sciences, Universidad Católica del Maule
+      es: Doctorado en Ciencias Sociales, Universidad Católica del Maule
+    date: 2025-06
+
+  - title:
+      en: Web scraping with Python
+      es: Web scraping con Python
+    institution: Datapalooza UC
+    date: 2025-01
+    links:
+      about: https://educacioncontinua.uc.cl/noticias/datapalooza-2025/
+
+  - title:
+      en: R for qualitative research
+      es: R para investigación cualitativa
+    institution:
+      en: PhD in Social Sciences, Universidad Católica del Maule
+      es: Doctorado en Ciencias Sociales, Universidad Católica del Maule
+    date: 2024
+    links:
+      website: https://hcac.netlify.app/

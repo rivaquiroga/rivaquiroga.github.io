@@ -1,0 +1,4 @@
+# Settings for the Spanish listing of the blog (es/blog/index.qmd).
+filters:
+  - ../../filters/blog.lua
+date-format: iso

@@ -1,0 +1,16 @@
+<%
+// The list of posts, in the same style as the lists of the desktop.
+// Used by blog/index.qmd and es/blog/index.qmd; `lang` comes from their
+// template-params. A post in the other language is marked as such.
+const lang = templateParams.lang;
+const other = lang === "es" ? "en inglés" : "in Spanish";
+%>
+<ul class="item-list posts">
+<% for (const item of items) { %>
+  <li class="item">
+    <a class="item-title" href="<%- item.path %>"><%= item.title %></a>
+    <span class="item-meta"><%= item.date %><% if (item.lang && item.lang !== lang) { %><span class="sep" aria-hidden="true"></span><%= other %><% } %></span>
+    <% if (item.description) { %><span class="item-note"><%= item.description %></span><% } %>
+  </li>
+<% } %>
+</ul>

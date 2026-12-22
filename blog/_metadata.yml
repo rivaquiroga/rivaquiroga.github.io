@@ -1,0 +1,10 @@
+# Settings for every page under blog/: the listing (blog/index.qmd) and every post (blog/<slug>/index.qmd).
+filters:
+  - ../filters/blog.lua
+date-format: iso        # filters/blog.lua writes the date as on the rest of the site
+execute:
+  echo: true            # show the code of the posts (the rest of the site hides it)
+  freeze: auto          # run a post's code again only when the post changes (_freeze/)
+knitr:
+  opts_chunk:
+    dev.args: { bg: "transparent" }   # plots on the colour of the page, not on white

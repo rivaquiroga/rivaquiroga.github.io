@@ -1,0 +1,20 @@
+---
+title: blog
+lang: en
+listing:
+  id: posts
+  contents: "*/index.qmd"
+  sort: "date desc"
+  template: listing.ejs
+  template-params:
+    lang: en
+  date-format: "D MMMM YYYY"
+  sort-ui: false
+  filter-ui: false
+  page-size: 1000
+  feed:
+    title: "Riva Quiroga - blog"
+---
+
+::: {#posts}
+:::

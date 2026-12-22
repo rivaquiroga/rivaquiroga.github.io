@@ -1,0 +1,136 @@
+# Talks, newest first by `date`. 
+# `show: false` hides one.
+
+- title: What We Talk About When We Talk About Research Software Engineering
+  type: keynote
+  event: International Research Software Conference
+  location: { en: "Sheffield, UK", es: "Sheffield, Reino Unido" }
+  date: 2026-09
+  language: en
+  links:
+    page: https://www.researchsoft.org/irsc/program/
+    recording: https://www.youtube.com/watch?v=0Ylw0GDV3Ic
+
+- title: "The International RSE Survey: Infrastructure for International Collaboration"
+  authors: ["Donnay, M.", "Quiroga, R.", "Formoso, J.", "Pronk, T.", "van der Walt, A."]
+  event: International Research Software Conference
+  location: { en: "Sheffield, UK", es: "Sheffield, Reino Unido" }
+  date: 2026-09
+  language: en
+
+- title: What acknowledgements in scholarly articles reveal about research software work
+  event: International Research Software Conference
+  location: { en: "Sheffield, UK", es: "Sheffield, Reino Unido" }
+  date: 2026-09
+  language: en
+
+- title:
+    en: How to take your technical presentations to the next level with Python + Quarto
+    es: Cómo llevar tus presentaciones técnicas al siguiente nivel con Python + Quarto
+  event: [PyCon US, PyCon Charlas]
+  date: 2025-05
+  language: es
+  location: { en: "Pittsburgh, US", es: "Pitts, EE. UU." }
+  links:
+    abstract: https://us.pycon.org/2025/schedule/presentation/62
+    recording: https://www.youtube.com/watch?v=xE9AUygcovE
+
+- title: "Ten years of RSECon: what a decade of presentations tells us about the community"
+  event: RSECon26
+  date: 2026-09
+  location: { en: "Sheffield, UK", es: "Sheffield, Reino Unido" }
+  language: en
+  links:
+    poster: https://doi.org/10.5281/zenodo.22670815
+
+
+- title: "From open science goals to technical implementation: Enabling sustainable data sharing for a research team"
+  event: RSECon25
+  date: 2025-09
+  location: { en: "Warwick, UK", es: "Warwick, Reino Unido" }
+  language: en
+  links:
+    slides: https://doi.org/10.5281/zenodo.17967528
+    recording: https://www.youtube.com/watch?v=e1m8OR54bfs
+
+- title:
+    en: "But it works on my computer! How to make our data analyses reproducible"
+    es: "¡Pero si funciona en mi computadora! Cómo lograr que nuestros análisis de datos sean reproducibles"
+  event: PyCon US
+  location: { en: "Pittsburgh, US", es: "Pitts, EE. UU." }
+  date: 2024-05
+  links:
+    recording: https://www.youtube.com/watch?v=06KsKm_C_O0
+    abstract: https://us.pycon.org/2024/schedule/presentation/68/index.html
+
+- title:
+    en: "Communicating results with precision: creating tables with Polars and Great Tables"
+    es: "Comunicar resultados con precisión: creación de tablas usando Polars y Great Tables"
+  event: PyCon Chile
+  location: { en: "online", es: "en línea" }
+  date: 2024
+  language: es
+  links:
+    recording: https://www.youtube.com/live/DI89ALX0dbA?feature=shared&t=27674
+
+- title:
+    en: "Sustainable Growth of Global Communities: R-Ladies’ Next Ten Years"
+    es: "Crecimiento sostenible de comunidades globales: los próximos diez años de R-Ladies"
+  event: posit::conf
+  date: 2023-09
+  location: { en: "Chicago, US", es: "Chicago, EE. UU." }
+  language: en
+  links:
+    recording: https://opensource.posit.co/resources/videos/2023-12-15_sustainable-growth-of-global-communities-r-ladies-next-ten-years-positconf2023/
+
+- title:
+    en: 'Beyond Wordclouds: Visualizing Linguistic Patterns of Political Speeches'
+    es: 'Más allá de las nubes de palabras: visualizando patrones lingüísticos en discursos políticos'
+  event: Outlier
+  location: { en: "online", es: "en línea" }
+  date: 2021
+  language: en
+  links:
+    recording: https://www.youtube.com/watch?v=8B8uQt9SVpk
+
+- title:
+    en: Visualizing linguistic patterns in political speeches
+    es: Visualización de patrones lingüísticos en discursos políticos
+  event: VISDatos
+  location: { en: "Santiago, CL", es: "Santiago, CHL" }
+  date: 2018
+  language: es
+  links:
+    recording: https://archive.org/details/VISDatosSCL2018VisualizacionDePatronesLinguisticos
+
+
+- title:
+    en: 'How to do things with words: learning to program in R with a "communicative approach"'
+    es: 'Cómo hacer cosas con palabras: aprender a programar en R con un "enfoque comunicativo"'
+  event: rstudio::conf
+  date: 2021
+  location: { en: "online", es: "en línea" }
+  language: en
+  links:
+    recording: https://www.youtube.com/watch?v=WlSRI22kpdg
+
+
+- title:
+    es: Aprender a programar con un enfoque comunicativo
+    en: Learning to program with a communicative approach
+  event: StarsConf2018
+  date: 2018
+  location: { en: "Santiago, CL", es: "Santiago, CHL" }
+  language: es
+  links:
+    recording: https://www.youtube.com/watch?v=FI_8bKiW8wg
+
+- title:
+    en: Multilingual Digital Humanities
+    es: Humanidades Digitales Multilingües
+  event: Digital Humanities Long View Seminar, UCLDH, UK & CESTA, USA
+  date: 2021-03
+  location: { en: "online", es: "en línea" }
+  language: en
+  links:
+    recording: https://mediacentral.ucl.ac.uk/Play/59506

@@ -1,0 +1,6 @@
+# random.txt: one phrase at a time, picked at random ("another" shows the next).
+# Markdown, so a phrase can have a link: [text](https://...), or *italics*.
+# If a phrase has a colon (:), put it in quotes.
+#
+# - en: A phrase in English.
+#   es: Una frase en español.

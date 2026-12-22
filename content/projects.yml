@@ -1,0 +1,47 @@
+- id: rse-chile
+  slug: { en: rse-chile, es: rse-chile }
+  file: { en: rse-chile.txt, es: rse-chile.txt }
+  title: { en: RSE community in Chile, es: Comunidad de Software de Investigación de Chile }
+  links:
+    website: https://rse-chile.github.io/
+
+- id: rladies
+  slug: { en: rladies, es: rladies }
+  file: { en: rladies.txt, es: rladies.txt }
+  title: RLadies+
+  links:
+    website: https://rladies.org/
+
+- id: latinr
+  slug: { en: latinr, es: latinr }
+  file: { en: latinr.txt, es: latinr.txt }
+  title: LatinR
+  links:
+    website: https://latinr.org/
+
+- id: programming-historian
+  slug: { en: programming-historian, es: programming-historian }
+  file: { en: programming-historian.txt, es: programming-historian.txt }
+  title: Programming Historian
+  links:
+    website: https://programminghistorian.org/
+
+- id: redhd-chile
+  slug: { en: redhd-chile, es: redhd-chile }
+  file: { en: redhd-chile.txt, es: redhd-chile.txt }
+  title: { en: Chilean Digital Humanities Network, es: Red de Humanidades Digitales de Chile }
+  links:
+    - linkedin: https://www.linkedin.com/company/redhd
+    - page: https://redhdchile.github.io/primer-seminario/
+      label: { en: first seminar website, es: sitio primer seminario }
+
+- id: phd
+  slug: { en: phd, es: doctorado }
+  file: { en: the-phd.txt, es: el-doctorado.txt }
+  title: { en: PhD Dissertation, es: Una tesis doctoral }
+  role: { en: A PhD in Linguistics, es: Un doctorado en lingüística }
+
+- id: r-packages
+  slug: { en: r-packages, es: paquetes-r }
+  file: { en: r-packages.R, es: paquetes.R }
+  title: { en: R packages, es: Paquetes de R }

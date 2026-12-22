@@ -1,0 +1,44 @@
+# What is on the desktop and in the menus, and in what order.
+# Each name is a window: a key in routes.yml (`home` is the landing page).
+# The names shown come from strings.yml (title_<key>).
+
+# Left column of the desktop, top to bottom.
+# `icon` is a file in assets/icons/ (folder-amber, folder-teal, folder-mint, folder-sand...).
+folders:
+  - { key: home,         icon: home }
+  - { key: projects,     icon: folder-teal }
+  - { key: talks,        icon: folder-amber }
+  - { key: publications, icon: folder-sand }
+  - { key: teaching,     icon: folder-teal }
+  # The blog, turned off until its first post. To turn it on, remove the "# "
+  # at the start of the next line, add `blog` to `menu:` below, and remove
+  # the two "!blog" lines from `render:` in _quarto.yml.
+  # Not a window: `link` leaves the desktop for the blog (relative to the root).
+  # - { key: blog,         icon: folder-mint, link: { en: blog/, es: es/blog/ } }
+
+# Right column of the desktop, top to bottom.
+# bio.txt is not here nor in the menu on purpose: it only opens from its
+# link (/bio/, /es/bio/), to share it. To show it again, add
+#   - { key: bio,    icon: doc-bio }
+# here and `bio` to menu: below.
+# random.txt is hidden the same way until random.yml has phrases. To show it
+# again, add `  - { key: random, icon: doc-random }` here and `random` to menu:.
+files:
+  - { key: now,    icon: doc-now }
+
+# Bottom right corner.
+trash: { key: trash, icon: trash }
+
+# Windows listed in "file > open…" and in the phone menu, in this order.
+# Folders (above, plus the trash) show with a slash: /projects.
+# (with the blog on: [now, projects, talks, publications, teaching, blog, upcoming, bookmarks, trash])
+menu: [now, projects, talks, publications, teaching, upcoming, bookmarks, trash]
+
+# Colour of each window's title bar: amber, teal or mint.
+# Windows not listed here are amber.
+bars:
+  bio: mint
+  projects: mint
+  talks: teal
+  teaching: teal
+  bookmarks: teal
